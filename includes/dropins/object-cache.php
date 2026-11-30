@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Plugin Name: ICC.gg WordPress Super Cache Drop-In
  * Plugin URI: https://github.com/ivancarlosti/wordpressiccsupercache
  * Description: A persistent object cache backend powered by Redis. Supports Predis, PhpRedis, Relay, replication, sentinels, clustering and WP-CLI.
- * Version: 2.1.1
+ * Version: 3.4.2
  * Author: ivancarlosti
  * Author URI: https://ivancarlos.com.br
  * License: GPL-3.0-or-later
