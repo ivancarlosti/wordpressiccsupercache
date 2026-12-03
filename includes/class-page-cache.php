@@ -6,9 +6,12 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Page cache registry.
  *
  * Keeps track of the page cache backends shipped with the plugin (local PHP
- * page cache, Varnish and Nginx) and enforces that only one of them is
- * enabled at a time. It also owns the automatic purge hooks shared by every
- * backend so content changes cannot flush the same layer twice.
+ * page cache, Varnish and Nginx). By default only one of them may be enabled
+ * at a time; site owners who deliberately stack layers (Varnish in front of
+ * Nginx, for instance) can opt out of that rule from the Page Cache tab or
+ * through the `icc_gg_wordpress_super_cache_page_cache_exclusive` filter.
+ * It also owns the automatic purge hooks shared by every backend so content
+ * changes cannot flush the same layer twice.
  *
  * @package   ICC_GG_WordPress_Super_Cache
  * @category  General
@@ -135,23 +138,68 @@ class ICC_GG_WordPress_Super_Cache_Page_Cache
 	/**
 	 * Whether the backends are mutually exclusive.
 	 *
+	 * The stored preference defaults to true, which keeps the historical
+	 * behaviour of a single page cache backend.
+	 *
 	 * @return bool
 	 */
 	public function is_exclusive()
 	{
+		$state = $this->get_state();
+
 		/**
 		 * Filters whether only one page cache backend may be enabled at a time.
 		 *
 		 * Varnish usually sits in front of Nginx, so advanced setups may want
-		 * to run both layers. Returning false lifts the mutual exclusion.
+		 * to run both layers. Returning false lifts the mutual exclusion and
+		 * overrides the choice made on the Page Cache tab.
 		 *
 		 * @param bool $exclusive Whether backends are exclusive.
 		 */
-		return (bool) apply_filters( 'icc_gg_wordpress_super_cache_page_cache_exclusive', true );
+		return (bool) apply_filters( 'icc_gg_wordpress_super_cache_page_cache_exclusive', (bool) $state['exclusive'] );
+	}
+
+	/**
+	 * Stores the mutual exclusion preference chosen in the settings.
+	 *
+	 * @param bool $exclusive Whether only one backend may be enabled.
+	 * @return void
+	 */
+	public function set_exclusive( $exclusive )
+	{
+		$state = $this->get_state();
+
+		if ( (bool) $state['exclusive'] === (bool) $exclusive ) {
+			return;
+		}
+
+		$state['exclusive'] = (bool) $exclusive;
+
+		update_option( self::OPTION_KEY, $state );
+
+		$this->state = $state;
+	}
+
+	/**
+	 * Whether a filter forces the mutual exclusion regardless of the setting.
+	 *
+	 * Used by the settings screen to explain why the checkbox is disabled.
+	 *
+	 * @return bool
+	 */
+	public function is_exclusivity_forced()
+	{
+		$state = $this->get_state();
+
+		return $this->is_exclusive() !== (bool) $state['exclusive'];
 	}
 
 	/**
 	 * Returns the raw registry state.
+	 *
+	 * The state holds the primary backend (`active`, kept for backwards
+	 * compatibility), every enabled backend (`enabled`) and the mutual
+	 * exclusion preference (`exclusive`).
 	 *
 	 * @return array
 	 */
@@ -161,15 +209,50 @@ class ICC_GG_WordPress_Super_Cache_Page_Cache
 			$stored = get_option( self::OPTION_KEY, [] );
 			$stored = is_array( $stored ) ? $stored : [];
 
-			$this->state = wp_parse_args(
+			$state = wp_parse_args(
 				$stored,
 				[
 					'active' => '',
+					'enabled' => [],
+					'exclusive' => true,
 				]
 			);
+
+			$state['enabled'] = $this->normalize_enabled( $state['enabled'] );
+
+			// Options written before multiple backends were supported only
+			// carry the single `active` slug.
+			if ( ! $state['enabled'] && is_string( $state['active'] ) ) {
+				$state['enabled'] = $this->normalize_enabled( $state['active'] );
+			}
+
+			$state['active'] = in_array( $state['active'], $state['enabled'], true )
+				? $state['active']
+				: ( $state['enabled'] ? $state['enabled'][0] : '' );
+
+			$state['exclusive'] = (bool) $state['exclusive'];
+
+			$this->state = $state;
 		}
 
 		return $this->state;
+	}
+
+	/**
+	 * Reduces a list of backend slugs to the known ones, without duplicates.
+	 *
+	 * The result follows the registration order of `backends()` so the
+	 * interface always lists the page caches in the same order.
+	 *
+	 * @param mixed $slugs Backend slug or array of slugs.
+	 * @return string[]
+	 */
+	protected function normalize_enabled( $slugs )
+	{
+		$slugs = is_array( $slugs ) ? $slugs : [ $slugs ];
+		$slugs = array_map( 'strval', $slugs );
+
+		return array_values( array_intersect( array_keys( $this->backends() ), $slugs ) );
 	}
 
 	/**
@@ -183,7 +266,25 @@ class ICC_GG_WordPress_Super_Cache_Page_Cache
 	}
 
 	/**
-	 * Returns the active backend slug, or an empty string.
+	 * Returns the enabled backend slugs stored in the registry.
+	 *
+	 * Constants and per-backend overrides are not taken into account here;
+	 * use `enabled_backends()` for the effective list.
+	 *
+	 * @return string[]
+	 */
+	public function enabled()
+	{
+		$state = $this->get_state();
+
+		return $state['enabled'];
+	}
+
+	/**
+	 * Returns the primary backend slug, or an empty string.
+	 *
+	 * `get_state()` always keeps this slug inside `enabled()`, so the value
+	 * is never a stale backend.
 	 *
 	 * @return string
 	 */
@@ -197,18 +298,24 @@ class ICC_GG_WordPress_Super_Cache_Page_Cache
 
 		$state = $this->get_state();
 
-		return array_key_exists( $state['active'], $this->backends() ) ? $state['active'] : '';
+		return (string) $state['active'];
 	}
 
 	/**
-	 * Whether a specific backend is the active one.
+	 * Whether a specific backend is enabled.
 	 *
 	 * @param string $slug Backend slug.
 	 * @return bool
 	 */
 	public function is_active( $slug )
 	{
-		return $this->active() === $slug;
+		if ( defined( 'ICC_GG_SUPER_CACHE_PAGE_CACHE' ) && ICC_GG_SUPER_CACHE_PAGE_CACHE ) {
+			$forced = (string) ICC_GG_SUPER_CACHE_PAGE_CACHE;
+
+			return array_key_exists( $forced, $this->backends() ) && $forced === $slug;
+		}
+
+		return in_array( $slug, $this->enabled(), true );
 	}
 
 	/**
@@ -324,7 +431,11 @@ class ICC_GG_WordPress_Super_Cache_Page_Cache
 	}
 
 	/**
-	 * Enables or disables a backend, enforcing the mutual exclusion.
+	 * Enables or disables a backend.
+	 *
+	 * Enabling a second backend is refused while the backends are mutually
+	 * exclusive; the check lives in `can_activate()` so the constants keep
+	 * their veto.
 	 *
 	 * @param string $slug    Backend slug.
 	 * @param bool   $enabled Whether the backend should be enabled.
@@ -348,10 +459,24 @@ class ICC_GG_WordPress_Super_Cache_Page_Cache
 		}
 
 		$state = $this->get_state();
+		$enabled_slugs = $state['enabled'];
 
-		$state['active'] = $enabled
-			? $slug
-			: ( $state['active'] === $slug ? '' : $state['active'] );
+		if ( $enabled ) {
+			if ( ! in_array( $slug, $enabled_slugs, true ) ) {
+				$enabled_slugs[] = $slug;
+			}
+		} else {
+			$enabled_slugs = array_values( array_diff( $enabled_slugs, [ $slug ] ) );
+		}
+
+		$state['enabled'] = $this->normalize_enabled( $enabled_slugs );
+
+		if ( $enabled ) {
+			$state['active'] = $slug;
+		} elseif ( ! in_array( $state['active'], $state['enabled'], true ) ) {
+			// The primary backend must always point at an enabled cache.
+			$state['active'] = $state['enabled'] ? $state['enabled'][0] : '';
+		}
 
 		update_option( self::OPTION_KEY, $state );
 
@@ -360,7 +485,7 @@ class ICC_GG_WordPress_Super_Cache_Page_Cache
 		/**
 		 * Fires after a page cache backend was enabled or disabled.
 		 *
-		 * @param string $active  The new active backend slug.
+		 * @param string $active  The new primary backend slug.
 		 * @param string $backend The backend that changed.
 		 * @param bool   $enabled Whether the backend was enabled or disabled.
 		 */
@@ -372,41 +497,50 @@ class ICC_GG_WordPress_Super_Cache_Page_Cache
 	/**
 	 * Migrates the pre-registry Nginx setting into the registry.
 	 *
+	 * Also fills the `enabled` and `exclusive` keys for options written by
+	 * versions that only knew about a single backend.
+	 *
 	 * @return void
 	 */
 	public function maybe_migrate()
 	{
 		$stored = get_option( self::OPTION_KEY, false );
 
-		if ( is_array( $stored ) && isset( $stored['active'] ) ) {
+		if ( is_array( $stored ) && isset( $stored['active'], $stored['enabled'] ) ) {
 			return;
 		}
 
+		$legacy = is_array( $stored ) ? $stored : [];
 		$active = '';
 
-		// Nginx first: it was the only backend before the registry existed.
-		foreach ( [ self::NGINX, self::LOCAL, self::VARNISH ] as $slug ) {
-			$option_key = $this->option_key( $slug );
+		if ( isset( $legacy['active'] ) && is_string( $legacy['active'] ) ) {
+			$active = $legacy['active'];
+		} else {
+			// Nginx first: it was the only backend before the registry existed.
+			foreach ( [ self::NGINX, self::LOCAL, self::VARNISH ] as $slug ) {
+				$option_key = $this->option_key( $slug );
 
-			if ( '' === $option_key ) {
-				continue;
-			}
+				if ( '' === $option_key ) {
+					continue;
+				}
 
-			$settings = get_option( $option_key, [] );
+				$settings = get_option( $option_key, [] );
 
-			if ( is_array( $settings ) && ! empty( $settings['enabled'] ) ) {
-				$active = $slug;
+				if ( is_array( $settings ) && ! empty( $settings['enabled'] ) ) {
+					$active = $slug;
 
-				break;
+					break;
+				}
 			}
 		}
 
-		update_option(
-			self::OPTION_KEY,
-			[
-				'active' => $active,
-			]
-		);
+		$enabled = $this->normalize_enabled( $active );
+
+		$legacy['active'] = $enabled ? $active : '';
+		$legacy['enabled'] = $enabled;
+		$legacy['exclusive'] = isset( $legacy['exclusive'] ) ? (bool) $legacy['exclusive'] : true;
+
+		update_option( self::OPTION_KEY, $legacy );
 
 		$this->state = null;
 	}
@@ -581,22 +715,32 @@ class ICC_GG_WordPress_Super_Cache_Page_Cache
 	}
 
 	/**
-	 * Purges the active backend.
+	 * Purges every enabled backend.
 	 *
-	 * @return true|false|WP_Error
+	 * @return true|false|WP_Error The first error met, or true.
 	 */
 	public function purge_active()
 	{
-		$active = $this->active();
+		$enabled = $this->enabled_backends();
 
-		if ( '' === $active ) {
+		if ( ! $enabled ) {
 			return new WP_Error(
 				'icc_gg_page_cache_inactive',
 				__( 'No page cache is enabled.', 'icc-gg-wordpress-super-cache' )
 			);
 		}
 
-		return $this->purge_backend( $active );
+		$error = null;
+
+		foreach ( $enabled as $slug ) {
+			$result = $this->purge_backend( $slug );
+
+			if ( is_wp_error( $result ) && ! $error ) {
+				$error = $result;
+			}
+		}
+
+		return $error ? $error : true;
 	}
 
 	/**
@@ -612,11 +756,21 @@ class ICC_GG_WordPress_Super_Cache_Page_Cache
 			return __( 'No page cache enabled', 'icc-gg-wordpress-super-cache' );
 		}
 
+		$labels = implode( ', ', array_map( [ $this, 'label' ], $enabled ) );
+
 		if ( count( $enabled ) > 1 ) {
+			if ( ! $this->is_exclusive() ) {
+				return sprintf(
+					// translators: %s = Comma separated list of enabled page caches.
+					__( 'Enabled: %s', 'icc-gg-wordpress-super-cache' ),
+					$labels
+				);
+			}
+
 			return sprintf(
 				// translators: %s = Comma separated list of enabled page caches.
 				__( 'Conflict: %s are enabled at the same time', 'icc-gg-wordpress-super-cache' ),
-				implode( ', ', array_map( [ $this, 'label' ], $enabled ) )
+				$labels
 			);
 		}
 

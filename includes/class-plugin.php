@@ -1124,7 +1124,7 @@ class ICC_GG_WordPress_Super_Cache_Plugin
 			return;
 		}
 
-		$nodeTitle = __( 'Object Cache', 'icc-gg-wordpress-super-cache' );
+		$nodeTitle = __( 'Super Cache', 'icc-gg-wordpress-super-cache' );
 
 		$style = preg_replace( '/\s+/', ' ', $this->admin_bar_style() );
 		$script = preg_replace( '/\s+/', ' ', $this->admin_bar_script() );
@@ -1141,12 +1141,16 @@ class ICC_GG_WordPress_Super_Cache_Plugin
 			],
 		]);
 
+		// Black block: one flush action per enabled cache, in a fixed order.
 		if ( $redis_status ) {
 			$wp_admin_bar->add_node([
 				'parent' => 'icc-gg-wordpress-super-cache',
 				'id' => 'icc-gg-wordpress-super-cache-flush',
-				'title' => __( 'Flush Cache', 'icc-gg-wordpress-super-cache' ),
+				'title' => __( 'Flush Redis Object Cache', 'icc-gg-wordpress-super-cache' ),
 				'href' => $this->action_link( 'flush-cache' ),
+				'meta' => [
+					'title' => __( 'Delete every object stored in Redis.', 'icc-gg-wordpress-super-cache' ),
+				],
 			]);
 		}
 
@@ -1160,6 +1164,9 @@ class ICC_GG_WordPress_Super_Cache_Plugin
 				'id' => 'icc-gg-wordpress-super-cache-purge-local',
 				'title' => __( 'Clear Page Cache', 'icc-gg-wordpress-super-cache' ),
 				'href' => $this->action_link( 'purge-local-cache' ),
+				'meta' => [
+					'title' => __( 'Delete every page cached on disk.', 'icc-gg-wordpress-super-cache' ),
+				],
 			]);
 		}
 
@@ -1169,6 +1176,9 @@ class ICC_GG_WordPress_Super_Cache_Plugin
 				'id' => 'icc-gg-wordpress-super-cache-purge-varnish',
 				'title' => __( 'Purge Varnish Cache', 'icc-gg-wordpress-super-cache' ),
 				'href' => $this->action_link( 'purge-varnish-cache' ),
+				'meta' => [
+					'title' => __( 'Send a ban request to the Varnish endpoint.', 'icc-gg-wordpress-super-cache' ),
+				],
 			]);
 		}
 
@@ -1178,16 +1188,13 @@ class ICC_GG_WordPress_Super_Cache_Plugin
 				'id' => 'icc-gg-wordpress-super-cache-purge-nginx',
 				'title' => __( 'Purge nginx FastCGI Cache', 'icc-gg-wordpress-super-cache' ),
 				'href' => $this->action_link( 'purge-nginx-cache' ),
+				'meta' => [
+					'title' => __( 'Drop the files stored in the nginx cache zone.', 'icc-gg-wordpress-super-cache' ),
+				],
 			]);
 		}
 
-		$wp_admin_bar->add_node([
-			'parent' => 'icc-gg-wordpress-super-cache',
-			'id' => 'icc-gg-wordpress-super-cache-metrics',
-			'title' => __( 'Settings', 'icc-gg-wordpress-super-cache' ),
-			'href' => network_admin_url( $this->page ),
-		]);
-
+		// Gray block: one shortcut per settings tab, in the same order as the tabs.
 		$wp_admin_bar->add_group(
 			[
 				'id' => 'icc-gg-wordpress-super-cache-tabs',
@@ -1199,10 +1206,11 @@ class ICC_GG_WordPress_Super_Cache_Plugin
 		);
 
 		$tab_links = [
+			'redis' => __( 'Redis Object Cache Settings', 'icc-gg-wordpress-super-cache' ),
 			'local' => __( 'Page Cache Settings', 'icc-gg-wordpress-super-cache' ),
 			'varnish' => __( 'Varnish Cache Settings', 'icc-gg-wordpress-super-cache' ),
 			'nginx' => __( 'nginx FastCGI Settings', 'icc-gg-wordpress-super-cache' ),
-			'images' => __( 'Optimize Images', 'icc-gg-wordpress-super-cache' ),
+			'images' => __( 'Optimize Images Settings', 'icc-gg-wordpress-super-cache' ),
 		];
 
 		foreach ( $tab_links as $tab => $label ) {
@@ -1214,55 +1222,169 @@ class ICC_GG_WordPress_Super_Cache_Plugin
 			]);
 		}
 
-		$wp_admin_bar->add_group(
-			[
-				'id' => 'icc-gg-wordpress-super-cache-info',
-				'parent' => 'icc-gg-wordpress-super-cache',
-				'meta' => [
-					'class' => 'ab-sub-secondary',
-				],
-			]
-		);
+		// Third block: the counters of every enabled cache.
+		$stats = $this->admin_bar_stats( $redis_status, $local, $varnish, $nginx );
 
-		$value = $this->get_status();
-		// translators: %s = The status of the Redis connection.
-		$title = sprintf( __( 'Status: %s', 'icc-gg-wordpress-super-cache' ), $value );
+		if ( $stats ) {
+			$wp_admin_bar->add_group(
+				[
+					'id' => 'icc-gg-wordpress-super-cache-stats',
+					'parent' => 'icc-gg-wordpress-super-cache',
+					'meta' => [
+						'class' => 'icc-gg-wordpress-super-cache-stats',
+					],
+				]
+			);
+
+			foreach ( $stats as $stat ) {
+				$wp_admin_bar->add_node([
+					'parent' => 'icc-gg-wordpress-super-cache-stats',
+					'id' => 'icc-gg-wordpress-super-cache-stats-' . $stat['slug'],
+					'title' => $stat['title'],
+					'href' => network_admin_url( $this->page . '#' . $stat['slug'] ),
+					'meta' => [
+						'title' => $stat['tooltip'],
+					],
+				]);
+			}
+		}
+	}
+
+	/**
+	 * Builds the statistics rows shown in the admin bar.
+	 *
+	 * Only enabled caches get a row, so the block mirrors the flush actions
+	 * above it. Varnish does not expose counters; its row shows the state of
+	 * the cache and the purge endpoint instead.
+	 *
+	 * @param bool                                        $redis_status Whether Redis answered.
+	 * @param ICC_GG_WordPress_Super_Cache_Local_Cache    $local        Local page cache instance.
+	 * @param ICC_GG_WordPress_Super_Cache_Varnish_Cache  $varnish      Varnish instance.
+	 * @param ICC_GG_WordPress_Super_Cache_Nginx_Cache    $nginx        nginx instance.
+	 * @return array<int, array<string, string>>
+	 */
+	protected function admin_bar_stats( $redis_status, $local, $varnish, $nginx )
+	{
+		$stats = [];
 
 		if ( $redis_status ) {
 			global $wp_object_cache;
 
-			$info = $wp_object_cache->info();
-			$hits = number_format_i18n( $info->hits );
-			$misses = number_format_i18n( $info->misses );
-			$size = size_format( $info->bytes );
+			$info = is_object( $wp_object_cache ) && method_exists( $wp_object_cache, 'info' )
+				? $wp_object_cache->info()
+				: null;
 
-			$value = sprintf(
-				'%s%%&nbsp;&nbsp;%s/%s&nbsp;&nbsp;%s',
-				$info->ratio,
-				$hits,
-				$misses,
-				$size
-			);
+			if ( $info ) {
+				$hits = number_format_i18n( $info->hits );
+				$misses = number_format_i18n( $info->misses );
+				$size = size_format( $info->bytes );
 
-			$title = sprintf(
-				// translators: 1: Hit ratio, 2: Hits, 3: Misses. 4: Human-readable size of cache.
-				__( '(Current page) Hit Ratio: %1$s%%, Hits %2$s, Misses: %3$s, Size: %4$s', 'icc-gg-wordpress-super-cache' ),
-				$info->ratio,
-				$hits,
-				$misses,
-				$size
-			);
+				$stats[] = [
+					'slug' => 'redis',
+					'title' => sprintf(
+						'%s &mdash; %s',
+						esc_html__( 'Redis Object Cache', 'icc-gg-wordpress-super-cache' ),
+						sprintf(
+							/* translators: 1: Hit ratio, 2: Cache hits, 3: Cache misses, 4: Human-readable cache size. */
+							esc_html__( '%1$s%% %2$s/%3$s %4$s', 'icc-gg-wordpress-super-cache' ),
+							esc_html( $info->ratio ),
+							esc_html( $hits ),
+							esc_html( $misses ),
+							esc_html( $size )
+						)
+					),
+					'tooltip' => sprintf(
+						/* translators: 1: Hit ratio, 2: Hits, 3: Misses. 4: Human-readable size of cache. */
+						__( '(Current page) Hit Ratio: %1$s%%, Hits %2$s, Misses: %3$s, Size: %4$s', 'icc-gg-wordpress-super-cache' ),
+						$info->ratio,
+						$hits,
+						$misses,
+						$size
+					),
+				];
+			}
 		}
 
-		$wp_admin_bar->add_node([
-			'parent' => 'icc-gg-wordpress-super-cache-info',
-			'id' => 'icc-gg-wordpress-super-cache-info-details',
-			'title' => $value,
-			'href' => $redis_status && ICC_GG_WordPress_Super_Cache_Metrics::is_enabled() ? network_admin_url( $this->page . '#redis' ) : '',
-			'meta' => [
-				'title' => $title,
-			],
-		]);
+		if ( $local->is_enabled() ) {
+			$local_stats = $local->cache_stats();
+			$pages = number_format_i18n( $local_stats['pages'] );
+			$local_size = size_format( $local_stats['size'], 2 );
+
+			$stats[] = [
+				'slug' => 'local',
+				'title' => sprintf(
+					'%s &mdash; %s',
+					esc_html__( 'Page Cache', 'icc-gg-wordpress-super-cache' ),
+					sprintf(
+						/* translators: 1: Number of cached pages, 2: Human-readable cache size. */
+						esc_html( _n( '%1$s page, %2$s', '%1$s pages, %2$s', $local_stats['pages'], 'icc-gg-wordpress-super-cache' ) ),
+						esc_html( $pages ),
+						esc_html( $local_size )
+					)
+				),
+				'tooltip' => sprintf(
+					/* translators: 1: Number of cached pages, 2: Human-readable cache size, 3: Human readable time difference. */
+					__( 'Cached pages: %1$s, Size: %2$s, Newest entry %3$s ago', 'icc-gg-wordpress-super-cache' ),
+					$pages,
+					$local_size,
+					human_time_diff( $local_stats['newest'], time() )
+				),
+			];
+		}
+
+		if ( $varnish->is_enabled() ) {
+			$status = $varnish->get_status();
+			$endpoint = $varnish->endpoint_url();
+
+			$stats[] = [
+				'slug' => 'varnish',
+				'title' => sprintf(
+					'%s &mdash; %s',
+					esc_html__( 'Varnish Cache', 'icc-gg-wordpress-super-cache' ),
+					sprintf(
+						/* translators: %s = The status of the Varnish cache. */
+						esc_html__( 'Status: %s', 'icc-gg-wordpress-super-cache' ),
+						esc_html( $status )
+					)
+				),
+				'tooltip' => is_wp_error( $endpoint )
+					? $status
+					: sprintf(
+						/* translators: 1: Varnish status, 2: URL of the purge endpoint. */
+						__( 'Varnish status: %1$s. Purge endpoint: %2$s', 'icc-gg-wordpress-super-cache' ),
+						$status,
+						$endpoint
+					),
+			];
+		}
+
+		if ( $nginx->is_enabled() ) {
+			$nginx_stats = $nginx->get_cache_stats();
+			$files = number_format_i18n( $nginx_stats['files'] );
+			$nginx_size = size_format( $nginx_stats['size'], 2 );
+
+			$stats[] = [
+				'slug' => 'nginx',
+				'title' => sprintf(
+					'%s &mdash; %s',
+					esc_html__( 'nginx FastCGI', 'icc-gg-wordpress-super-cache' ),
+					sprintf(
+						/* translators: 1: Number of cached files, 2: Human-readable cache size. */
+						esc_html( _n( '%1$s file, %2$s', '%1$s files, %2$s', $nginx_stats['files'], 'icc-gg-wordpress-super-cache' ) ),
+						esc_html( $files ),
+						esc_html( $nginx_size )
+					)
+				),
+				'tooltip' => sprintf(
+					/* translators: 1: Number of cached files, 2: Human-readable cache size. */
+					__( 'Cached files: %1$s, Size: %2$s', 'icc-gg-wordpress-super-cache' ),
+					$files,
+					$nginx_size
+				),
+			];
+		}
+
+		return $stats;
 	}
 
 	/**
@@ -1281,6 +1403,51 @@ class ICC_GG_WordPress_Super_Cache_Plugin
 
 				#wpadminbar:not(.mobile) .ab-top-menu > li.icc-gg-wordpress-super-cache-error:hover > .ab-item {
 					background: #b30000;
+					color: #fff;
+				}
+
+				/* Flush actions: black block. */
+				#wpadminbar #wp-admin-bar-icc-gg-wordpress-super-cache-default {
+					background: #000;
+				}
+
+				#wpadminbar #wp-admin-bar-icc-gg-wordpress-super-cache-default > li > .ab-item {
+					color: #f0f0f1;
+				}
+
+				#wpadminbar #wp-admin-bar-icc-gg-wordpress-super-cache-default > li > .ab-item:hover,
+				#wpadminbar #wp-admin-bar-icc-gg-wordpress-super-cache-default > li > .ab-item:focus {
+					background: #1d2327;
+					color: #72aee6;
+				}
+
+				/* Settings shortcuts: gray block. */
+				#wpadminbar #wp-admin-bar-icc-gg-wordpress-super-cache-tabs {
+					background: #2c3338;
+				}
+
+				#wpadminbar #wp-admin-bar-icc-gg-wordpress-super-cache-tabs > li > .ab-item {
+					color: #f0f0f1;
+				}
+
+				#wpadminbar #wp-admin-bar-icc-gg-wordpress-super-cache-tabs > li > .ab-item:hover,
+				#wpadminbar #wp-admin-bar-icc-gg-wordpress-super-cache-tabs > li > .ab-item:focus {
+					background: #3c434a;
+					color: #72aee6;
+				}
+
+				/* Cache statistics: its own colour, so it never looks like another settings list. */
+				#wpadminbar #wp-admin-bar-icc-gg-wordpress-super-cache-stats {
+					background: #135e96;
+				}
+
+				#wpadminbar #wp-admin-bar-icc-gg-wordpress-super-cache-stats > li > .ab-item {
+					color: #fff;
+				}
+
+				#wpadminbar #wp-admin-bar-icc-gg-wordpress-super-cache-stats > li > .ab-item:hover,
+				#wpadminbar #wp-admin-bar-icc-gg-wordpress-super-cache-stats > li > .ab-item:focus {
+					background: #1c6bb0;
 					color: #fff;
 				}
 			</style>
@@ -2176,6 +2343,10 @@ HTML;
 
 		$local = ICC_GG_WordPress_Super_Cache_Local_Cache::instance();
 		$registry = ICC_GG_WordPress_Super_Cache_Page_Cache::instance();
+
+		// The opt-in has to be stored before the backend is switched, otherwise
+		// enabling a second page cache would be refused by the default rule.
+		$registry->set_exclusive( empty( $input['allow_multiple'] ) );
 
 		$settings = $local->sanitize_settings( $input );
 

@@ -91,12 +91,16 @@ $local_dropin_broken = in_array( $local_dropin_state, [ 'foreign', 'outdated', '
 
 			<p class="description">
 				<?php
+				$local_enabled_labels = array_map( [ $registry, 'label' ], $registry->enabled_backends() );
+
 				echo esc_html(
-					sprintf(
-						/* translators: %s = Active page cache backend label. */
-						__( 'Active page cache backend: %s', 'icc-gg-wordpress-super-cache' ),
-						$registry->label( $registry->active() )
-					)
+					$local_enabled_labels
+						? sprintf(
+							/* translators: %s = Comma separated list of enabled page cache backends. */
+							__( 'Enabled page cache backends: %s', 'icc-gg-wordpress-super-cache' ),
+							implode( ', ', $local_enabled_labels )
+						)
+						: __( 'No page cache backend is enabled.', 'icc-gg-wordpress-super-cache' )
 				);
 				?>
 			</p>
@@ -302,12 +306,44 @@ $local_checkboxes = [
 				</label>
 
 				<p class="description">
-					<?php esc_html_e( 'Only one page cache backend can be enabled at a time: enabling this one requires disabling the Varnish Cache and nginx FastCGI page caches first.', 'icc-gg-wordpress-super-cache' ); ?>
+					<?php if ( $registry->is_exclusive() ) : ?>
+						<?php esc_html_e( 'Only one page cache backend can be enabled at a time: enabling this one requires disabling the Varnish Cache and nginx FastCGI page caches first, or ticking "Allow more than one page cache backend" below.', 'icc-gg-wordpress-super-cache' ); ?>
+					<?php else : ?>
+						<?php esc_html_e( 'Every enabled page cache works independently, so this one can stay on together with the Varnish Cache and the nginx FastCGI cache.', 'icc-gg-wordpress-super-cache' ); ?>
+					<?php endif; ?>
 				</p>
 
 				<?php if ( $local->is_overridden( 'enabled' ) ) : ?>
 					<p class="description">
 						<?php esc_html_e( 'Overridden by the ICC_GG_SUPER_CACHE_LOCAL_ENABLED constant in wp-config.php.', 'icc-gg-wordpress-super-cache' ); ?>
+					</p>
+				<?php endif; ?>
+			</td>
+		</tr>
+
+		<tr>
+			<th scope="row"><?php esc_html_e( 'Multiple Backends', 'icc-gg-wordpress-super-cache' ); ?></th>
+			<td>
+				<input type="hidden" name="icc_gg_wordpress_super_cache_local[allow_multiple]" value="0" />
+				<input
+					type="checkbox"
+					id="icc-gg-wordpress-super-cache-local-allow-multiple"
+					name="icc_gg_wordpress_super_cache_local[allow_multiple]"
+					value="1"
+					<?php checked( ! $registry->is_exclusive() ); ?>
+					<?php disabled( $registry->is_exclusivity_forced() ); ?>
+				/>
+				<label for="icc-gg-wordpress-super-cache-local-allow-multiple">
+					<?php esc_html_e( 'Allow more than one page cache backend at the same time', 'icc-gg-wordpress-super-cache' ); ?>
+				</label>
+
+				<p class="description">
+					<?php esc_html_e( 'Leave this off to keep a single page cache, as in previous versions. Turn it on to stack layers, for example Varnish in front of the nginx FastCGI cache; every backend then keeps its own status, settings and flush action.', 'icc-gg-wordpress-super-cache' ); ?>
+				</p>
+
+				<?php if ( $registry->is_exclusivity_forced() ) : ?>
+					<p class="description">
+						<?php esc_html_e( 'Overridden by the icc_gg_wordpress_super_cache_page_cache_exclusive filter.', 'icc-gg-wordpress-super-cache' ); ?>
 					</p>
 				<?php endif; ?>
 			</td>

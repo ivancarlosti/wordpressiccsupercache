@@ -13,7 +13,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 
 $icc_page_cache_registry = ICC_GG_WordPress_Super_Cache_Page_Cache::instance();
-$icc_page_cache_conflicts = $icc_page_cache_registry->enabled_backends();
+$icc_page_cache_enabled = $icc_page_cache_registry->enabled_backends();
+$icc_page_cache_labels = implode( ', ', array_map( [ $icc_page_cache_registry, 'label' ], $icc_page_cache_enabled ) );
+$icc_page_cache_conflict = count( $icc_page_cache_enabled ) > 1 && $icc_page_cache_registry->is_exclusive();
 ?>
 <div id="icc-gg-wordpress-super-cache" class="wrap">
 
@@ -23,12 +25,20 @@ $icc_page_cache_conflicts = $icc_page_cache_registry->enabled_backends();
 
 	<?php settings_errors(); ?>
 
-	<?php if ( count( $icc_page_cache_conflicts ) > 1 ) : ?>
+	<?php if ( $icc_page_cache_conflict ) : ?>
 		<div class="notice notice-warning">
 			<p>
 				<strong><?php esc_html_e( 'More than one page cache is enabled:', 'icc-gg-wordpress-super-cache' ); ?></strong>
-				<?php echo esc_html( implode( ', ', array_map( [ $icc_page_cache_registry, 'label' ], $icc_page_cache_conflicts ) ) ); ?>.
-				<?php esc_html_e( 'Only one page cache backend can be active at a time. Disable the others below, or remove the constants in wp-config.php that force them.', 'icc-gg-wordpress-super-cache' ); ?>
+				<?php echo esc_html( $icc_page_cache_labels ); ?>.
+				<?php esc_html_e( 'Only one page cache backend can be active at a time. Disable the others below, tick "Allow more than one page cache backend" on the Page Cache tab, or remove the constants in wp-config.php that force them.', 'icc-gg-wordpress-super-cache' ); ?>
+			</p>
+		</div>
+	<?php elseif ( count( $icc_page_cache_enabled ) > 1 ) : ?>
+		<div class="notice notice-info">
+			<p>
+				<strong><?php esc_html_e( 'Page caches running together:', 'icc-gg-wordpress-super-cache' ); ?></strong>
+				<?php echo esc_html( $icc_page_cache_labels ); ?>.
+				<?php esc_html_e( 'Each one keeps its own flush action and its own statistics in the admin bar.', 'icc-gg-wordpress-super-cache' ); ?>
 			</p>
 		</div>
 	<?php endif; ?>

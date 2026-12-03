@@ -142,9 +142,10 @@ The admin screens in [`docs/screenshots`](screenshots/README.md) are captured fr
 regenerated after a UI change:
 
 1. Start the end-to-end stack and add a few posts plus a handful of media library images.
-2. Enable the backend you want to document. Only one page cache can be active, so capture the **Page Cache**,
-   **Varnish Cache** and **nginx FastCGI** tabs in separate passes; force a conflict by defining
-   `ICC_GG_SUPER_CACHE_NGINX_ENABLED` in `wp-config.php` if you need the warning screenshot.
+2. Enable the backend you want to document. The single-backend rule is on by default, so capture the **Page
+   Cache**, **Varnish Cache** and **nginx FastCGI** tabs in separate passes; force a conflict by defining
+   `ICC_GG_SUPER_CACHE_NGINX_ENABLED` in `wp-config.php` if you need the warning screenshot, and tick
+   **Allow more than one page cache backend** for the stacked-layers screenshot.
 3. Warm the cache by requesting a few front-end pages, then flush the one minute stats transient
    (`wp eval 'ICC_GG_WordPress_Super_Cache_Local_Cache::instance()->flush_stats_cache();'`) so the tab shows
    current numbers.

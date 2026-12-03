@@ -9,7 +9,7 @@ Varnish itself: it sends purge requests and shows the VCL snippets that accept t
 
 | Setting | Description |
 |---|---|
-| Varnish Cache | Enable the backend (mutually exclusive with the local page cache and nginx FastCGI) |
+| Varnish Cache | Enable the backend (mutually exclusive with the local page cache and nginx FastCGI by default) |
 | Varnish Host | Address Varnish listens on (`127.0.0.1`, a Docker service name, …) |
 | Port | Port Varnish listens on (default `6081`) |
 | Purge Method | `PURGE` for a single URL, `BAN` for Varnish 4+ pattern bans |
@@ -132,8 +132,10 @@ wp icc-gg-wordpress-super-cache varnish-purge /about/
 
 ## Notes
 
-- Varnish normally sits in front of nginx, so a site that runs both layers on purpose can lift the
-  mutual exclusion with the `icc_gg_wordpress_super_cache_page_cache_exclusive` filter.
+- Varnish normally sits in front of nginx, so a site that runs both layers on purpose can tick **Allow more
+  than one page cache backend** on the **Page Cache** tab, or use the
+  `icc_gg_wordpress_super_cache_page_cache_exclusive` filter in `wp-config.php`. Both backends then keep
+  their own flush action and statistics.
 - Purging only removes objects Varnish knows about. If the VCL ignores cookies, logged-in users may
   receive cached pages; add the usual `Cookie`/`Authorization` bypass rules to your VCL — the
   **Exclusions** snippet above already does it.

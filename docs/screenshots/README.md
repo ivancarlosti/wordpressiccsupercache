@@ -12,7 +12,7 @@ the site and the local page cache warmed by real traffic.
 | [`admin-nginx.png`](admin-nginx.png) | nginx FastCGI tab | Cache zone path, auto purge, the exclusivity hint and the FastCGI configuration, including the generated exclusion bypasses |
 | [`admin-images.png`](admin-images.png) | Optimize Images tab | `3 of 6 images optimized`, supported formats detected at runtime, quality, dimensions, size cap and the batch optimizer |
 | [`admin-conflict.png`](admin-conflict.png) | Page cache conflict | Two backends forced on by a `wp-config.php` constant: the page-level warning plus the per-tab override hint |
-| [`admin-bar.png`](admin-bar.png) | Admin bar | The **Clear Page Cache** entry for the enabled backend, the settings shortcuts (including **Varnish Cache Settings** and **nginx FastCGI Settings**) and **Not enabled** for the disabled ones |
+| [`admin-bar.png`](admin-bar.png) | Admin bar | The **Super Cache** menu: the black flush block with **Flush Redis Object Cache** and **Clear Page Cache**, the gray settings block (**Redis Object Cache Settings**, **Page Cache Settings**, **Varnish Cache Settings**, **nginx FastCGI Settings**, **Optimize Images Settings**) and the stats block with one row per enabled cache |
 
 ## Regenerating
 

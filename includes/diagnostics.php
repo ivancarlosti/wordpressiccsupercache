@@ -82,9 +82,14 @@ $varnish = ICC_GG_WordPress_Super_Cache_Varnish_Cache::instance();
 $local_stats = $local->cache_stats();
 
 $info['Page Cache'] = $registry->get_status();
-$info['Page Cache Backend'] = $registry->active() !== '' ? $registry->label( $registry->active() ) : '(none)';
-$info['Page Cache Conflicts'] = count( $registry->enabled_backends() ) > 1
-	? implode( ', ', array_map( [ $registry, 'label' ], $registry->enabled_backends() ) )
+
+$page_cache_enabled = $registry->enabled_backends();
+$page_cache_labels = implode( ', ', array_map( [ $registry, 'label' ], $page_cache_enabled ) );
+
+$info['Page Cache Backends'] = $page_cache_enabled ? $page_cache_labels : '(none)';
+$info['Page Cache Exclusive'] = $registry->is_exclusive() ? 'Yes' : 'No';
+$info['Page Cache Conflicts'] = $registry->is_exclusive() && count( $page_cache_enabled ) > 1
+	? $page_cache_labels
 	: 'None';
 
 $info['Local Page Cache'] = $local->get_status();

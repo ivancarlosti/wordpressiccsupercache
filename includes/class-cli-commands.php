@@ -263,23 +263,37 @@ class ICC_GG_WordPress_Super_Cache_CLI_Commands extends WP_CLI_Command
 		$local = ICC_GG_WordPress_Super_Cache_Local_Cache::instance();
 		$stats = $local->cache_stats();
 
+		$enabled = $registry->enabled_backends();
+
 		WP_CLI::line( sprintf( '%s: %s', __( 'Page Cache', 'icc-gg-wordpress-super-cache' ), $registry->get_status() ) );
 
 		WP_CLI::line(
 			sprintf(
 				'%s: %s',
-				__( 'Active Backend', 'icc-gg-wordpress-super-cache' ),
-				$registry->active() !== '' ? $registry->label( $registry->active() ) : __( '(none)', 'icc-gg-wordpress-super-cache' )
+				__( 'Enabled Backends', 'icc-gg-wordpress-super-cache' ),
+				$enabled
+					? implode( ', ', array_map( [ $registry, 'label' ], $enabled ) )
+					: __( '(none)', 'icc-gg-wordpress-super-cache' )
 			)
 		);
 
 		WP_CLI::line(
 			sprintf(
 				'%s: %s',
-				__( 'Conflicts', 'icc-gg-wordpress-super-cache' ),
-				implode( ', ', array_map( [ $registry, 'label' ], $registry->enabled_backends() ) )
+				__( 'Exclusive', 'icc-gg-wordpress-super-cache' ),
+				$registry->is_exclusive() ? __( 'Yes', 'icc-gg-wordpress-super-cache' ) : __( 'No', 'icc-gg-wordpress-super-cache' )
 			)
 		);
+
+		if ( $registry->is_exclusive() && count( $enabled ) > 1 ) {
+			WP_CLI::line(
+				sprintf(
+					'%s: %s',
+					__( 'Conflicts', 'icc-gg-wordpress-super-cache' ),
+					implode( ', ', array_map( [ $registry, 'label' ], $enabled ) )
+				)
+			);
+		}
 
 		WP_CLI::line( sprintf( '%s: %s', __( 'Local Page Cache', 'icc-gg-wordpress-super-cache' ), $local->get_status() ) );
 		WP_CLI::line( sprintf( '%s: %s', __( 'Loader', 'icc-gg-wordpress-super-cache' ), $local->bootstrap_mode() ) );

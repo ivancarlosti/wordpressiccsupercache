@@ -1,6 +1,6 @@
 # ICC.gg WordPress Super Cache
 
-A WordPress plugin that provides a persistent object cache backend powered by Redis®¹, three mutually exclusive page cache backends (local PHP page cache, Varnish Cache and nginx FastCGI) and a media library image optimizer. It supports Predis, PhpRedis, Relay, replication, sentinels, clustering and WP-CLI.
+A WordPress plugin that provides a persistent object cache backend powered by Redis®¹, three page cache backends (local PHP page cache, Varnish Cache and nginx FastCGI) that are mutually exclusive by default, and a media library image optimizer. It supports Predis, PhpRedis, Relay, replication, sentinels, clustering and WP-CLI.
 
 <!-- buttons -->
 [![Stars](https://img.shields.io/github/stars/ivancarlosti/wordpressiccsupercache?label=⭐%20Stars&color=gold&style=flat)](https://github.com/ivancarlosti/wordpressiccsupercache/stargazers)
@@ -29,12 +29,12 @@ A WordPress plugin that provides a persistent object cache backend powered by Re
 - **Recoverable Loader** — Report the state of `advanced-cache.php` and rewrite it on demand, with a backup, when the file is missing, damaged, outdated or owned by another plugin
 - **Varnish Cache Support** — Send `PURGE`/`BAN` requests to a Varnish instance, test the connection and copy the matching VCL snippets (purges and exclusions)
 - **nginx FastCGI Page Cache** — Purge a FastCGI, Proxy or uWSGI cache zone automatically or manually, with an nginx snippet generated from your exclusions
-- **One Page Cache at a Time** — The local, Varnish Cache and nginx FastCGI backends are mutually exclusive, so a page can never be cached twice
+- **One Page Cache by Default** — The local, Varnish Cache and nginx FastCGI backends are mutually exclusive unless you tick **Allow more than one page cache backend**, so a page is never cached twice by accident
 - **Image Optimizer** — Compress the media library, cap image dimensions and file size, and store new uploads as WebP; formats are detected at runtime
 - **Metrics Dashboard** — Track hit ratio, hits, misses, cache size, calls and response time with charts
 - **Diagnostics** — Inspect the Redis server, client, connection and key configuration
 - **Dashboard Widget** — View cache performance directly from the WordPress dashboard
-- **Admin Bar Integration** — See cache status and flush the cache from the admin bar
+- **Admin Bar Integration** — A **Super Cache** menu split into a black flush block (Redis, Page Cache, Varnish Cache and nginx FastCGI), a gray settings block and a stats block with the counters of every enabled cache
 - **Query Monitor Integration** — Inspect cache activity with the Query Monitor plugin
 - **WP-CLI Support** — Enable, disable, update and inspect the object cache from the command line
 - **Multisite Support** — Network-aware settings and cache groups
@@ -51,7 +51,7 @@ traffic. The files live in [`docs/screenshots`](docs/screenshots), together with
 |---|---|
 | **Page Cache** — loader state, `advanced-cache.php` status, `WP_CACHE`, cached pages and size, expiry, behaviour, prefilled exclusions, clear cache and maintenance<br><img src="docs/screenshots/admin-page-cache.png" alt="Page Cache tab" width="440"> | **Varnish Cache** — purge endpoint plus a passing connection test with the headers it received and the VCL snippets to paste<br><img src="docs/screenshots/admin-varnish.png" alt="Varnish Cache tab" width="440"> |
 | **nginx FastCGI** — cache zone, auto purge and the FastCGI configuration, including the generated exclusion bypasses<br><img src="docs/screenshots/admin-nginx.png" alt="nginx FastCGI tab" width="440"> | **Optimize Images** — library progress, formats detected at runtime, quality, dimensions, size cap and the batch optimizer<br><img src="docs/screenshots/admin-images.png" alt="Optimize Images tab" width="440"> |
-| **One page cache at a time** — a second backend forced on by a `wp-config.php` constant is reported instead of silently fighting the active one<br><img src="docs/screenshots/admin-conflict.png" alt="Page cache conflict notice" width="440"> | **Admin bar** — a clear cache action for every enabled backend and a shortcut to each tab<br><img src="docs/screenshots/admin-bar.png" alt="Admin bar cache actions" width="440"> |
+| **One page cache at a time** — a second backend forced on by a `wp-config.php` constant is reported instead of silently fighting the active one<br><img src="docs/screenshots/admin-conflict.png" alt="Page cache conflict notice" width="440"> | **Admin bar** — flush actions for every enabled backend, a shortcut to each tab and a stats row per cache<br><img src="docs/screenshots/admin-bar.png" alt="Admin bar cache actions" width="440"> |
 
 ## Requirements
 
@@ -291,14 +291,16 @@ bar grows a **Clear Page Cache** / **Purge Varnish Cache** / **Purge nginx FastC
 backend that is enabled. Trying to enable a second backend is rejected with a message naming the backend
 that is already active — nothing is ever disabled behind your back.
 
-Advanced setups that intentionally run Varnish in front of nginx can lift the rule:
+Sites that intentionally run Varnish in front of nginx can stack the layers: tick **Allow more than one
+page cache backend** on the **Page Cache** tab. The rule stays on by default, and while it is off every
+backend keeps its own status, settings, flush action and statistics. A filter can force either way:
 
 ```php
 add_filter( 'icc_gg_wordpress_super_cache_page_cache_exclusive', '__return_false' );
 ```
 
-The active backend is stored in the `icc_gg_wordpress_super_cache_page_cache` option and can be forced
-with `ICC_GG_SUPER_CACHE_PAGE_CACHE` (`local`, `varnish` or `nginx`).
+The enabled backends are stored in the `icc_gg_wordpress_super_cache_page_cache` option, together with the
+primary one, which can be forced with `ICC_GG_SUPER_CACHE_PAGE_CACHE` (`local`, `varnish` or `nginx`).
 
 ### Exclusions across backends
 
@@ -425,7 +427,7 @@ The plugin provides actions and filters for customization. See [`object-cache.ph
 - `icc_gg_wordpress_super_cache_manager_capability` — Modify the capability required to manage Redis
 - `icc_gg_wordpress_super_cache_nginx_purge_actions` — Modify the hooks that trigger an automatic Nginx cache purge
 - `icc_gg_wordpress_super_cache_nginx_excluded_post_types` — Exclude post types from triggering an Nginx cache purge
-- `icc_gg_wordpress_super_cache_page_cache_exclusive` — Return `false` to allow several page cache backends at once
+- `icc_gg_wordpress_super_cache_page_cache_exclusive` — Override the **Allow more than one page cache backend** setting (`false` allows several at once)
 - `icc_gg_wordpress_super_cache_page_cache_backends` — Modify the registered page cache backends (`slug => label`)
 - `icc_gg_wordpress_super_cache_page_cache_purge_actions` — Modify the hooks that trigger a page cache purge
 - `icc_gg_wordpress_super_cache_local_cache_config` — Modify the configuration compiled for the page cache engine

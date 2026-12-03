@@ -14,6 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /** @var \ICC_GG_WordPress_Super_Cache_Plugin $roc */
 $varnish = ICC_GG_WordPress_Super_Cache_Varnish_Cache::instance();
+$registry = ICC_GG_WordPress_Super_Cache_Page_Cache::instance();
 
 $varnish_settings = $varnish->get_settings();
 $varnish_enabled = $varnish->is_enabled();
@@ -96,7 +97,11 @@ $varnish_test = get_transient( 'icc_gg_wordpress_super_cache_varnish_test' );
 				</label>
 
 				<p class="description">
-					<?php esc_html_e( 'Only one page cache backend can be enabled at a time: enabling Varnish Cache requires disabling the local page cache and the nginx FastCGI cache first.', 'icc-gg-wordpress-super-cache' ); ?>
+					<?php if ( $registry->is_exclusive() ) : ?>
+						<?php esc_html_e( 'Only one page cache backend can be enabled at a time: enabling Varnish Cache requires disabling the local page cache and the nginx FastCGI cache first, or ticking "Allow more than one page cache backend" on the Page Cache tab.', 'icc-gg-wordpress-super-cache' ); ?>
+					<?php else : ?>
+						<?php esc_html_e( 'Varnish can stay enabled together with the other page caches; visitors are answered by the layer closest to them.', 'icc-gg-wordpress-super-cache' ); ?>
+					<?php endif; ?>
 				</p>
 
 				<?php if ( $varnish->is_overridden( 'enabled' ) ) : ?>

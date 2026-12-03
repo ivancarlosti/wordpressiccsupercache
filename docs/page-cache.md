@@ -71,7 +71,8 @@ information to code. Our own damaged loaders are also rewritten automatically on
 
 | Setting | Description |
 |---|---|
-| Page Cache | Enable the backend (mutually exclusive with Varnish Cache and nginx FastCGI) |
+| Page Cache | Enable the backend (mutually exclusive with Varnish Cache and nginx FastCGI by default) |
+| Multiple Backends | **Allow more than one page cache backend at the same time** — off by default; when off, a second backend is refused and the conflict is reported |
 | Cache Expiry | `Never`, 1 hour, 6 hours, 12 hours, 24 hours or 1 week |
 | Clear the cache when content changes | Automatic purges on post, comment, menu and theme changes |
 | Gzipped copy | Store `index.html.gz` next to the HTML file |
@@ -140,7 +141,8 @@ Regardless of the settings, the engine never caches:
 - **Purge URLs** removes the listed URLs (and their `.gz` copy); a trailing `*` removes everything below
   that path.
 - **Clear & Preload** purges and queues every public URL.
-- The admin bar shows **Clear Page Cache** while the backend is enabled.
+- The admin bar shows **Clear Page Cache** while the backend is enabled, and a stats row with the number of
+  pages and the cache size in its own block.
 
 ## Preloading
 
@@ -165,7 +167,7 @@ on low-traffic sites.
 
 | Filter | Description |
 |---|---|
-| `icc_gg_wordpress_super_cache_page_cache_exclusive` | Return `false` to allow several page caches at once |
+| `icc_gg_wordpress_super_cache_page_cache_exclusive` | Override the **Multiple Backends** checkbox; `false` allows several page caches at once, `true` always keeps one |
 | `icc_gg_wordpress_super_cache_local_cache_config` | Engine configuration before it is compiled |
 | `icc_gg_wordpress_super_cache_local_default_exclude_urls` | Patterns used as defaults and restored by **Restore default exclusions** |
 | `icc_gg_wordpress_super_cache_local_preload_urls` | URLs queued for preloading |

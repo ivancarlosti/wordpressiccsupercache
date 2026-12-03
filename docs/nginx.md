@@ -10,7 +10,7 @@ extra `PURGE` endpoint is required.
 
 | Setting | Description |
 |---|---|
-| nginx FastCGI Cache | Enable the backend (mutually exclusive with the local page cache and Varnish Cache) |
+| nginx FastCGI Cache | Enable the backend (mutually exclusive with the local page cache and Varnish Cache by default) |
 | Cache Zone Path | Absolute path used by `fastcgi_cache_path` (or `proxy_cache_path`), for example `/var/cache/nginx/site` |
 | Auto Purge | Purge the zone when posts, comments, menus or themes change |
 
@@ -96,5 +96,7 @@ wp icc-gg-wordpress-super-cache nginx-purge
   nginx worker user is usually enough.
 - `proxy_cache_path` zones work the same way, as long as the path points at the zone directory and the
   purge runs on the same server.
-- Varnish in front of nginx keeps serving stale pages after an nginx purge; purge both, or lift the
-  mutual exclusion with the `icc_gg_wordpress_super_cache_page_cache_exclusive` filter.
+- Varnish in front of nginx keeps serving stale pages after an nginx purge; purge both with their own admin
+  bar entries, or tick **Allow more than one page cache backend** on the **Page Cache** tab to keep the two
+  backends enabled together. The `icc_gg_wordpress_super_cache_page_cache_exclusive` filter does the same
+  from `wp-config.php`.

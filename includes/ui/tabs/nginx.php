@@ -14,6 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /** @var \ICC_GG_WordPress_Super_Cache_Plugin $roc */
 $nginx = ICC_GG_WordPress_Super_Cache_Nginx_Cache::instance();
+$registry = ICC_GG_WordPress_Super_Cache_Page_Cache::instance();
 
 $nginx_path = $nginx->get_cache_path();
 $nginx_enabled = $nginx->is_enabled();
@@ -177,7 +178,11 @@ CONF,
 				</label>
 
 				<p class="description">
-					<?php esc_html_e( 'Only one page cache backend can be enabled at a time: enabling nginx FastCGI requires disabling the local page cache and Varnish Cache first.', 'icc-gg-wordpress-super-cache' ); ?>
+					<?php if ( $registry->is_exclusive() ) : ?>
+						<?php esc_html_e( 'Only one page cache backend can be enabled at a time: enabling nginx FastCGI requires disabling the local page cache and Varnish Cache first, or ticking "Allow more than one page cache backend" on the Page Cache tab.', 'icc-gg-wordpress-super-cache' ); ?>
+					<?php else : ?>
+						<?php esc_html_e( 'nginx FastCGI can stay enabled together with the other page caches; visitors are answered by the layer closest to them.', 'icc-gg-wordpress-super-cache' ); ?>
+					<?php endif; ?>
 				</p>
 
 				<?php if ( $nginx->is_overridden( 'enabled' ) ) : ?>
