@@ -5,6 +5,13 @@
 
 * **cloudfront:** add AWS CloudFront page cache backend ([017f884](https://github.com/ivancarlosti/wordpressiccsupercache/commit/017f8840caf3565db8216617b705f380c4b628d6))
 
+# [3.6.0](https://github.com/ivancarlosti/wordpressiccsupercache/compare/v3.5.0...v3.6.0) (2026-12-03)
+
+
+### Features
+
+* **cloudfront:** add AWS CloudFront page cache backend ([017f884](https://github.com/ivancarlosti/wordpressiccsupercache/commit/017f8840caf3565db8216617b705f380c4b628d6))
+
 # [3.5.0](https://github.com/ivancarlosti/wordpressiccsupercache/compare/v3.4.3...v3.5.0) (2026-12-03)
 
 
