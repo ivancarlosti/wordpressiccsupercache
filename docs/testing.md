@@ -76,6 +76,14 @@ Then, through `http://localhost:8080`:
    With a real distribution, `wp icc-gg-wordpress-super-cache cloudfront-status` shows the id and the last
    invalidation, and `cloudfront-purge` creates one. `tests/cloudfront-signer.php` checks the signer against
    the published AWS `get-vanilla` vector and needs no account.
+
+   Stacked over the local page cache (tick **Allow more than one page cache backend** first), saving the
+   CloudFront tab rewrites `wp-content/icc-gg-page-cache/config.php`: `s_maxage` must match the saved
+   `max-age`, and a page cache hit must answer
+   `Cache-Control: public, max-age=0, s-maxage=600, must-revalidate` next to `X-ICC-Page-Cache: HIT`.
+   Turning CloudFront off and saving must drop `s-maxage` from the same hit. A wrong access key id makes
+   `cloudfront-purge` and **Test Connection** report
+   `CloudFront answered with HTTP 403: InvalidClientTokenId…` instead of failing silently.
 5. **Exclusivity** — try to enable a second backend and confirm the error message names the backend that
    is already enabled.
 6. **Optimize Images** — upload a large JPEG, run the optimizer and compare the file sizes in

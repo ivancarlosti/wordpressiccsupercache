@@ -98,3 +98,26 @@ header, so invalidating a CloudFront distribution would purge an empty cache.
   throttled.
 - No AWS account is available in CI: the signer test asserts the published SigV4
   `get-vanilla` vector, and the tab degrades to an explicit "not configured" state.
+
+## Outcome
+
+Shipped in v3.6.0 and exercised on the `docker/docker-compose.yml` stack (WordPress,
+PHP 8.3, nginx and Varnish in front) with a throwaway `wp eval-file` probe:
+
+- `cloudfront-status` moves from *Disabled* to *Enabled (manual purge)* and reports the
+  stored distribution id, the credentials and the `/*` path list.
+- The settings form round-trips through the real save handler; the tab renders ~11.5 kB
+  with no PHP warning and never prints the stored secret.
+- Stacked over the local page cache, a hit answers
+  `Cache-Control: public, max-age=0, s-maxage=600, must-revalidate` next to
+  `X-ICC-Page-Cache: HIT`, and anonymous dynamic responses answer
+  `public, max-age=600, s-maxage=600` plus `Expires`.
+- A purge with a fake key reaches the AWS API and reports
+  `CloudFront answered with HTTP 403: InvalidClientTokenId … (check the access key id.)`,
+  the same message shown by the Test Connection probe.
+- Saving the tab now rewrites `wp-content/icc-gg-page-cache/config.php`. Without that
+  refresh the compiled `s_maxage` stayed at `0`, so a site that cached pages before
+  enabling CloudFront never told the edge to keep them; that gap was found during this
+  verification and fixed on top of v3.6.0.
+- Still unverified: a real invalidation (`201 Created`, `InProgress` → `Completed`) needs
+  an AWS account and a live distribution, and the tab screenshot waits for one.

@@ -1203,6 +1203,14 @@ msgstr[1] "%d कैश्ड प्रविष्टियाँ मिटा 
 msgid "Varnish settings saved."
 msgstr "वार्निश सेटिंग सहेजी गईं."
 
+#. translators: %s = The reason the page cache configuration could not be written.
+#: includes/class-plugin.php:2718
+#, php-format
+msgid ""
+"CloudFront settings saved, but the page cache configuration could not be "
+"refreshed: %s"
+msgstr ""
+
 #: includes/class-plugin.php:2707
 msgid "CloudFront settings saved."
 msgstr ""

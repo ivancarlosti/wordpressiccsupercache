@@ -2703,6 +2703,27 @@ HTML;
 			$registry->set_active( ICC_GG_WordPress_Super_Cache_Page_Cache::CLOUDFRONT, false );
 		}
 
+		// A page cache hit is answered before WordPress boots, so the engine keeps
+		// its own copy of the CloudFront lifetime. Refresh it on every save, or a
+		// new max-age (or a toggle) would never reach the cached responses.
+		$local = ICC_GG_WordPress_Super_Cache_Local_Cache::instance();
+
+		if ( $local->is_enabled() ) {
+			$runtime = $local->write_runtime_files();
+
+			if ( is_wp_error( $runtime ) ) {
+				$this->add_action_message(
+					sprintf(
+						// translators: %s = The reason the page cache configuration could not be written.
+						__( 'CloudFront settings saved, but the page cache configuration could not be refreshed: %s', 'icc-gg-wordpress-super-cache' ),
+						$runtime->get_error_message()
+					),
+					'error',
+					'cloudfront'
+				);
+			}
+		}
+
 		$this->add_action_message(
 			__( 'CloudFront settings saved.', 'icc-gg-wordpress-super-cache' ),
 			'updated',

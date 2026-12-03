@@ -1240,6 +1240,14 @@ msgstr[1] "Les entrées mises en cache %d ont été purgées."
 msgid "Varnish settings saved."
 msgstr "Paramètres de vernis enregistrés."
 
+#. translators: %s = The reason the page cache configuration could not be written.
+#: includes/class-plugin.php:2718
+#, php-format
+msgid ""
+"CloudFront settings saved, but the page cache configuration could not be "
+"refreshed: %s"
+msgstr ""
+
 #: includes/class-plugin.php:2707
 msgid "CloudFront settings saved."
 msgstr ""

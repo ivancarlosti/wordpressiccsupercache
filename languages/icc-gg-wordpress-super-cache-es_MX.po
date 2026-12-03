@@ -1239,6 +1239,14 @@ msgstr[1] "Se eliminaron %d entradas almacenadas en caché."
 msgid "Varnish settings saved."
 msgstr "Configuración de barniz guardada."
 
+#. translators: %s = The reason the page cache configuration could not be written.
+#: includes/class-plugin.php:2718
+#, php-format
+msgid ""
+"CloudFront settings saved, but the page cache configuration could not be "
+"refreshed: %s"
+msgstr ""
+
 #: includes/class-plugin.php:2707
 msgid "CloudFront settings saved."
 msgstr ""
