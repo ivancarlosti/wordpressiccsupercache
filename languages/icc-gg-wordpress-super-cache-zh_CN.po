@@ -42,11 +42,11 @@ msgstr ""
 msgid "Object cache could not be enabled. Redis server is unreachable: %s"
 msgstr "无法启用对象缓存。 Redis 服务器无法访问：%s"
 
-#: includes/class-cli-commands.php:86 includes/class-plugin.php:1650
+#: includes/class-cli-commands.php:86 includes/class-plugin.php:1720
 msgid "Object cache enabled."
 msgstr "启用对象缓存。"
 
-#: includes/class-cli-commands.php:88 includes/class-plugin.php:1656
+#: includes/class-cli-commands.php:88 includes/class-plugin.php:1726
 msgid "Object cache could not be enabled."
 msgstr "无法启用对象缓存。"
 
@@ -54,11 +54,11 @@ msgstr "无法启用对象缓存。"
 msgid "No object cache drop-in found."
 msgstr "未找到对象缓存插入项。"
 
-#: includes/class-cli-commands.php:137 includes/class-plugin.php:1680
+#: includes/class-cli-commands.php:137 includes/class-plugin.php:1750
 msgid "Object cache disabled."
 msgstr "对象缓存已禁用。"
 
-#: includes/class-cli-commands.php:139 includes/class-plugin.php:1686
+#: includes/class-cli-commands.php:139 includes/class-plugin.php:1756
 msgid "Object cache could not be disabled."
 msgstr "无法禁用对象缓存。"
 
@@ -69,16 +69,16 @@ msgid ""
 "Object cache drop-in could not be updated. Redis server is unreachable: %s"
 msgstr "无法更新对象缓存插入。 Redis 服务器无法访问：%s"
 
-#: includes/class-cli-commands.php:186 includes/class-plugin.php:1711
+#: includes/class-cli-commands.php:186 includes/class-plugin.php:1781
 msgid "Updated object cache drop-in and enabled Redis object cache."
 msgstr "更新了对象缓存插入并启用了 Redis 对象缓存。"
 
-#: includes/class-cli-commands.php:188 includes/class-plugin.php:1717
+#: includes/class-cli-commands.php:188 includes/class-plugin.php:1787
 msgid "Object cache drop-in could not be updated."
 msgstr "无法更新对象缓存插入。"
 
-#: includes/class-cli-commands.php:207 includes/class-page-cache.php:120
-#: includes/class-plugin.php:244 includes/class-plugin.php:1370
+#: includes/class-cli-commands.php:207 includes/class-page-cache.php:128
+#: includes/class-plugin.php:250 includes/class-plugin.php:1396
 msgid "nginx FastCGI"
 msgstr "nginx FastCGI"
 
@@ -86,20 +86,23 @@ msgstr "nginx FastCGI"
 msgid "Cache Zone Path"
 msgstr "缓存区路径"
 
-#: includes/class-cli-commands.php:213
+#: includes/class-cli-commands.php:213 includes/class-cli-commands.php:271
+#: includes/ui/tabs/cloudfront.php:43
 msgid "(not set)"
 msgstr "（未设置）"
 
-#: includes/class-cli-commands.php:220 includes/ui/tabs/varnish.php:205
+#: includes/class-cli-commands.php:220 includes/class-cli-commands.php:286
+#: includes/ui/tabs/cloudfront.php:371 includes/ui/tabs/varnish.php:205
 msgid "Auto Purge"
 msgstr "自动清除"
 
-#: includes/class-cli-commands.php:221
+#: includes/class-cli-commands.php:221 includes/class-cli-commands.php:287
 msgid "Enabled"
 msgstr "已启用"
 
-#: includes/class-cli-commands.php:221 includes/class-local-cache.php:432
-#: includes/class-nginx-cache.php:525 includes/class-plugin.php:661
+#: includes/class-cli-commands.php:221 includes/class-cli-commands.php:287
+#: includes/class-cloudfront-cache.php:349 includes/class-local-cache.php:432
+#: includes/class-nginx-cache.php:525 includes/class-plugin.php:672
 #: includes/class-qm-collector.php:79 includes/class-varnish-cache.php:326
 #: includes/ui/tabs/redis.php:72
 msgid "Disabled"
@@ -113,136 +116,328 @@ msgstr "文件"
 msgid "Size"
 msgstr "尺寸"
 
-#: includes/class-cli-commands.php:243 includes/class-plugin.php:1597
+#: includes/class-cli-commands.php:243 includes/class-plugin.php:1667
 msgid "nginx FastCGI cache purged."
 msgstr "nginx FastCGI 缓存已清除。"
 
-#: includes/class-cli-commands.php:247 includes/class-plugin.php:1615
+#: includes/class-cli-commands.php:247 includes/class-plugin.php:1685
 msgid "nginx FastCGI cache purge was skipped."
 msgstr "nginx FastCGI 缓存清除被跳过。"
 
-#: includes/class-cli-commands.php:268 includes/class-page-cache.php:118
-#: includes/class-plugin.php:234 includes/class-plugin.php:1317
+#: includes/class-cli-commands.php:265 includes/class-page-cache.php:127
+#: includes/class-plugin.php:255 includes/class-plugin.php:1421
+msgid "CloudFront (AWS)"
+msgstr ""
+
+#: includes/class-cli-commands.php:270 includes/ui/tabs/cloudfront.php:172
+msgid "Distribution ID"
+msgstr ""
+
+#: includes/class-cli-commands.php:278
+msgid "Credentials"
+msgstr ""
+
+#: includes/class-cli-commands.php:279
+msgid "Configured"
+msgstr ""
+
+#: includes/class-cli-commands.php:279
+msgid "Not configured"
+msgstr ""
+
+#: includes/class-cli-commands.php:294 includes/ui/tabs/cloudfront.php:272
+msgid "Invalidation Paths"
+msgstr ""
+
+#: includes/class-cli-commands.php:295
+msgid "Changed URL"
+msgstr ""
+
+#: includes/class-cli-commands.php:302
+msgid "Last Invalidation"
+msgstr ""
+
+#: includes/class-cli-commands.php:304 includes/class-cli-commands.php:375
+msgid "(none)"
+msgstr "（无）"
+
+#: includes/class-cli-commands.php:308 includes/class-cloudfront-cache.php:847
+#: includes/class-plugin.php:1439 includes/ui/tabs/cloudfront.php:59
+msgid "InProgress"
+msgstr ""
+
+#: includes/class-cli-commands.php:316
+msgid "Throttle"
+msgstr ""
+
+#. translators: %d = Number of seconds left before the next automatic invalidation.
+#: includes/class-cli-commands.php:320
+#, php-format
+msgid "%d seconds left"
+msgstr ""
+
+#: includes/class-cli-commands.php:323
+msgid "Ready"
+msgstr ""
+
+#: includes/class-cli-commands.php:342
+msgid "CloudFront invalidation created."
+msgstr ""
+
+#: includes/class-cli-commands.php:346
+msgid "CloudFront purge was skipped."
+msgstr ""
+
+#: includes/class-cli-commands.php:367 includes/class-page-cache.php:125
+#: includes/class-plugin.php:240 includes/class-plugin.php:1343
 #: includes/ui/tabs/local.php:293
 msgid "Page Cache"
 msgstr "页面缓存"
 
-#: includes/class-cli-commands.php:273
+#: includes/class-cli-commands.php:372
 msgid "Enabled Backends"
 msgstr ""
 
-#: includes/class-cli-commands.php:276
-msgid "(none)"
-msgstr "（无）"
-
-#: includes/class-cli-commands.php:283
+#: includes/class-cli-commands.php:382
 msgid "Exclusive"
 msgstr ""
 
-#: includes/class-cli-commands.php:284 includes/class-qm-collector.php:79
+#: includes/class-cli-commands.php:383 includes/class-qm-collector.php:79
 msgid "Yes"
 msgstr "是的"
 
-#: includes/class-cli-commands.php:284
+#: includes/class-cli-commands.php:383
 msgid "No"
 msgstr ""
 
-#: includes/class-cli-commands.php:292
+#: includes/class-cli-commands.php:391
 msgid "Conflicts"
 msgstr "冲突"
 
-#: includes/class-cli-commands.php:298
+#: includes/class-cli-commands.php:397
 msgid "Local Page Cache"
 msgstr "本地页面缓存"
 
-#: includes/class-cli-commands.php:299
+#: includes/class-cli-commands.php:398
 msgid "Loader"
 msgstr "装载机"
 
-#: includes/class-cli-commands.php:300
+#: includes/class-cli-commands.php:399
 msgid "Cache Directory"
 msgstr "缓存目录"
 
-#: includes/class-cli-commands.php:301
+#: includes/class-cli-commands.php:400
 msgid "Cached Pages"
 msgstr "缓存页面"
 
-#: includes/class-cli-commands.php:302
+#: includes/class-cli-commands.php:401
 msgid "Cache Files"
 msgstr "缓存文件"
 
-#: includes/class-cli-commands.php:303
+#: includes/class-cli-commands.php:402
 msgid "Cache Size"
 msgstr "缓存大小"
 
-#: includes/class-cli-commands.php:304
+#: includes/class-cli-commands.php:403
 msgid "Preload Queue"
 msgstr "预加载队列"
 
-#: includes/class-cli-commands.php:335
+#: includes/class-cli-commands.php:434
 msgid "Local page cache enabled."
 msgstr "启用本地页面缓存。"
 
-#: includes/class-cli-commands.php:368
+#: includes/class-cli-commands.php:467
 msgid "Local page cache disabled."
 msgstr "本地页面缓存已禁用。"
 
-#: includes/class-cli-commands.php:393
+#: includes/class-cli-commands.php:492
 msgid "Local page cache purged."
 msgstr "本地页面缓存已清除。"
 
 #. translators: %d = Number of purged cache entries.
-#: includes/class-cli-commands.php:403
+#: includes/class-cli-commands.php:502
 #, php-format
 msgid "%d cached entry purged."
 msgid_plural "%d cached entries purged."
 msgstr[0] "%d 个缓存条目已清除。"
 
-#: includes/class-cli-commands.php:423
+#: includes/class-cli-commands.php:522
 msgid "The local page cache is disabled."
 msgstr "本地页面缓存被禁用。"
 
 #. translators: 1: Number of queued URLs, 2: Number of URLs requested in this run.
-#: includes/class-cli-commands.php:432
+#: includes/class-cli-commands.php:531
 #, php-format
 msgid "%1$d URLs queued, %2$d requested now. The rest runs through WP-Cron."
 msgstr "%1$d 个 URL 已排队，现在请求 %2$d 个。其余的通过 WP-Cron 运行。"
 
-#: includes/class-cli-commands.php:453 includes/class-page-cache.php:119
-#: includes/class-plugin.php:239 includes/class-plugin.php:1343
+#: includes/class-cli-commands.php:552 includes/class-page-cache.php:126
+#: includes/class-plugin.php:245 includes/class-plugin.php:1369
 #: includes/ui/tabs/varnish.php:84
 msgid "Varnish Cache"
 msgstr "Varnish 缓存"
 
-#: includes/class-cli-commands.php:454
+#: includes/class-cli-commands.php:553
 msgid "Endpoint"
 msgstr "端点"
 
-#: includes/class-cli-commands.php:455
+#: includes/class-cli-commands.php:554
 msgid "Method"
 msgstr "方法"
 
-#: includes/class-cli-commands.php:480 includes/class-varnish-cache.php:523
+#: includes/class-cli-commands.php:579 includes/class-varnish-cache.php:523
 msgid "Varnish could not be reached."
 msgstr "无法到达清漆。"
 
-#: includes/class-cli-commands.php:483
+#: includes/class-cli-commands.php:582
 msgid "Varnish answered."
 msgstr "清漆回答道。"
 
-#: includes/class-cli-commands.php:509 includes/class-plugin.php:2282
+#: includes/class-cli-commands.php:608 includes/class-plugin.php:2362
 msgid "Varnish cache purged."
 msgstr "清漆缓存已清除。"
 
 #. translators: 1: Processed images, 2: Failed images, 3: Pending images.
-#: includes/class-cli-commands.php:542
+#: includes/class-cli-commands.php:641
 #, php-format
 msgid "Processed %1$d, failed %2$d, pending %3$d."
 msgstr "已处理 %1$d，失败 %2$d，待处理 %3$d。"
 
-#: includes/class-cli-commands.php:554
+#: includes/class-cli-commands.php:653
 msgid "Image optimization finished."
 msgstr "图像优化完成。"
+
+#: includes/class-cloudfront-cache.php:353
+msgid "Enabled (not configured)"
+msgstr ""
+
+#: includes/class-cloudfront-cache.php:357 includes/class-nginx-cache.php:539
+#: includes/class-varnish-cache.php:330
+msgid "Enabled (auto purge)"
+msgstr "Enabled (auto purge)"
+
+#: includes/class-cloudfront-cache.php:358 includes/class-nginx-cache.php:540
+#: includes/class-varnish-cache.php:331
+msgid "Enabled (manual purge)"
+msgstr "Enabled (manual purge)"
+
+#. translators: %s = The reason the request failed.
+#: includes/class-cloudfront-cache.php:418
+#, php-format
+msgid "CloudFront could not be reached: %s"
+msgstr ""
+
+#: includes/class-cloudfront-cache.php:466
+msgid "the request was rejected without a message"
+msgstr ""
+
+#: includes/class-cloudfront-cache.php:470
+msgid ""
+"check that the IAM policy allows cloudfront:CreateInvalidation and "
+"cloudfront:GetDistribution."
+msgstr ""
+
+#: includes/class-cloudfront-cache.php:471
+msgid "check the access key id."
+msgstr ""
+
+#: includes/class-cloudfront-cache.php:472
+msgid "check the secret access key and the server clock."
+msgstr ""
+
+#: includes/class-cloudfront-cache.php:473
+msgid "check the distribution id."
+msgstr ""
+
+#: includes/class-cloudfront-cache.php:474
+msgid ""
+"CloudFront is already running too many invalidations; try again in a few "
+"minutes."
+msgstr ""
+
+#: includes/class-cloudfront-cache.php:475
+msgid "the request contains too many paths."
+msgstr ""
+
+#: includes/class-cloudfront-cache.php:763
+#: includes/class-cloudfront-cache.php:871
+msgid ""
+"The CloudFront distribution id and the AWS credentials are not configured."
+msgstr ""
+
+#: includes/class-cloudfront-cache.php:782
+msgid "No CloudFront invalidation path was given."
+msgstr ""
+
+#. translators: %d = Number of seconds left before the next invalidation.
+#: includes/class-cloudfront-cache.php:796
+#, php-format
+msgid ""
+"Skipped: the previous invalidation was created less than %d seconds ago."
+msgstr ""
+
+#. translators: 1: HTTP status code, 2: Error returned by CloudFront.
+#: includes/class-cloudfront-cache.php:817
+#: includes/class-cloudfront-cache.php:930
+#, php-format
+msgid "CloudFront answered with HTTP %1$d: %2$s"
+msgstr ""
+
+#: includes/class-cloudfront-cache.php:842
+msgid "CloudFront accepted the invalidation request."
+msgstr ""
+
+#. translators: 1: Invalidation id, 2: Invalidation status.
+#: includes/class-cloudfront-cache.php:845
+#, php-format
+msgid "CloudFront created invalidation %1$s with status %2$s."
+msgstr ""
+
+#: includes/class-cloudfront-cache.php:864
+msgid "The CloudFront cache is disabled."
+msgstr ""
+
+#: includes/class-cloudfront-cache.php:913
+msgid "Save the distribution id and the AWS credentials first."
+msgstr ""
+
+#. translators: %s = Distribution status reported by CloudFront.
+#: includes/class-cloudfront-cache.php:958
+#, php-format
+msgid ""
+"The distribution was read, but its status is %s. Wait until it is Deployed."
+msgstr ""
+
+#: includes/class-cloudfront-cache.php:961
+msgid ""
+"The distribution was read and the credentials can list its invalidations."
+msgstr ""
+
+#. translators: 1: HTTP status code, 2: Error returned by CloudFront.
+#: includes/class-cloudfront-cache.php:966
+#, php-format
+msgid ""
+"The distribution was read, but listing its invalidations failed with HTTP "
+"%1$d: %2$s"
+msgstr ""
+
+#: includes/class-cloudfront-cache.php:1002
+msgid ""
+"The credentials work and CloudFront accepted the invalidation. It is applied "
+"in a few seconds."
+msgstr ""
+
+#: includes/class-cloudfront-cache.php:1004
+msgid ""
+"Invalidations are accepted, but the distribution could not be read. Check "
+"cloudfront:GetDistribution and cloudfront:ListInvalidations."
+msgstr ""
+
+#: includes/class-cloudfront-cache.php:1006
+msgid ""
+"The distribution was read, but the invalidation was rejected. Check the "
+"cloudfront:CreateInvalidation permission."
+msgstr ""
 
 #: includes/class-image-optimizer.php:157
 msgid "JPEG"
@@ -311,116 +506,116 @@ msgstr "已启用（advanced-cache.php）"
 msgid "Enabled (must-use plugin loader)"
 msgstr "已启用（必须使用插件加载器）"
 
-#: includes/class-local-cache.php:897 includes/class-local-cache.php:952
-#: includes/class-local-cache.php:1042 includes/class-nginx-cache.php:294
+#: includes/class-local-cache.php:922 includes/class-local-cache.php:977
+#: includes/class-local-cache.php:1067 includes/class-nginx-cache.php:294
 #: includes/class-nginx-cache.php:352
 msgid "Filesystem API could not be initialized."
 msgstr "文件系统 API 无法初始化。"
 
 #. translators: %s = Directory path.
-#: includes/class-local-cache.php:907
+#: includes/class-local-cache.php:932
 #, php-format
 msgid "The directory %s could not be created."
 msgstr "无法创建目录 %s。"
 
 #. translators: %s = File path.
-#: includes/class-local-cache.php:920
+#: includes/class-local-cache.php:945
 #, php-format
 msgid "The file %s could not be written."
 msgstr "The file %s could not be written."
 
 #. translators: %s = File path.
-#: includes/class-local-cache.php:933
+#: includes/class-local-cache.php:958
 #, php-format
 msgid "The file %s could not be saved."
 msgstr "The file %s could not be saved."
 
-#: includes/class-local-cache.php:963
+#: includes/class-local-cache.php:988
 msgid "The page cache engine file could not be read."
 msgstr "The page cache engine file could not be read."
 
 #. translators: %s = Cache directory path.
-#: includes/class-local-cache.php:991
+#: includes/class-local-cache.php:1016
 #, php-format
 msgid "The cache directory %s could not be created."
 msgstr "无法创建缓存目录 %s。"
 
-#: includes/class-local-cache.php:1014
+#: includes/class-local-cache.php:1039
 msgid "The loader template could not be read."
 msgstr "The loader template could not be read."
 
 #. translators: 1: Loader path, 2: Backup path.
-#: includes/class-local-cache.php:1111
+#: includes/class-local-cache.php:1136
 #, php-format
 msgid ""
 "The existing file %1$s could not be backed up to %2$s, so it was left "
 "untouched."
 msgstr "现有文件 %1$s 无法备份到 %2$s，因此保持不变。"
 
-#: includes/class-local-cache.php:1188
+#: includes/class-local-cache.php:1213
 msgid ""
 "Editing wp-config.php is disabled by the "
 "ICC_GG_SUPER_CACHE_ALLOW_WP_CONFIG_EDIT constant."
 msgstr ""
 "wp-config.php 的编辑由 ICC_GG_SUPER_CACHE_ALLOW_WP_CONFIG_EDIT 常量禁用。"
 
-#: includes/class-local-cache.php:1199
+#: includes/class-local-cache.php:1224
 msgid "wp-config.php could not be located."
 msgstr "wp-config.php could not be located."
 
-#: includes/class-local-cache.php:1203
+#: includes/class-local-cache.php:1228
 msgid "File modifications are not allowed on this installation."
 msgstr "此安装不允许修改文件。"
 
-#: includes/class-local-cache.php:1209
+#: includes/class-local-cache.php:1234
 msgid ""
 "WP_CONTENT_DIR is customized, so WP_CACHE has to be added to wp-config.php "
 "manually."
 msgstr ""
 "WP_CONTENT_DIR 是自定义的，因此必须手动将 WP_CACHE 添加到 wp-config.php。"
 
-#: includes/class-local-cache.php:1214
+#: includes/class-local-cache.php:1239
 msgid "wp-config.php is not writable."
 msgstr "wp-config.php is not writable."
 
-#: includes/class-local-cache.php:1220
+#: includes/class-local-cache.php:1245
 msgid "wp-config.php could not be read."
 msgstr "wp-config.php could not be read."
 
-#: includes/class-local-cache.php:1240
+#: includes/class-local-cache.php:1265
 msgid ""
 "The WP_CACHE constant in wp-config.php could not be updated automatically."
 msgstr "wp-config.php 中的 WP_CACHE 常量无法自动更新。"
 
-#: includes/class-local-cache.php:1255
+#: includes/class-local-cache.php:1280
 msgid "The wp-config.php layout was not recognized, so WP_CACHE was not added."
 msgstr "无法识别 wp-config.php 布局，因此未添加 WP_CACHE。"
 
-#: includes/class-local-cache.php:1272
+#: includes/class-local-cache.php:1297
 msgid "wp-config.php could not be backed up."
 msgstr "无法备份 wp-config.php。"
 
-#: includes/class-local-cache.php:1279
+#: includes/class-local-cache.php:1304
 msgid "The temporary wp-config.php file could not be written."
 msgstr "无法写入临时 wp-config.php 文件。"
 
-#: includes/class-local-cache.php:1285
+#: includes/class-local-cache.php:1310
 msgid "wp-config.php could not be replaced."
 msgstr "无法替换 wp-config.php。"
 
-#: includes/class-local-cache.php:1297
+#: includes/class-local-cache.php:1322
 msgid "The wp-config.php edit could not be verified and was reverted."
 msgstr "wp-config.php 编辑无法验证并已恢复。"
 
-#: includes/class-local-cache.php:1314
+#: includes/class-local-cache.php:1339
 msgid "No wp-config.php backup was found."
 msgstr "未找到 wp-config.php 备份。"
 
-#: includes/class-local-cache.php:1318
+#: includes/class-local-cache.php:1343
 msgid "wp-config.php could not be restored from the backup."
 msgstr "无法从备份恢复 wp-config.php。"
 
-#: includes/class-local-cache.php:1362
+#: includes/class-local-cache.php:1387
 msgid ""
 "Another plugin already installed an advanced-cache.php drop-in. Remove it "
 "before enabling the local page cache."
@@ -428,7 +623,7 @@ msgstr ""
 "另一个插件已经安装了 advanced-cache.php 插件。在启用本地页面缓存之前将其删"
 "除。"
 
-#: includes/class-local-cache.php:1369
+#: includes/class-local-cache.php:1394
 msgid ""
 "Another must-use plugin already uses the file wp-content/mu-plugins/icc-gg-"
 "page-cache.php. Remove it before enabling the local page cache."
@@ -437,13 +632,13 @@ msgstr ""
 "php。在启用本地页面缓存之前将其删除。"
 
 #. translators: %s = Loader path.
-#: includes/class-local-cache.php:1466
+#: includes/class-local-cache.php:1491
 #, php-format
 msgid "The file %s was not created by this plugin and was left untouched."
 msgstr "文件 %s 不是由该插件创建的，因此保持不变。"
 
 #. translators: %s = Loader path.
-#: includes/class-local-cache.php:1477
+#: includes/class-local-cache.php:1502
 #, php-format
 msgid "The file %s could not be removed."
 msgstr "无法删除文件 %s。"
@@ -479,16 +674,8 @@ msgstr "“缓存区域路径”不可写。"
 msgid "Enabled, but unusable: %s"
 msgstr "已启用，但不可用：%s"
 
-#: includes/class-nginx-cache.php:539 includes/class-varnish-cache.php:330
-msgid "Enabled (auto purge)"
-msgstr "Enabled (auto purge)"
-
-#: includes/class-nginx-cache.php:540 includes/class-varnish-cache.php:331
-msgid "Enabled (manual purge)"
-msgstr "Enabled (manual purge)"
-
 #. translators: 1: enabled page cache names, 2: page cache the user wants to enable.
-#: includes/class-page-cache.php:384
+#: includes/class-page-cache.php:400
 #, php-format
 msgid ""
 "The %1$s page cache is enabled. Disable it before enabling the %2$s page "
@@ -496,7 +683,7 @@ msgid ""
 msgstr "%1$s 页面缓存已启用。在启用 %2$s 页面缓存之前禁用它。"
 
 #. translators: 1: forced backend name, 2: backend the user wants to enable.
-#: includes/class-page-cache.php:407
+#: includes/class-page-cache.php:423
 #, php-format
 msgid ""
 "The %1$s cache is forced by the ICC_GG_SUPER_CACHE_PAGE_CACHE constant in wp-"
@@ -505,146 +692,146 @@ msgstr ""
 "%1$s 缓存由 wp-config.php 中的 ICC_GG_SUPER_CACHE_PAGE_CACHE 常量强制使用，因"
 "此无法启用 %2$s 缓存。"
 
-#: includes/class-page-cache.php:446
+#: includes/class-page-cache.php:462
 msgid "Unknown page cache backend."
 msgstr "未知页面缓存后端。"
 
-#: includes/class-page-cache.php:696
+#: includes/class-page-cache.php:717
 msgid "The page cache backend is not available."
 msgstr "页面缓存后端不可用。"
 
-#: includes/class-page-cache.php:710
+#: includes/class-page-cache.php:731
 msgid "This page cache backend cannot be purged."
 msgstr "无法清除此页面缓存后端。"
 
-#: includes/class-page-cache.php:726
+#: includes/class-page-cache.php:747
 msgid "No page cache is enabled."
 msgstr "没有启用页面缓存。"
 
-#: includes/class-page-cache.php:753
+#: includes/class-page-cache.php:774
 msgid "No page cache enabled"
 msgstr "No page cache enabled"
 
 #. translators: %s = Comma separated list of enabled page caches.
-#: includes/class-page-cache.php:762
+#: includes/class-page-cache.php:783
 #, php-format
 msgid "Enabled: %s"
 msgstr ""
 
 #. translators: %s = Comma separated list of enabled page caches.
-#: includes/class-page-cache.php:769
+#: includes/class-page-cache.php:790
 #, php-format
 msgid "Conflict: %s are enabled at the same time"
 msgstr "冲突：%s同时启用"
 
-#: includes/class-plugin.php:190 includes/class-plugin.php:278
+#: includes/class-plugin.php:196 includes/class-plugin.php:289
 #: includes/ui/settings.php:23
 msgid "ICC.gg WordPress Super Cache"
 msgstr "ICC.gg WordPress Super Cache"
 
-#: includes/class-plugin.php:191 includes/class-plugin.php:1127
+#: includes/class-plugin.php:197 includes/class-plugin.php:1138
 msgid "Super Cache"
 msgstr "Super Cache"
 
-#: includes/class-plugin.php:228 includes/class-plugin.php:1286
+#: includes/class-plugin.php:234 includes/class-plugin.php:1312
 msgid "Redis Object Cache"
 msgstr "Redis 对象缓存"
 
-#: includes/class-plugin.php:249 includes/ui/tabs/images.php:322
+#: includes/class-plugin.php:260 includes/ui/tabs/images.php:322
 msgid "Optimize Images"
 msgstr "优化图片"
 
-#: includes/class-plugin.php:254
+#: includes/class-plugin.php:265
 msgid "Diagnostics"
 msgstr "诊断"
 
-#: includes/class-plugin.php:308 includes/ui/widget.php:43
+#: includes/class-plugin.php:319 includes/ui/widget.php:43
 msgid "Settings"
 msgstr "设置"
 
-#: includes/class-plugin.php:335 includes/ui/settings.php:102
+#: includes/class-plugin.php:346 includes/ui/settings.php:102
 msgid "Check for updates"
 msgstr "检查更新"
 
-#: includes/class-plugin.php:342 includes/class-plugin.php:1076
+#: includes/class-plugin.php:353 includes/class-plugin.php:1087
 #: includes/ui/settings.php:126
 msgid "Release notes"
 msgstr "发行说明"
 
-#: includes/class-plugin.php:357
+#: includes/class-plugin.php:368
 msgid "Sorry, you are not allowed to check for plugin updates on this site."
 msgstr "抱歉，您无法在此网站上检查插件更新。"
 
-#: includes/class-plugin.php:363
+#: includes/class-plugin.php:374
 msgid "The update checker is not available."
 msgstr "更新检查器不可用。"
 
-#: includes/class-plugin.php:458 includes/ui/tabs/redis.php:408
+#: includes/class-plugin.php:469 includes/ui/tabs/redis.php:408
 #: includes/ui/widget.php:23
 msgid "Time"
 msgstr "时间"
 
-#: includes/class-plugin.php:459 includes/ui/tabs/redis.php:413
+#: includes/class-plugin.php:470 includes/ui/tabs/redis.php:413
 #: includes/ui/widget.php:28
 msgid "Bytes"
 msgstr "字节"
 
-#: includes/class-plugin.php:460 includes/ui/tabs/redis.php:418
+#: includes/class-plugin.php:471 includes/ui/tabs/redis.php:418
 #: includes/ui/widget.php:33
 msgid "Ratio"
 msgstr "比率"
 
-#: includes/class-plugin.php:461 includes/ui/tabs/redis.php:423
+#: includes/class-plugin.php:472 includes/ui/tabs/redis.php:423
 #: includes/ui/widget.php:38
 msgid "Calls"
 msgstr "调用"
 
-#: includes/class-plugin.php:462
+#: includes/class-plugin.php:473
 msgid "Not enough data collected, yet."
 msgstr "尚未收集足够的数据。"
 
-#: includes/class-plugin.php:463
+#: includes/class-plugin.php:474
 msgid "Enable object cache to collect data."
 msgstr "启用对象缓存来收集数据。"
 
-#: includes/class-plugin.php:464
+#: includes/class-plugin.php:475
 msgid "Optimizing…"
 msgstr "正在优化..."
 
-#: includes/class-plugin.php:465
+#: includes/class-plugin.php:476
 msgid "All images were optimized."
 msgstr "所有图像均经过优化。"
 
-#: includes/class-plugin.php:466
+#: includes/class-plugin.php:477
 msgid "The images could not be optimized."
 msgstr "图像无法优化。"
 
-#: includes/class-plugin.php:665
+#: includes/class-plugin.php:676
 msgid "Not enabled"
 msgstr "未启用"
 
-#: includes/class-plugin.php:669
+#: includes/class-plugin.php:680
 msgid "Drop-in is outdated"
 msgstr "直接插入已过时"
 
-#: includes/class-plugin.php:673
+#: includes/class-plugin.php:684
 msgid "Drop-in is invalid"
 msgstr "插入无效"
 
-#: includes/class-plugin.php:678
+#: includes/class-plugin.php:689
 msgid "Connected"
 msgstr "已连接"
 
-#: includes/class-plugin.php:679
+#: includes/class-plugin.php:690
 msgid "Not connected"
 msgstr "未连接"
 
-#: includes/class-plugin.php:682 includes/ui/tabs/redis.php:389
+#: includes/class-plugin.php:693 includes/ui/tabs/redis.php:389
 msgid "Unknown"
 msgstr "未知"
 
 #. translators: %s = Action link to update the drop-in.
-#: includes/class-plugin.php:1009
+#: includes/class-plugin.php:1020
 #, php-format
 msgid ""
 "The Redis object cache drop-in is outdated. Please <a href=\"%s\">update the "
@@ -652,7 +839,7 @@ msgid ""
 msgstr "Redis 对象缓存插件已过时。请<a href=\"%s\">更新插件</a>。"
 
 #. translators: %s = Link to settings page.
-#: includes/class-plugin.php:1016
+#: includes/class-plugin.php:1027
 #, php-format
 msgid ""
 "A foreign object cache drop-in was found. To use Redis for object caching, "
@@ -662,7 +849,7 @@ msgstr ""
 "a>。"
 
 #. translators: 1: New version number, 2: Installed version number.
-#: includes/class-plugin.php:1057
+#: includes/class-plugin.php:1068
 #, php-format
 msgid ""
 "<strong>ICC.gg WordPress Super Cache %1$s is available.</strong> You are "
@@ -671,142 +858,168 @@ msgstr ""
 "<strong>ICC.gg WordPress Super Cache %1$s 可用。</strong> 您正在运行版本 "
 "%2$s。"
 
-#: includes/class-plugin.php:1068 includes/ui/settings.php:120
+#: includes/class-plugin.php:1079 includes/ui/settings.php:120
 msgid "Update now"
 msgstr "立即更新"
 
 #. translators: %s: Installed version number.
-#: includes/class-plugin.php:1095
+#: includes/class-plugin.php:1106
 #, php-format
 msgid "ICC.gg WordPress Super Cache is up to date (version %s)."
 msgstr "ICC.gg WordPress Super Cache 已更新（版本 %s）。"
 
-#: includes/class-plugin.php:1106
+#: includes/class-plugin.php:1117
 msgid ""
 "The update check could not reach GitHub. Please try again in a few minutes."
 msgstr "更新检查无法到达 GitHub。请几分钟后重试。"
 
-#: includes/class-plugin.php:1149
+#: includes/class-plugin.php:1160
 msgid "Flush Redis Object Cache"
 msgstr ""
 
-#: includes/class-plugin.php:1152
+#: includes/class-plugin.php:1163
 msgid "Delete every object stored in Redis."
 msgstr ""
 
-#: includes/class-plugin.php:1165 includes/ui/tabs/local.php:516
+#: includes/class-plugin.php:1177 includes/ui/tabs/local.php:516
 msgid "Clear Page Cache"
 msgstr "清除页面缓存"
 
-#: includes/class-plugin.php:1168
+#: includes/class-plugin.php:1180
 msgid "Delete every page cached on disk."
 msgstr ""
 
-#: includes/class-plugin.php:1177 includes/ui/tabs/varnish.php:235
+#: includes/class-plugin.php:1189 includes/ui/tabs/varnish.php:235
 msgid "Purge Varnish Cache"
 msgstr "清除 Varnish 缓存"
 
-#: includes/class-plugin.php:1180
+#: includes/class-plugin.php:1192
 msgid "Send a ban request to the Varnish endpoint."
 msgstr ""
 
-#: includes/class-plugin.php:1189
+#: includes/class-plugin.php:1201
 msgid "Purge nginx FastCGI Cache"
 msgstr "清除 nginx FastCGI 缓存"
 
-#: includes/class-plugin.php:1192
+#: includes/class-plugin.php:1204
 msgid "Drop the files stored in the nginx cache zone."
 msgstr ""
 
-#: includes/class-plugin.php:1209
+#: includes/class-plugin.php:1213 includes/ui/tabs/cloudfront.php:401
+msgid "Purge CloudFront Cache"
+msgstr ""
+
+#: includes/class-plugin.php:1216
+msgid "Create an AWS invalidation for the distribution."
+msgstr ""
+
+#: includes/class-plugin.php:1233
 msgid "Redis Object Cache Settings"
 msgstr ""
 
-#: includes/class-plugin.php:1210 includes/ui/tabs/local.php:285
+#: includes/class-plugin.php:1234 includes/ui/tabs/local.php:285
 msgid "Page Cache Settings"
 msgstr "页面缓存设置"
 
-#: includes/class-plugin.php:1211 includes/ui/tabs/varnish.php:76
+#: includes/class-plugin.php:1235 includes/ui/tabs/varnish.php:76
 msgid "Varnish Cache Settings"
 msgstr "清漆缓存设置"
 
-#: includes/class-plugin.php:1212
+#: includes/class-plugin.php:1236
 msgid "nginx FastCGI Settings"
 msgstr "nginx FastCGI 设置"
 
-#: includes/class-plugin.php:1213
+#: includes/class-plugin.php:1237
+msgid "CloudFront (AWS) Settings"
+msgstr ""
+
+#: includes/class-plugin.php:1238
 msgid "Optimize Images Settings"
 msgstr ""
 
 #. translators: 1: Hit ratio, 2: Cache hits, 3: Cache misses, 4: Human-readable cache size.
-#: includes/class-plugin.php:1289
+#: includes/class-plugin.php:1315
 #, php-format
 msgid "%1$s%% %2$s/%3$s %4$s"
 msgstr ""
 
 #. translators: 1: Hit ratio, 2: Hits, 3: Misses. 4: Human-readable size of cache.
-#: includes/class-plugin.php:1298
+#: includes/class-plugin.php:1324
 #, php-format
 msgid "(Current page) Hit Ratio: %1$s%%, Hits %2$s, Misses: %3$s, Size: %4$s"
 msgstr "（当前页）命中率：%1$s%%，命中 %2$s，未命中：%3$s，大小：%4$s"
 
 #. translators: 1: Number of cached pages, 2: Human-readable cache size.
-#: includes/class-plugin.php:1320
+#: includes/class-plugin.php:1346
 #, php-format
 msgid "%1$s page, %2$s"
 msgid_plural "%1$s pages, %2$s"
 msgstr[0] ""
 
 #. translators: 1: Number of cached pages, 2: Human-readable cache size, 3: Human readable time difference.
-#: includes/class-plugin.php:1327
+#: includes/class-plugin.php:1353
 #, php-format
 msgid "Cached pages: %1$s, Size: %2$s, Newest entry %3$s ago"
 msgstr ""
 
 #. translators: %s = The status of the Varnish cache.
-#: includes/class-plugin.php:1346
+#. translators: %s = The status of the CloudFront cache.
+#: includes/class-plugin.php:1372 includes/class-plugin.php:1424
 #, php-format
 msgid "Status: %s"
 msgstr "状态：%s"
 
 #. translators: 1: Varnish status, 2: URL of the purge endpoint.
-#: includes/class-plugin.php:1354
+#: includes/class-plugin.php:1380
 #, php-format
 msgid "Varnish status: %1$s. Purge endpoint: %2$s"
 msgstr ""
 
 #. translators: 1: Number of cached files, 2: Human-readable cache size.
-#: includes/class-plugin.php:1373
+#: includes/class-plugin.php:1399
 #, php-format
 msgid "%1$s file, %2$s"
 msgid_plural "%1$s files, %2$s"
 msgstr[0] ""
 
 #. translators: 1: Number of cached files, 2: Human-readable cache size.
-#: includes/class-plugin.php:1380
+#: includes/class-plugin.php:1406
 #, php-format
 msgid "Cached files: %1$s, Size: %2$s"
 msgstr ""
 
-#: includes/class-plugin.php:1466
+#. translators: %s = The status of the CloudFront cache.
+#: includes/class-plugin.php:1431
+#, php-format
+msgid "CloudFront status: %s. No invalidation was created yet."
+msgstr ""
+
+#. translators: 1: CloudFront status, 2: Invalidation id, 3: Invalidation status, 4: Human readable time difference.
+#: includes/class-plugin.php:1436
+#, php-format
+msgid ""
+"CloudFront status: %1$s. Last invalidation %2$s is %3$s, created %4$s ago."
+msgstr ""
+
+#: includes/class-plugin.php:1524
 msgid "Flushing cache..."
 msgstr "正在清除缓存..."
 
-#: includes/class-plugin.php:1579 includes/class-plugin.php:2563
+#: includes/class-plugin.php:1649 includes/class-plugin.php:2875
 msgid "Object cache flushed."
 msgstr "对象缓存已清除。"
 
-#: includes/class-plugin.php:1585 includes/class-plugin.php:2565
+#: includes/class-plugin.php:1655 includes/class-plugin.php:2877
 msgid "Object cache could not be flushed."
 msgstr "无法清除对象缓存。"
 
 #. translators: %s = The reason the nginx FastCGI cache could not be purged.
-#: includes/class-plugin.php:1606
+#: includes/class-plugin.php:1676
 #, php-format
 msgid "nginx FastCGI cache could not be purged: %s"
 msgstr "nginx FastCGI 缓存无法清除：%s"
 
-#: includes/class-plugin.php:1760
+#: includes/class-plugin.php:1830
 msgid ""
 "Selective flush is defined in wp-config.php and cannot be changed from this "
 "screen. Remove the WP_REDIS_SELECTIVE_FLUSH constant to manage it here."
@@ -814,13 +1027,13 @@ msgstr ""
 "选择性清除在 wp-config.php 中定义，无法从此屏幕更改。删除 "
 "WP_REDIS_SELECTIVE_FLUSH 常量以在此处对其进行管理。"
 
-#: includes/class-plugin.php:1790
+#: includes/class-plugin.php:1860
 msgid ""
 "Selective flush enabled. Cache flushes now delete only keys that belong to "
 "this site."
 msgstr "启用选择性清除。缓存刷新现在仅删除属于该站点的密钥。"
 
-#: includes/class-plugin.php:1791
+#: includes/class-plugin.php:1861
 msgid ""
 "Selective flush disabled. Cache flushes now run FLUSHDB and delete every key "
 "in the Redis database, including other sites."
@@ -829,22 +1042,22 @@ msgstr ""
 "其他站点。"
 
 #. translators: %s = The cache zone path validation error.
-#: includes/class-plugin.php:1844
+#: includes/class-plugin.php:1914
 #, php-format
 msgid "nginx FastCGI cache settings saved, but the cache zone is unusable: %s"
 msgstr "nginx FastCGI 缓存设置已保存，但缓存区域不可用：%s"
 
-#: includes/class-plugin.php:1853
+#: includes/class-plugin.php:1923
 msgid "nginx FastCGI cache settings saved."
 msgstr "nginx FastCGI 缓存设置已保存。"
 
 #. translators: %s = The reason the loader could not be installed.
-#: includes/class-plugin.php:1997
+#: includes/class-plugin.php:2077
 #, php-format
 msgid "The page cache was enabled, but its loader could not be installed: %s"
 msgstr "页面缓存已启用，但无法安装其加载程序：%s"
 
-#: includes/class-plugin.php:2006
+#: includes/class-plugin.php:2086
 msgid ""
 "Use \"Write / Rewrite advanced-cache.php\" in the Maintenance section of the "
 "Page Cache tab to replace it; the current file is copied to a backup first."
@@ -852,12 +1065,12 @@ msgstr ""
 "使用Page Cache选项卡的Maintenance部分中的“Write/Rewrite advanced-cache.php”进"
 "行替换；首先将当前文件复制到备份。"
 
-#: includes/class-plugin.php:2016
+#: includes/class-plugin.php:2096
 msgid "The local page cache is enabled."
 msgstr "本地页面缓存已启用。"
 
 #. translators: %s = The reason wp-config.php could not be edited.
-#: includes/class-plugin.php:2027 includes/class-plugin.php:2394
+#: includes/class-plugin.php:2107 includes/class-plugin.php:2572
 #, php-format
 msgid ""
 "WP_CACHE was not added to wp-config.php (%s); the must-use plugin loader was "
@@ -865,153 +1078,187 @@ msgid ""
 msgstr ""
 "WP_CACHE 未添加到 wp-config.php (%s)；相反，安装了必须使用的插件加载器。"
 
-#: includes/class-plugin.php:2049
+#: includes/class-plugin.php:2129
 msgid "The local page cache is disabled and its loader was removed."
 msgstr "本地页面缓存已被禁用，并且其加载器已被删除。"
 
-#: includes/class-plugin.php:2060
+#: includes/class-plugin.php:2140
 msgid "The local page cache was purged."
 msgstr "本地页面缓存已被清除。"
 
-#: includes/class-plugin.php:2070
+#: includes/class-plugin.php:2150
 msgid "The local page cache is disabled, so it cannot be preloaded."
 msgstr "本地页面缓存被禁用，因此无法预加载。"
 
-#: includes/class-plugin.php:2086
+#: includes/class-plugin.php:2166
 #, php-format
 msgid "%d URL was queued for preloading."
 msgid_plural "%d URLs were queued for preloading."
 msgstr[0] "%d URL 已排队等待预加载。"
 
-#: includes/class-plugin.php:2109
+#: includes/class-plugin.php:2189
 msgid "The page cache loader was regenerated."
 msgstr "页面缓存加载器已重新生成。"
 
-#: includes/class-plugin.php:2129
+#: includes/class-plugin.php:2209
 msgid ""
 "The must-use plugin loader was written because WP_CACHE could not be added "
 "to wp-config.php."
 msgstr ""
 "由于无法将 WP_CACHE 添加到 wp-config.php，因此编写了必须使用的插件加载器。"
 
-#: includes/class-plugin.php:2135
+#: includes/class-plugin.php:2215
 msgid "advanced-cache.php was written."
 msgstr "编写了advanced-cache.php。"
 
 #. translators: %s = Path of the backup file.
-#: includes/class-plugin.php:2147
+#: includes/class-plugin.php:2227
 #, php-format
 msgid "The previous file was backed up to %s."
 msgstr "先前的文件已备份到 %s。"
 
-#: includes/class-plugin.php:2157
+#: includes/class-plugin.php:2237
 msgid "The page cache is disabled, so caching stays off until it is enabled."
 msgstr "页面缓存被禁用，因此缓存在启用之前保持关闭状态。"
 
-#: includes/class-plugin.php:2175
+#: includes/class-plugin.php:2255
 msgid "The default URL exclusions were restored."
 msgstr "默认 URL 排除已恢复。"
 
-#: includes/class-plugin.php:2192
+#: includes/class-plugin.php:2272
 msgid ""
 "wp-config.php was restored from the backup. The page cache keeps working "
 "through the must-use plugin loader."
 msgstr ""
 "wp-config.php 已从备份中恢复。页面缓存通过必须使用的插件加载器继续工作。"
 
-#: includes/class-plugin.php:2234
+#: includes/class-plugin.php:2314
 msgid "Varnish is enabled."
 msgstr "清漆已启用。"
 
-#: includes/class-plugin.php:2257
+#: includes/class-plugin.php:2337
 msgid "Varnish is disabled."
 msgstr "清漆已禁用。"
 
 #. translators: %s = The reason the purge failed.
-#: includes/class-plugin.php:2271
+#: includes/class-plugin.php:2351
 #, php-format
 msgid "Varnish could not be purged: %s"
 msgstr "清漆无法清除：%s"
 
-#: includes/class-plugin.php:2317
+#: includes/class-plugin.php:2414
+msgid "CloudFront is enabled."
+msgstr ""
+
+#: includes/class-plugin.php:2435
+msgid "CloudFront is disabled."
+msgstr ""
+
+#. translators: %s = The reason the invalidation failed.
+#: includes/class-plugin.php:2449 includes/class-plugin.php:2775
+#, php-format
+msgid "CloudFront could not be purged: %s"
+msgstr ""
+
+#: includes/class-plugin.php:2460
+msgid "CloudFront accepted the invalidation. It is applied in a few seconds."
+msgstr ""
+
+#: includes/class-plugin.php:2495
 msgid "The image optimization progress was reset."
 msgstr "图像优化进度已重置。"
 
 #. translators: %s = The reason the loader could not be written.
-#: includes/class-plugin.php:2375
+#: includes/class-plugin.php:2553
 #, php-format
 msgid "Settings saved, but the page cache loader could not be written: %s"
 msgstr "设置已保存，但无法写入页面缓存加载器：%s"
 
-#: includes/class-plugin.php:2383
+#: includes/class-plugin.php:2561
 msgid "Page cache settings saved."
 msgstr "已保存页面缓存设置。"
 
-#: includes/class-plugin.php:2431
+#: includes/class-plugin.php:2609
 #, php-format
 msgid "%d cached entry was purged."
 msgid_plural "%d cached entries were purged."
 msgstr[0] "%d 缓存条目已被清除。"
 
-#: includes/class-plugin.php:2483
+#: includes/class-plugin.php:2661
 msgid "Varnish settings saved."
 msgstr "已保存清漆设置。"
 
-#: includes/class-plugin.php:2516
+#: includes/class-plugin.php:2707
+msgid "CloudFront settings saved."
+msgstr ""
+
+#: includes/class-plugin.php:2714
+msgid ""
+"CloudFront is enabled but not configured: the distribution id and the AWS "
+"credentials are still missing."
+msgstr ""
+
+#: includes/class-plugin.php:2788
+#, php-format
+msgid "%d CloudFront invalidation was created."
+msgid_plural "%d CloudFront invalidations were created."
+msgstr[0] ""
+
+#: includes/class-plugin.php:2828
 msgid "Image optimization settings saved."
 msgstr "已保存图像优化设置。"
 
-#: includes/class-plugin.php:2536
+#: includes/class-plugin.php:2848
 msgid "You are not allowed to optimize images."
 msgstr "您无权优化图像。"
 
-#: includes/class-plugin.php:2561
+#: includes/class-plugin.php:2873
 msgid "Invalid Nonce."
 msgstr "无效的随机数。"
 
 #. translators: %1$d = number of objects. %2$s = human-readable size of cache. %3$s = name of the used client.
-#: includes/class-plugin.php:2688
+#: includes/class-plugin.php:3000
 #, php-format
 msgid "Retrieved %1$d objects (%2$s) from Redis using %3$s."
 msgstr "使用 %3$s 从 Redis 检索了 %1$d 个对象 (%2$s)。"
 
-#: includes/class-plugin.php:2808
+#: includes/class-plugin.php:3120
 msgid "File modifications are not allowed."
 msgstr "不允许修改文件。"
 
-#: includes/class-plugin.php:2812
+#: includes/class-plugin.php:3124
 msgid "Could not initialize filesystem."
 msgstr "无法初始化文件系统。"
 
-#: includes/class-plugin.php:2823
+#: includes/class-plugin.php:3135
 msgid "Object cache drop-in is not writable."
 msgstr "对象缓存插入不可写。"
 
-#: includes/class-plugin.php:2833
+#: includes/class-plugin.php:3145
 msgid "Object cache file doesn’t exist."
 msgstr "对象缓存文件不存在。"
 
-#: includes/class-plugin.php:2838
+#: includes/class-plugin.php:3150
 msgid "Test file exists, but couldn’t be deleted."
 msgstr "测试文件存在，但无法删除。"
 
-#: includes/class-plugin.php:2843
+#: includes/class-plugin.php:3155
 msgid "Content directory is not writable."
 msgstr "内容目录不可写。"
 
-#: includes/class-plugin.php:2847
+#: includes/class-plugin.php:3159
 msgid "Failed to copy test file."
 msgstr "无法复制测试文件。"
 
-#: includes/class-plugin.php:2851
+#: includes/class-plugin.php:3163
 msgid "Copied test file doesn’t exist."
 msgstr "复制的测试文件不存在。"
 
-#: includes/class-plugin.php:2857
+#: includes/class-plugin.php:3169
 msgid "Couldn’t verify test file contents."
 msgstr "无法验证测试文件内容。"
 
-#: includes/class-plugin.php:2861
+#: includes/class-plugin.php:3173
 msgid "Copied test file couldn’t be deleted."
 msgstr "无法删除复制的测试文件。"
 
@@ -1177,18 +1424,312 @@ msgstr ""
 
 #: includes/ui/settings.php:94
 msgid ""
-"ICC.gg WordPress Super Cache - Redis object cache, Varnish Cache and nginx "
-"FastCGI page cache in one plugin. Enable, configure and purge each layer "
-"independently."
+"ICC.gg WordPress Super Cache - Redis object cache, Varnish Cache, AWS "
+"CloudFront and nginx FastCGI page caches in one plugin. Enable, configure "
+"and purge each layer independently."
 msgstr ""
-"ICC.gg WordPress Super Cache - Redis 对象缓存、Varnish 缓存和 nginx FastCGI "
-"页面缓存在一个插件中。独立启用、配置和清除每一层。"
 
 #. translators: %s: New version number.
 #: includes/ui/settings.php:112
 #, php-format
 msgid "Update available: v%s"
 msgstr "可用更新：v%s"
+
+#: includes/ui/tabs/cloudfront.php:31 includes/ui/tabs/images.php:37
+#: includes/ui/tabs/local.php:85 includes/ui/tabs/redis.php:49
+#: includes/ui/tabs/varnish.php:29
+msgid "Status:"
+msgstr "状态："
+
+#: includes/ui/tabs/cloudfront.php:41
+msgid "Distribution:"
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:46
+msgid ""
+"Invalidations are created with the CloudFront API and signed with AWS "
+"Signature Version 4, without the AWS SDK."
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:52
+msgid "Last Invalidation:"
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:55
+msgid "No invalidation was created yet."
+msgstr ""
+
+#. translators: %s = Human readable time difference.
+#: includes/ui/tabs/cloudfront.php:63
+#, php-format
+msgid "%s ago"
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:71
+msgid ""
+"CloudFront applies an invalidation asynchronously: while the status is "
+"InProgress the old copies may still be served."
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:79
+msgid "Throttle:"
+msgstr ""
+
+#. translators: %d = Number of seconds left before the next automatic invalidation.
+#: includes/ui/tabs/cloudfront.php:84
+#, php-format
+msgid ""
+"Automatic invalidations are paused for another %d seconds. The manual purge "
+"ignores the throttle."
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:94 includes/ui/tabs/varnish.php:51
+msgid "Last Test:"
+msgstr "最后一次测试："
+
+#. translators: %s = Distribution status reported by CloudFront.
+#: includes/ui/tabs/cloudfront.php:107
+#, php-format
+msgid "Distribution status: %s"
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:130
+msgid "CloudFront Cache Settings"
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:138
+msgid "CloudFront Cache"
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:150
+msgid ""
+"Create invalidations on the CloudFront distribution in front of this site"
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:155
+msgid ""
+"Only one page cache backend can be enabled at a time: enabling CloudFront "
+"requires disabling the local page cache, Varnish and the nginx FastCGI cache "
+"first, or ticking \"Allow more than one page cache backend\" on the Page "
+"Cache tab. CloudFront in front of the local page cache is the usual "
+"combination."
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:157
+msgid ""
+"CloudFront can stay enabled together with the other page caches; the edge "
+"serves the local page cache hits."
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:163
+msgid ""
+"Overridden by the ICC_GG_SUPER_CACHE_CLOUDFRONT_ENABLED constant in wp-"
+"config.php."
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:188
+msgid ""
+"The distribution id from the CloudFront console, for example E1PA6795UKMFR9. "
+"The domain name is not accepted."
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:196
+msgid "Access Key ID"
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:211
+msgid ""
+"An IAM user with cloudfront:CreateInvalidation. Prefer the "
+"ICC_GG_SUPER_CACHE_CLOUDFRONT_ACCESS_KEY_ID constant in wp-config.php over "
+"the database."
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:219
+msgid "Secret Access Key"
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:229
+msgid "Saved: leave empty to keep it"
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:229
+msgid "Secret access key"
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:235
+msgid ""
+"The value is never printed back: leaving the field empty keeps the stored "
+"secret. It is stored in the database unless the "
+"ICC_GG_SUPER_CACHE_CLOUDFRONT_SECRET_ACCESS_KEY constant is defined."
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:243
+msgid "Session Token"
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:258
+msgid ""
+"Optional. Only needed when the credentials come from an assumed role or from "
+"temporary security credentials."
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:263
+msgid ""
+"Overridden by the ICC_GG_SUPER_CACHE_CLOUDFRONT_SESSION_TOKEN constant in wp-"
+"config.php."
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:281
+msgid "Everything (/*) &mdash; one path per invalidation"
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:284
+msgid "Only the changed URL &mdash; one path per URL"
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:289
+msgid ""
+"CloudFront bills per invalidation path: the wildcard keeps the monthly "
+"allowance for a heavy publishing site, while the URL mode only removes the "
+"pages that changed. Either way the manual purge uses the selection above."
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:297
+msgid "Throttle (seconds)"
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:312
+msgid "Browser and edge max-age (seconds)"
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:325
+msgid ""
+"The throttle merges a burst of edits into one invalidation; 0 disables it. "
+"The max-age is sent as Cache-Control and 0 stops the plugin from sending the "
+"header."
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:331
+msgid "Cache-Control"
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:342
+msgid "Let CloudFront cache the pages of this site"
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:346
+msgid ""
+"WordPress sends no Cache-Control of its own, so CloudFront stores nothing "
+"without this header. Logged in visitors, commenters, feeds, previews, 404s, "
+"search results and the URL exclusions of the Page Cache tab always get no-"
+"store."
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:354 includes/ui/tabs/varnish.php:167
+msgid "Timeout (seconds)"
+msgstr "超时（秒）"
+
+#: includes/ui/tabs/cloudfront.php:383
+msgid "Create an invalidation when posts, comments, menus or themes change"
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:388
+msgid ""
+"Overridden by the ICC_GG_SUPER_CACHE_CLOUDFRONT_AUTO_PURGE constant in wp-"
+"config.php."
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:397
+msgid "Save CloudFront Settings"
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:406 includes/ui/tabs/varnish.php:240
+msgid "Test Connection"
+msgstr "Test Connection"
+
+#: includes/ui/tabs/cloudfront.php:413
+msgid "Purge a Single URL"
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:423 includes/ui/tabs/local.php:434
+msgid "URLs"
+msgstr "网址"
+
+#: includes/ui/tabs/cloudfront.php:436
+msgid ""
+"One URL per line, up to 20 lines. Each line creates its own invalidation and "
+"is never throttled, so use it for a handful of pages, not for a bulk edit."
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:444
+msgid "Invalidate URLs"
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:449
+msgid "CloudFront Configuration"
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:452
+msgid ""
+"The plugin signs its requests with an access key pair, so the IAM user only "
+"needs the invalidation permissions of this distribution:"
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:472
+msgid ""
+"Replace ACCOUNT_ID and DISTRIBUTION_ID, then paste the access key id and the "
+"secret access key in the form above. Test Connection reads the distribution, "
+"lists its invalidations and creates one real invalidation, so the permission "
+"is proven instead of assumed."
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:476
+msgid "On the distribution side:"
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:480
+msgid ""
+"The origin has to answer with the Cache-Control header sent by this plugin: "
+"the PHP page cache keeps it, and a dynamic WordPress origin gets it from the "
+"send_headers hook."
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:481
+msgid ""
+"Use a cache policy that does not forward cookies (for example Managed-"
+"CachingOptimized). When cookies are forwarded, CloudFront stops caching "
+"instead of serving a personalised page."
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:482
+msgid ""
+"Set the Minimum TTL of the cache policy to 0, otherwise it overrides the max-"
+"age of the plugin."
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:483
+msgid ""
+"Keep the local page cache enabled: CloudFront in front of the local cache "
+"answers most requests without reaching PHP at all."
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:484
+msgid ""
+"An invalidation is asynchronous. The status is InProgress until CloudFront "
+"removed the objects, which usually takes from a few seconds to a minute."
+msgstr ""
+
+#: includes/ui/tabs/cloudfront.php:488
+msgid ""
+"The same values can be defined in wp-config.php with the "
+"ICC_GG_SUPER_CACHE_CLOUDFRONT_ENABLED, "
+"ICC_GG_SUPER_CACHE_CLOUDFRONT_DISTRIBUTION_ID, "
+"ICC_GG_SUPER_CACHE_CLOUDFRONT_ACCESS_KEY_ID, "
+"ICC_GG_SUPER_CACHE_CLOUDFRONT_SECRET_ACCESS_KEY, "
+"ICC_GG_SUPER_CACHE_CLOUDFRONT_SESSION_TOKEN, "
+"ICC_GG_SUPER_CACHE_CLOUDFRONT_REGION and "
+"ICC_GG_SUPER_CACHE_CLOUDFRONT_AUTO_PURGE constants."
+msgstr ""
 
 #: includes/ui/tabs/diagnostics.php:22
 msgid "Copy diagnostics to clipboard"
@@ -1206,11 +1747,6 @@ msgstr "没有可用的图像编辑器："
 msgid ""
 "WordPress needs either the GD or the Imagick extension to optimize images."
 msgstr "WordPress 需要 GD 或 Imagick 扩展来优化图像。"
-
-#: includes/ui/tabs/images.php:37 includes/ui/tabs/local.php:85
-#: includes/ui/tabs/redis.php:49 includes/ui/tabs/varnish.php:29
-msgid "Status:"
-msgstr "状态："
 
 #: includes/ui/tabs/images.php:47
 msgid "Library:"
@@ -1661,10 +2197,6 @@ msgstr "每个预加载批次请求的 URL 数量。较低的值在小型服务�
 msgid "Exclusions"
 msgstr "排除情况"
 
-#: includes/ui/tabs/local.php:434
-msgid "URLs"
-msgstr "网址"
-
 #: includes/ui/tabs/local.php:446
 msgid ""
 "One path or URL per line, for example /cart/ or /my-account/*. Wildcards are "
@@ -2048,10 +2580,6 @@ msgstr ""
 "该插件使用站点主机标头向此地址发送 PURGE 或 BAN 请求，以便 Varnish 可以匹配虚"
 "拟主机。"
 
-#: includes/ui/tabs/varnish.php:51
-msgid "Last Test:"
-msgstr "最后一次测试："
-
 #: includes/ui/tabs/varnish.php:96
 msgid "Purge the Varnish cache in front of this site"
 msgstr "清除本站前面的Varnish缓存"
@@ -2102,10 +2630,6 @@ msgstr "清除（单个 URL）"
 msgid "BAN (pattern, Varnish 4+)"
 msgstr "BAN（图案、清漆 4+）"
 
-#: includes/ui/tabs/varnish.php:167
-msgid "Timeout (seconds)"
-msgstr "超时（秒）"
-
 #: includes/ui/tabs/varnish.php:184
 msgid "Purge Key"
 msgstr "清除键"
@@ -2131,10 +2655,6 @@ msgstr "由 wp-config.php 中的 ICC_GG_SUPER_CACHE_VARNISH_AUTO_PURGE 常量覆
 #: includes/ui/tabs/varnish.php:231
 msgid "Save Varnish Settings"
 msgstr "保存清漆设置"
-
-#: includes/ui/tabs/varnish.php:240
-msgid "Test Connection"
-msgstr "Test Connection"
 
 #: includes/ui/tabs/varnish.php:246
 msgid "Varnish Cache Configuration"
@@ -2183,3 +2703,11 @@ msgstr ""
 "ICC_GG_SUPER_CACHE_VARNISH_HOST、ICC_GG_SUPER_CACHE_VARNISH_PORT、"
 "ICC_GG_SUPER_CACHE_VARNISH_KEY 和 ICC_GG_SUPER_CACHE_VARNISH_AUTO_PURGE 常量"
 "在 wp-config.php 中定义相同的值。"
+
+#~ msgid ""
+#~ "ICC.gg WordPress Super Cache - Redis object cache, Varnish Cache and "
+#~ "nginx FastCGI page cache in one plugin. Enable, configure and purge each "
+#~ "layer independently."
+#~ msgstr ""
+#~ "ICC.gg WordPress Super Cache - Redis 对象缓存、Varnish 缓存和 nginx "
+#~ "FastCGI 页面缓存在一个插件中。独立启用、配置和清除每一层。"

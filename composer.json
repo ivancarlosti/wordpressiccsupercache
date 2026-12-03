@@ -1,6 +1,6 @@
 {
     "name": "ivancarlosti/wordpressiccsupercache",
-    "description": "Redis object cache and Nginx page cache in one WordPress plugin. Supports Predis, PhpRedis, Relay, replication, sentinels, clustering and WP-CLI.",
+    "description": "Redis object cache and Varnish, AWS CloudFront and nginx page caches in one WordPress plugin. Supports Predis, PhpRedis, Relay, replication, sentinels, clustering and WP-CLI.",
     "type": "wordpress-plugin",
     "license": "GPL-3.0-or-later",
     "authors": [

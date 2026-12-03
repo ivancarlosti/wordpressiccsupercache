@@ -6,13 +6,16 @@ the site and the local page cache warmed by real traffic.
 
 | File | Screen | What it demonstrates |
 |---|---|---|
-| [`admin-overview.png`](admin-overview.png) | Full admin page | The tab bar in order: Redis Object Cache, Page Cache, Varnish Cache, nginx FastCGI, Optimize Images, Diagnostics |
+| [`admin-overview.png`](admin-overview.png) | Full admin page | The tab bar in order: Redis Object Cache, Page Cache, Varnish Cache, nginx FastCGI, CloudFront (AWS), Optimize Images, Diagnostics |
 | [`admin-page-cache.png`](admin-page-cache.png) | Page Cache tab | Loader, `advanced-cache.php` state, `WP_CACHE`, cached page count and size, expiry, behaviour, prefilled exclusions, **Clear Cache** and the maintenance actions (**Regenerate Page Cache Loader**, **Write / Rewrite advanced-cache.php**) |
 | [`admin-varnish.png`](admin-varnish.png) | Varnish Cache tab | Purge endpoint, a passing **Test Connection** with the `X-Varnish`, `Via`, `Age` and `X-Cache` headers it received, the purge VCL snippet and the exclusions snippet |
 | [`admin-nginx.png`](admin-nginx.png) | nginx FastCGI tab | Cache zone path, auto purge, the exclusivity hint and the FastCGI configuration, including the generated exclusion bypasses |
 | [`admin-images.png`](admin-images.png) | Optimize Images tab | `3 of 6 images optimized`, supported formats detected at runtime, quality, dimensions, size cap and the batch optimizer |
 | [`admin-conflict.png`](admin-conflict.png) | Page cache conflict | Two backends forced on by a `wp-config.php` constant: the page-level warning plus the per-tab override hint |
-| [`admin-bar.png`](admin-bar.png) | Admin bar | The **Super Cache** menu: the black flush block with **Flush Redis Object Cache** and **Clear Page Cache**, the gray settings block (**Redis Object Cache Settings**, **Page Cache Settings**, **Varnish Cache Settings**, **nginx FastCGI Settings**, **Optimize Images Settings**) and the stats block with one row per enabled cache |
+| [`admin-bar.png`](admin-bar.png) | Admin bar | The **Super Cache** menu: the black flush block with **Flush Redis Object Cache** and **Clear Page Cache**, the gray settings block (**Redis Object Cache Settings**, **Page Cache Settings**, **Varnish Cache Settings**, **nginx FastCGI Settings**, **CloudFront (AWS) Settings**, **Optimize Images Settings**) and the stats block with one row per enabled cache |
+
+The **CloudFront (AWS)** tab is not captured: it needs a real distribution, an access key pair and a
+successful invalidation, which the local stack cannot provide.
 
 ## Regenerating
 

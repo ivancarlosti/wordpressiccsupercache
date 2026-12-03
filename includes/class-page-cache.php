@@ -54,6 +54,13 @@ class ICC_GG_WordPress_Super_Cache_Page_Cache
 	const NGINX = 'nginx';
 
 	/**
+	 * Amazon CloudFront page cache backend slug.
+	 *
+	 * @var string
+	 */
+	const CLOUDFRONT = 'cloudfront';
+
+	/**
 	 * Singleton instance of self.
 	 *
 	 * @var ICC_GG_WordPress_Super_Cache_Page_Cache|null
@@ -117,6 +124,7 @@ class ICC_GG_WordPress_Super_Cache_Page_Cache
 			[
 				self::LOCAL => __( 'Page Cache', 'icc-gg-wordpress-super-cache' ),
 				self::VARNISH => __( 'Varnish Cache', 'icc-gg-wordpress-super-cache' ),
+				self::CLOUDFRONT => __( 'CloudFront (AWS)', 'icc-gg-wordpress-super-cache' ),
 				self::NGINX => __( 'nginx FastCGI', 'icc-gg-wordpress-super-cache' ),
 			]
 		);
@@ -341,6 +349,11 @@ class ICC_GG_WordPress_Super_Cache_Page_Cache
 				return class_exists( 'ICC_GG_WordPress_Super_Cache_Nginx_Cache' )
 					? ICC_GG_WordPress_Super_Cache_Nginx_Cache::instance()
 					: null;
+
+			case self::CLOUDFRONT:
+				return class_exists( 'ICC_GG_WordPress_Super_Cache_CloudFront_Cache' )
+					? ICC_GG_WordPress_Super_Cache_CloudFront_Cache::instance()
+					: null;
 		}
 
 		return null;
@@ -517,7 +530,7 @@ class ICC_GG_WordPress_Super_Cache_Page_Cache
 			$active = $legacy['active'];
 		} else {
 			// Nginx first: it was the only backend before the registry existed.
-			foreach ( [ self::NGINX, self::LOCAL, self::VARNISH ] as $slug ) {
+			foreach ( [ self::NGINX, self::LOCAL, self::VARNISH, self::CLOUDFRONT ] as $slug ) {
 				$option_key = $this->option_key( $slug );
 
 				if ( '' === $option_key ) {
@@ -568,6 +581,11 @@ class ICC_GG_WordPress_Super_Cache_Page_Cache
 				return class_exists( 'ICC_GG_WordPress_Super_Cache_Varnish_Cache' )
 					? ICC_GG_WordPress_Super_Cache_Varnish_Cache::OPTION_KEY
 					: 'icc_gg_wordpress_super_cache_varnish_cache';
+
+			case self::CLOUDFRONT:
+				return class_exists( 'ICC_GG_WordPress_Super_Cache_CloudFront_Cache' )
+					? ICC_GG_WordPress_Super_Cache_CloudFront_Cache::OPTION_KEY
+					: 'icc_gg_wordpress_super_cache_cloudfront_cache';
 		}
 
 		return '';

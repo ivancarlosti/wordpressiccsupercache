@@ -516,6 +516,7 @@ class ICC_GG_WordPress_Super_Cache_Local_Cache
 			'timeout' => $timeout,
 			'max_age' => $max_age,
 			'browser_cache' => ! empty( $settings['browser_cache'] ),
+			's_maxage' => $this->cloudfront_max_age(),
 			'gzip' => ! empty( $settings['gzip'] ) && function_exists( 'gzencode' ),
 			'debug_header' => ! empty( $settings['debug_header'] ),
 			'query_strings' => ! empty( $settings['query_strings'] ),
@@ -531,6 +532,30 @@ class ICC_GG_WordPress_Super_Cache_Local_Cache
 		 * @param array $config Engine configuration.
 		 */
 		return (array) apply_filters( 'icc_gg_wordpress_super_cache_local_cache_config', $config );
+	}
+
+	/**
+	 * Returns the edge lifetime the CloudFront backend wants for cached pages.
+	 *
+	 * A cache hit is answered before WordPress boots, so the CloudFront backend
+	 * cannot send its own header: the value is compiled into the configuration
+	 * and the engine sends it as `s-maxage` next to its browser caching policy.
+	 *
+	 * @return int Zero when CloudFront is disabled or does not send headers.
+	 */
+	protected function cloudfront_max_age()
+	{
+		if ( ! class_exists( 'ICC_GG_WordPress_Super_Cache_CloudFront_Cache' ) ) {
+			return 0;
+		}
+
+		$cloudfront = ICC_GG_WordPress_Super_Cache_CloudFront_Cache::instance();
+
+		if ( ! $cloudfront->is_enabled() || ! $cloudfront->get_setting( 'send_cache_headers' ) ) {
+			return 0;
+		}
+
+		return max( 0, (int) $cloudfront->get_setting( 'max_age' ) );
 	}
 
 	/**

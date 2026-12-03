@@ -71,19 +71,24 @@ Then, through `http://localhost:8080`:
 2. **Varnish** — enable it, run **Test Connection** and confirm the probe finds `X-Varnish`. The VCL in
    `tests/e2e/varnish.vcl` already accepts `PURGE` and `BAN` with the key from `docker/.env`.
 3. **nginx FastCGI** — enable it, set the cache zone to `/var/cache/nginx/wordpress` and purge.
-4. **Exclusivity** — try to enable a second backend and confirm the error message names the backend that
+4. **CloudFront** — without AWS credentials, **Test Connection** must report that the distribution and the
+   credentials are missing instead of calling AWS, and the status must read *Enabled (not configured)*.
+   With a real distribution, `wp icc-gg-wordpress-super-cache cloudfront-status` shows the id and the last
+   invalidation, and `cloudfront-purge` creates one. `tests/cloudfront-signer.php` checks the signer against
+   the published AWS `get-vanilla` vector and needs no account.
+5. **Exclusivity** — try to enable a second backend and confirm the error message names the backend that
    is already enabled.
-5. **Optimize Images** — upload a large JPEG, run the optimizer and compare the file sizes in
+6. **Optimize Images** — upload a large JPEG, run the optimizer and compare the file sizes in
    `wp-content/uploads` with `wp-content/icc-gg-image-backups`.
-6. **Loader recovery** — with the page cache enabled, replace `wp-content/advanced-cache.php` with a
+7. **Loader recovery** — with the page cache enabled, replace `wp-content/advanced-cache.php` with a
    one-line PHP file (a "foreign" drop-in) and add `Test-Nope:` to its header to simulate a damaged file.
    The **Page Cache** tab must report *Installed by another plugin* / *Damaged or unreadable*, and
    **Write / Rewrite advanced-cache.php** must restore a working loader and leave
    `advanced-cache.icc-gg-backup.php` behind.
-7. **Exclusions** — confirm the URL list is prefilled, add `/cart/`, request `/cart/` and check the page
+8. **Exclusions** — confirm the URL list is prefilled, add `/cart/`, request `/cart/` and check the page
    is not cached; remove every line and confirm `/wp-admin/options-general.php` is still skipped.
    **Restore default exclusions** must bring the list back.
-8. **Snippets** — with `/cart/` saved as an exclusion, the **Varnish Cache** tab must show
+9. **Snippets** — with `/cart/` saved as an exclusion, the **Varnish Cache** tab must show
    `req.url ~ "…^/cart…"` and the **nginx FastCGI** tab an `if ($request_uri ~* "^/cart")` line.
 
 ## Update checks
@@ -132,6 +137,7 @@ wp icc-gg-wordpress-super-cache page-cache-preload
 wp cron event run --due-now
 wp icc-gg-wordpress-super-cache varnish-status
 wp icc-gg-wordpress-super-cache varnish-test
+wp icc-gg-wordpress-super-cache cloudfront-status
 wp icc-gg-wordpress-super-cache images-optimize --limit=2
 wp plugin update --dry-run icc-gg-wordpress-super-cache
 ```
@@ -145,7 +151,9 @@ regenerated after a UI change:
 2. Enable the backend you want to document. The single-backend rule is on by default, so capture the **Page
    Cache**, **Varnish Cache** and **nginx FastCGI** tabs in separate passes; force a conflict by defining
    `ICC_GG_SUPER_CACHE_NGINX_ENABLED` in `wp-config.php` if you need the warning screenshot, and tick
-   **Allow more than one page cache backend** for the stacked-layers screenshot.
+   **Allow more than one page cache backend** for the stacked-layers screenshot. The **CloudFront (AWS)**
+   tab is not captured because it needs a real distribution and credentials, and the stack runs without an
+   AWS account.
 3. Warm the cache by requesting a few front-end pages, then flush the one minute stats transient
    (`wp eval 'ICC_GG_WordPress_Super_Cache_Local_Cache::instance()->flush_stats_cache();'`) so the tab shows
    current numbers.
@@ -164,6 +172,10 @@ Validate the prefix and catalog changes before a release:
 ```bash
 # Prefix allow-list, generation, origin detection and drop-in parity.
 php tests/key-prefix.php
+
+# AWS Signature Version 4 for CloudFront, checked against the published
+# get-vanilla vector (no AWS account needed).
+php tests/cloudfront-signer.php
 
 # Ad-hoc resolve()/selective_flush_enabled() check.
 php -r 'define("ABSPATH", "/tmp/"); define("DB_NAME", "demo"); $GLOBALS["table_prefix"] = "wp_"; require "includes/class-key-prefix.php"; $c = "ICC_GG_WordPress_Super_Cache_Key_Prefix"; echo $c::resolve(), PHP_EOL; echo var_export($c::selective_flush_enabled(), true), PHP_EOL;'

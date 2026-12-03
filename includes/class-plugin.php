@@ -63,6 +63,11 @@ class ICC_GG_WordPress_Super_Cache_Plugin
 		'disable-varnish-cache',
 		'purge-varnish-cache',
 		'test-varnish-cache',
+		'enable-cloudfront-cache',
+		'disable-cloudfront-cache',
+		'purge-cloudfront-cache',
+		'test-cloudfront-cache',
+		'purge-cloudfront-urls',
 		'reset-image-optimizer',
 	];
 
@@ -107,6 +112,7 @@ class ICC_GG_WordPress_Super_Cache_Plugin
 		ICC_GG_WordPress_Super_Cache_Page_Cache::instance();
 		ICC_GG_WordPress_Super_Cache_Local_Cache::instance();
 		ICC_GG_WordPress_Super_Cache_Varnish_Cache::instance();
+		ICC_GG_WordPress_Super_Cache_CloudFront_Cache::instance();
 		ICC_GG_WordPress_Super_Cache_Image_Optimizer::instance();
 
 		$this->add_actions_and_filters();
@@ -242,6 +248,11 @@ class ICC_GG_WordPress_Super_Cache_Plugin
 		ICC_GG_WordPress_Super_Cache_UI::register_tab(
 			'nginx',
 			__( 'nginx FastCGI', 'icc-gg-wordpress-super-cache' )
+		);
+
+		ICC_GG_WordPress_Super_Cache_UI::register_tab(
+			'cloudfront',
+			__( 'CloudFront (AWS)', 'icc-gg-wordpress-super-cache' )
 		);
 
 		ICC_GG_WordPress_Super_Cache_UI::register_tab(
@@ -1157,6 +1168,7 @@ class ICC_GG_WordPress_Super_Cache_Plugin
 		$local = ICC_GG_WordPress_Super_Cache_Local_Cache::instance();
 		$varnish = ICC_GG_WordPress_Super_Cache_Varnish_Cache::instance();
 		$nginx = ICC_GG_WordPress_Super_Cache_Nginx_Cache::instance();
+		$cloudfront = ICC_GG_WordPress_Super_Cache_CloudFront_Cache::instance();
 
 		if ( $local->is_enabled() ) {
 			$wp_admin_bar->add_node([
@@ -1194,6 +1206,18 @@ class ICC_GG_WordPress_Super_Cache_Plugin
 			]);
 		}
 
+		if ( $cloudfront->is_enabled() ) {
+			$wp_admin_bar->add_node([
+				'parent' => 'icc-gg-wordpress-super-cache',
+				'id' => 'icc-gg-wordpress-super-cache-purge-cloudfront',
+				'title' => __( 'Purge CloudFront Cache', 'icc-gg-wordpress-super-cache' ),
+				'href' => $this->action_link( 'purge-cloudfront-cache' ),
+				'meta' => [
+					'title' => __( 'Create an AWS invalidation for the distribution.', 'icc-gg-wordpress-super-cache' ),
+				],
+			]);
+		}
+
 		// Gray block: one shortcut per settings tab, in the same order as the tabs.
 		$wp_admin_bar->add_group(
 			[
@@ -1210,6 +1234,7 @@ class ICC_GG_WordPress_Super_Cache_Plugin
 			'local' => __( 'Page Cache Settings', 'icc-gg-wordpress-super-cache' ),
 			'varnish' => __( 'Varnish Cache Settings', 'icc-gg-wordpress-super-cache' ),
 			'nginx' => __( 'nginx FastCGI Settings', 'icc-gg-wordpress-super-cache' ),
+			'cloudfront' => __( 'CloudFront (AWS) Settings', 'icc-gg-wordpress-super-cache' ),
 			'images' => __( 'Optimize Images Settings', 'icc-gg-wordpress-super-cache' ),
 		];
 
@@ -1223,7 +1248,7 @@ class ICC_GG_WordPress_Super_Cache_Plugin
 		}
 
 		// Third block: the counters of every enabled cache.
-		$stats = $this->admin_bar_stats( $redis_status, $local, $varnish, $nginx );
+		$stats = $this->admin_bar_stats( $redis_status, $local, $varnish, $nginx, $cloudfront );
 
 		if ( $stats ) {
 			$wp_admin_bar->add_group(
@@ -1261,9 +1286,10 @@ class ICC_GG_WordPress_Super_Cache_Plugin
 	 * @param ICC_GG_WordPress_Super_Cache_Local_Cache    $local        Local page cache instance.
 	 * @param ICC_GG_WordPress_Super_Cache_Varnish_Cache  $varnish      Varnish instance.
 	 * @param ICC_GG_WordPress_Super_Cache_Nginx_Cache    $nginx        nginx instance.
+	 * @param ICC_GG_WordPress_Super_Cache_CloudFront_Cache $cloudfront CloudFront instance.
 	 * @return array<int, array<string, string>>
 	 */
-	protected function admin_bar_stats( $redis_status, $local, $varnish, $nginx )
+	protected function admin_bar_stats( $redis_status, $local, $varnish, $nginx, $cloudfront )
 	{
 		$stats = [];
 
@@ -1381,6 +1407,38 @@ class ICC_GG_WordPress_Super_Cache_Plugin
 					$files,
 					$nginx_size
 				),
+			];
+		}
+
+		if ( $cloudfront->is_enabled() ) {
+			$last = $cloudfront->last_invalidation();
+			$status = $cloudfront->get_status();
+
+			$stats[] = [
+				'slug' => 'cloudfront',
+				'title' => sprintf(
+					'%s &mdash; %s',
+					esc_html__( 'CloudFront (AWS)', 'icc-gg-wordpress-super-cache' ),
+					sprintf(
+						/* translators: %s = The status of the CloudFront cache. */
+						esc_html__( 'Status: %s', 'icc-gg-wordpress-super-cache' ),
+						esc_html( $status )
+					)
+				),
+				'tooltip' => '' === (string) $last['id']
+					? sprintf(
+						/* translators: %s = The status of the CloudFront cache. */
+						__( 'CloudFront status: %s. No invalidation was created yet.', 'icc-gg-wordpress-super-cache' ),
+						$status
+					)
+					: sprintf(
+						/* translators: 1: CloudFront status, 2: Invalidation id, 3: Invalidation status, 4: Human readable time difference. */
+						__( 'CloudFront status: %1$s. Last invalidation %2$s is %3$s, created %4$s ago.', 'icc-gg-wordpress-super-cache' ),
+						$status,
+						$last['id'],
+						'' === (string) $last['status'] ? __( 'InProgress', 'icc-gg-wordpress-super-cache' ) : $last['status'],
+						human_time_diff( (int) $last['time'], time() )
+					),
 			];
 		}
 
@@ -1547,6 +1605,18 @@ HTML;
 
 		if ( isset( $_POST['icc_gg_wordpress_super_cache_varnish'] ) ) {
 			$this->save_varnish_settings();
+
+			return;
+		}
+
+		if ( isset( $_POST['icc_gg_wordpress_super_cache_cloudfront'] ) ) {
+			$this->save_cloudfront_settings();
+
+			return;
+		}
+
+		if ( isset( $_POST['icc_gg_wordpress_super_cache_cloudfront_urls'] ) ) {
+			$this->purge_cloudfront_urls();
 
 			return;
 		}
@@ -1895,6 +1965,11 @@ HTML;
 			'disable-varnish-cache' => '#varnish',
 			'purge-varnish-cache' => '#varnish',
 			'test-varnish-cache' => '#varnish',
+			'enable-cloudfront-cache' => '#cloudfront',
+			'disable-cloudfront-cache' => '#cloudfront',
+			'purge-cloudfront-cache' => '#cloudfront',
+			'test-cloudfront-cache' => '#cloudfront',
+			'purge-cloudfront-urls' => '#cloudfront',
 			'reset-image-optimizer' => '#images',
 		];
 
@@ -1955,6 +2030,11 @@ HTML;
 			'disable-varnish-cache' => 'handle_varnish_action',
 			'purge-varnish-cache' => 'handle_varnish_action',
 			'test-varnish-cache' => 'handle_varnish_action',
+			'enable-cloudfront-cache' => 'handle_cloudfront_action',
+			'disable-cloudfront-cache' => 'handle_cloudfront_action',
+			'purge-cloudfront-cache' => 'handle_cloudfront_action',
+			'test-cloudfront-cache' => 'handle_cloudfront_action',
+			'purge-cloudfront-urls' => 'handle_cloudfront_action',
 			'reset-image-optimizer' => 'handle_image_action',
 		];
 
@@ -2303,6 +2383,104 @@ HTML;
 	}
 
 	/**
+	 * Enables, disables, purges or tests the CloudFront cache.
+	 *
+	 * @param string $action Action name.
+	 * @return bool
+	 */
+	protected function handle_cloudfront_action( $action )
+	{
+		$registry = ICC_GG_WordPress_Super_Cache_Page_Cache::instance();
+		$cloudfront = ICC_GG_WordPress_Super_Cache_CloudFront_Cache::instance();
+
+		switch ( $action ) {
+			case 'enable-cloudfront-cache':
+				$result = $registry->set_active( ICC_GG_WordPress_Super_Cache_Page_Cache::CLOUDFRONT, true );
+
+				if ( is_wp_error( $result ) ) {
+					$this->add_action_message( $result->get_error_message(), 'error', 'cloudfront' );
+
+					break;
+				}
+
+				$settings = $cloudfront->get_settings();
+				$settings['enabled'] = true;
+
+				update_option( ICC_GG_WordPress_Super_Cache_CloudFront_Cache::OPTION_KEY, $settings );
+
+				$cloudfront->flush_settings_cache();
+
+				$this->add_action_message(
+					__( 'CloudFront is enabled.', 'icc-gg-wordpress-super-cache' ),
+					'updated',
+					'cloudfront'
+				);
+
+				// Shown by the "Last Test" row, not repeated as a settings error.
+				set_transient( 'icc_gg_wordpress_super_cache_cloudfront_test', $cloudfront->test(), 120 );
+
+				break;
+
+			case 'disable-cloudfront-cache':
+				$registry->set_active( ICC_GG_WordPress_Super_Cache_Page_Cache::CLOUDFRONT, false );
+
+				$settings = $cloudfront->get_settings();
+				$settings['enabled'] = false;
+
+				update_option( ICC_GG_WordPress_Super_Cache_CloudFront_Cache::OPTION_KEY, $settings );
+
+				$cloudfront->flush_settings_cache();
+
+				$this->add_action_message(
+					__( 'CloudFront is disabled.', 'icc-gg-wordpress-super-cache' ),
+					'updated',
+					'cloudfront'
+				);
+
+				break;
+
+			case 'purge-cloudfront-cache':
+				$result = $cloudfront->purge( '', true );
+
+				if ( is_wp_error( $result ) ) {
+					$this->add_action_message(
+						sprintf(
+							// translators: %s = The reason the invalidation failed.
+							__( 'CloudFront could not be purged: %s', 'icc-gg-wordpress-super-cache' ),
+							$result->get_error_message()
+						),
+						'error',
+						'cloudfront'
+					);
+
+					break;
+				}
+
+				$this->add_action_message(
+					__( 'CloudFront accepted the invalidation. It is applied in a few seconds.', 'icc-gg-wordpress-super-cache' ),
+					'updated',
+					'cloudfront'
+				);
+
+				break;
+
+			case 'test-cloudfront-cache':
+				$test = $cloudfront->test();
+
+				// The result is stored so the tab can keep showing it; no
+				// settings error is queued to avoid printing the same message
+				// twice on the same screen.
+				set_transient( 'icc_gg_wordpress_super_cache_cloudfront_test', $test, 120 );
+
+				break;
+		}
+
+		$this->redirect_with_messages( '#cloudfront' );
+
+		return true;
+	}
+
+	/**
 	 * Handles the image optimizer actions.
 	 *
 	 * @param string $action Action name.
@@ -2486,6 +2664,140 @@ HTML;
 		);
 
 		$this->redirect_with_messages( '#varnish' );
+	}
+
+	/**
+	 * Saves the CloudFront settings submitted from the CloudFront tab.
+	 *
+	 * @return void
+	 */
+	protected function save_cloudfront_settings()
+	{
+		check_admin_referer( 'icc_gg_wordpress_super_cache_cloudfront' );
+
+		if ( ! $this->current_user_can_manage_redis() ) {
+			return;
+		}
+
+		$input = wp_unslash( $_POST['icc_gg_wordpress_super_cache_cloudfront'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		$input = is_array( $input ) ? $input : [];
+
+		$cloudfront = ICC_GG_WordPress_Super_Cache_CloudFront_Cache::instance();
+		$registry = ICC_GG_WordPress_Super_Cache_Page_Cache::instance();
+
+		$settings = $cloudfront->sanitize_settings( $input );
+
+		update_option( ICC_GG_WordPress_Super_Cache_CloudFront_Cache::OPTION_KEY, $settings );
+
+		$cloudfront->flush_settings_cache();
+
+		$want_enabled = ! empty( $input['enabled'] );
+
+		if ( $want_enabled && ! $cloudfront->is_enabled() ) {
+			$result = $registry->set_active( ICC_GG_WordPress_Super_Cache_Page_Cache::CLOUDFRONT, true );
+
+			if ( is_wp_error( $result ) ) {
+				$this->add_action_message( $result->get_error_message(), 'error', 'cloudfront' );
+			}
+		} elseif ( ! $want_enabled && $cloudfront->is_enabled() ) {
+			$registry->set_active( ICC_GG_WordPress_Super_Cache_Page_Cache::CLOUDFRONT, false );
+		}
+
+		$this->add_action_message(
+			__( 'CloudFront settings saved.', 'icc-gg-wordpress-super-cache' ),
+			'updated',
+			'cloudfront'
+		);
+
+		if ( $cloudfront->is_enabled() && ! $cloudfront->is_configured() ) {
+			$this->add_action_message(
+				__( 'CloudFront is enabled but not configured: the distribution id and the AWS credentials are still missing.', 'icc-gg-wordpress-super-cache' ),
+				'error',
+				'cloudfront'
+			);
+		}
+
+		$this->redirect_with_messages( '#cloudfront' );
+	}
+
+	/**
+	 * Creates one invalidation per URL submitted from the CloudFront tab.
+	 *
+	 * @return void
+	 */
+	protected function purge_cloudfront_urls()
+	{
+		check_admin_referer( 'icc_gg_wordpress_super_cache_cloudfront_urls' );
+
+		if ( ! $this->current_user_can_manage_redis() ) {
+			return;
+		}
+
+		$urls = '';
+
+		if ( isset( $_POST['icc_gg_wordpress_super_cache_cloudfront_urls']['urls'] ) ) {
+			$urls = wp_unslash( $_POST['icc_gg_wordpress_super_cache_cloudfront_urls']['urls'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		}
+
+		$cloudfront = ICC_GG_WordPress_Super_Cache_CloudFront_Cache::instance();
+
+		// One invalidation per line; the cap keeps a paste accident from
+		// spending the whole monthly allowance.
+		$lines = array_slice( (array) preg_split( '/[\r\n]+/', (string) $urls ), 0, 20 );
+
+		$created = 0;
+		$error = '';
+
+		foreach ( $lines as $line ) {
+			$line = trim( (string) $line );
+
+			if ( '' === $line ) {
+				continue;
+			}
+
+			$result = $cloudfront->invalidate( $cloudfront->url_paths( $line ), true );
+
+			if ( is_wp_error( $result ) ) {
+				if ( '' === $error ) {
+					$error = $result->get_error_message();
+				}
+
+				continue;
+			}
+
+			++$created;
+		}
+
+		if ( '' !== $error ) {
+			$this->add_action_message(
+				sprintf(
+					// translators: %s = The reason the invalidation failed.
+					__( 'CloudFront could not be purged: %s', 'icc-gg-wordpress-super-cache' ),
+					$error
+				),
+				'error',
+				'cloudfront'
+			);
+		}
+
+		if ( $created > 0 ) {
+			$this->add_action_message(
+				sprintf(
+					// translators: %d = Number of invalidations created.
+					_n(
+						'%d CloudFront invalidation was created.',
+						'%d CloudFront invalidations were created.',
+						$created,
+						'icc-gg-wordpress-super-cache'
+					),
+					$created
+				),
+				'updated',
+				'cloudfront'
+			);
+		}
+
+		$this->redirect_with_messages( '#cloudfront' );
 	}
 
 	/**

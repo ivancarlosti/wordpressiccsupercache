@@ -249,6 +249,105 @@ class ICC_GG_WordPress_Super_Cache_CLI_Commands extends WP_CLI_Command
 	}
 
 	/**
+	 * Shows the CloudFront page cache status.
+	 *
+	 * ## EXAMPLES
+	 *
+	 *     wp icc-gg-wordpress-super-cache cloudfront-status
+	 *
+	 * @subcommand cloudfront-status
+	 */
+	public function cloudfront_status()
+	{
+		$cloudfront = ICC_GG_WordPress_Super_Cache_CloudFront_Cache::instance();
+		$last = $cloudfront->last_invalidation();
+
+		WP_CLI::line( sprintf( '%s: %s', __( 'CloudFront (AWS)', 'icc-gg-wordpress-super-cache' ), $cloudfront->get_status() ) );
+
+		WP_CLI::line(
+			sprintf(
+				'%s: %s',
+				__( 'Distribution ID', 'icc-gg-wordpress-super-cache' ),
+				'' !== $cloudfront->distribution_id() ? $cloudfront->distribution_id() : __( '(not set)', 'icc-gg-wordpress-super-cache' )
+			)
+		);
+
+		WP_CLI::line(
+			sprintf(
+				'%s: %s',
+				__( 'Credentials', 'icc-gg-wordpress-super-cache' ),
+				$cloudfront->is_configured() ? __( 'Configured', 'icc-gg-wordpress-super-cache' ) : __( 'Not configured', 'icc-gg-wordpress-super-cache' )
+			)
+		);
+
+		WP_CLI::line(
+			sprintf(
+				'%s: %s',
+				__( 'Auto Purge', 'icc-gg-wordpress-super-cache' ),
+				$cloudfront->auto_purge_enabled() ? __( 'Enabled', 'icc-gg-wordpress-super-cache' ) : __( 'Disabled', 'icc-gg-wordpress-super-cache' )
+			)
+		);
+
+		WP_CLI::line(
+			sprintf(
+				'%s: %s',
+				__( 'Invalidation Paths', 'icc-gg-wordpress-super-cache' ),
+				'url' === $cloudfront->get_setting( 'paths' ) ? __( 'Changed URL', 'icc-gg-wordpress-super-cache' ) : '/*'
+			)
+		);
+
+		WP_CLI::line(
+			sprintf(
+				'%s: %s',
+				__( 'Last Invalidation', 'icc-gg-wordpress-super-cache' ),
+				'' === (string) $last['id']
+					? __( '(none)', 'icc-gg-wordpress-super-cache' )
+					: sprintf(
+						'%1$s (%2$s)',
+						$last['id'],
+						'' === (string) $last['status'] ? __( 'InProgress', 'icc-gg-wordpress-super-cache' ) : $last['status']
+					)
+			)
+		);
+
+		WP_CLI::line(
+			sprintf(
+				'%s: %s',
+				__( 'Throttle', 'icc-gg-wordpress-super-cache' ),
+				$cloudfront->throttle_remaining() > 0
+					? sprintf(
+						// translators: %d = Number of seconds left before the next automatic invalidation.
+						__( '%d seconds left', 'icc-gg-wordpress-super-cache' ),
+						$cloudfront->throttle_remaining()
+					)
+					: __( 'Ready', 'icc-gg-wordpress-super-cache' )
+			)
+		);
+	}
+
+	/**
+	 * Creates a CloudFront invalidation, ignoring the throttle.
+	 *
+	 * ## EXAMPLES
+	 *
+	 *     wp icc-gg-wordpress-super-cache cloudfront-purge
+	 *
+	 * @subcommand cloudfront-purge
+	 */
+	public function cloudfront_purge()
+	{
+		$result = ICC_GG_WordPress_Super_Cache_CloudFront_Cache::instance()->purge( '', true );
+
+		if ( true === $result ) {
+			WP_CLI::success( __( 'CloudFront invalidation created.', 'icc-gg-wordpress-super-cache' ) );
+		} elseif ( is_wp_error( $result ) ) {
+			WP_CLI::error( $result->get_error_message() );
+		} else {
+			WP_CLI::warning( __( 'CloudFront purge was skipped.', 'icc-gg-wordpress-super-cache' ) );
+		}
+	}
+
+	/**
 	 * Show the page cache registry and the local page cache status.
 	 *
 	 * ## EXAMPLES

@@ -71,7 +71,7 @@ information to code. Our own damaged loaders are also rewritten automatically on
 
 | Setting | Description |
 |---|---|
-| Page Cache | Enable the backend (mutually exclusive with Varnish Cache and nginx FastCGI by default) |
+| Page Cache | Enable the backend (mutually exclusive with Varnish Cache, CloudFront and nginx FastCGI by default) |
 | Multiple Backends | **Allow more than one page cache backend at the same time** — off by default; when off, a second backend is refused and the conflict is reported |
 | Cache Expiry | `Never`, 1 hour, 6 hours, 12 hours, 24 hours or 1 week |
 | Clear the cache when content changes | Automatic purges on post, comment, menu and theme changes |
@@ -156,7 +156,7 @@ on low-traffic sites.
 
 | Constant | Description |
 |---|---|
-| `ICC_GG_SUPER_CACHE_PAGE_CACHE` | Force the active backend: `local`, `varnish` or `nginx` |
+| `ICC_GG_SUPER_CACHE_PAGE_CACHE` | Force the active backend: `local`, `varnish`, `cloudfront` or `nginx` |
 | `ICC_GG_SUPER_CACHE_LOCAL_ENABLED` | Force the local page cache on or off |
 | `ICC_GG_SUPER_CACHE_LOCAL_AUTO_PURGE` | Force automatic purges on or off |
 | `ICC_GG_SUPER_CACHE_LOCAL_PATH` | Cache directory (defaults to `wp-content/cache/icc-gg-page-cache`) |

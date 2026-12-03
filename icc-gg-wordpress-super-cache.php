@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @wordpress-plugin
  * Plugin Name:       ICC.gg WordPress Super Cache
  * Plugin URI:        https://github.com/ivancarlosti/wordpressiccsupercache
- * Description:       Redis object cache, Varnish Cache and nginx FastCGI page cache in one plugin. Enable, configure and purge each layer independently.
+ * Description:       Redis object cache, Varnish Cache, AWS CloudFront and nginx FastCGI page caches in one plugin. Enable, configure and purge each layer independently.
  * Version:           3.5.0
  * Requires at least: 5.0
  * Requires PHP:      8.2

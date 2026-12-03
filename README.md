@@ -1,6 +1,6 @@
 # ICC.gg WordPress Super Cache
 
-A WordPress plugin that provides a persistent object cache backend powered by Redis®¹, three page cache backends (local PHP page cache, Varnish Cache and nginx FastCGI) that are mutually exclusive by default, and a media library image optimizer. It supports Predis, PhpRedis, Relay, replication, sentinels, clustering and WP-CLI.
+A WordPress plugin that provides a persistent object cache backend powered by Redis®¹, four page cache backends (local PHP page cache, Varnish Cache, AWS CloudFront and nginx FastCGI) that are mutually exclusive by default, and a media library image optimizer. It supports Predis, PhpRedis, Relay, replication, sentinels, clustering and WP-CLI.
 
 <!-- buttons -->
 [![Stars](https://img.shields.io/github/stars/ivancarlosti/wordpressiccsupercache?label=⭐%20Stars&color=gold&style=flat)](https://github.com/ivancarlosti/wordpressiccsupercache/stargazers)
@@ -28,13 +28,14 @@ A WordPress plugin that provides a persistent object cache backend powered by Re
 - **Local Page Cache** — Store pages as static HTML in `wp-content` and serve them before WordPress boots, configured on its own tab with clear cache, purge by URL and preload
 - **Recoverable Loader** — Report the state of `advanced-cache.php` and rewrite it on demand, with a backup, when the file is missing, damaged, outdated or owned by another plugin
 - **Varnish Cache Support** — Send `PURGE`/`BAN` requests to a Varnish instance, test the connection and copy the matching VCL snippets (purges and exclusions)
+- **AWS CloudFront Invalidation** — Invalidate a CloudFront distribution with the AWS API signed directly by the plugin (no SDK), throttle bursts, purge single URLs and send the `Cache-Control` header CloudFront needs
 - **nginx FastCGI Page Cache** — Purge a FastCGI, Proxy or uWSGI cache zone automatically or manually, with an nginx snippet generated from your exclusions
-- **One Page Cache by Default** — The local, Varnish Cache and nginx FastCGI backends are mutually exclusive unless you tick **Allow more than one page cache backend**, so a page is never cached twice by accident
+- **One Page Cache by Default** — The local, Varnish Cache, CloudFront and nginx FastCGI backends are mutually exclusive unless you tick **Allow more than one page cache backend**, so a page is never cached twice by accident
 - **Image Optimizer** — Compress the media library, cap image dimensions and file size, and store new uploads as WebP; formats are detected at runtime
 - **Metrics Dashboard** — Track hit ratio, hits, misses, cache size, calls and response time with charts
 - **Diagnostics** — Inspect the Redis server, client, connection and key configuration
 - **Dashboard Widget** — View cache performance directly from the WordPress dashboard
-- **Admin Bar Integration** — A **Super Cache** menu split into a black flush block (Redis, Page Cache, Varnish Cache and nginx FastCGI), a gray settings block and a stats block with the counters of every enabled cache
+- **Admin Bar Integration** — A **Super Cache** menu split into a black flush block (Redis, Page Cache, Varnish Cache, CloudFront and nginx FastCGI), a gray settings block and a stats block with the counters of every enabled cache
 - **Query Monitor Integration** — Inspect cache activity with the Query Monitor plugin
 - **WP-CLI Support** — Enable, disable, update and inspect the object cache from the command line
 - **Multisite Support** — Network-aware settings and cache groups
@@ -59,6 +60,7 @@ traffic. The files live in [`docs/screenshots`](docs/screenshots), together with
 - PHP 8.2+
 - A running Redis server (for the Redis module)
 - Varnish 4+ (optional, for the Varnish Cache module)
+- An AWS account with a CloudFront distribution (optional, for the CloudFront module)
 - nginx with `fastcgi_cache_path` or `proxy_cache_path` (optional, for the nginx FastCGI module)
 - GD or Imagick (optional, for the image optimizer)
 - One of the following clients:
@@ -94,7 +96,7 @@ reached the last known answer is kept while retries are throttled for one hour.
 2. (Optional) Define your connection settings in `wp-config.php` — see the [Configuration](#configuration) section below
 3. Click **Enable Object Cache** to install the `object-cache.php` drop-in
 4. Verify the status shows **Connected** in the **Redis Object Cache** tab
-5. (Optional) Open the **Page Cache** tab to enable the local PHP page cache, or the **Varnish Cache** / **nginx FastCGI** tabs to enable one of the other page cache backends
+5. (Optional) Open the **Page Cache** tab to enable the local PHP page cache, or the **Varnish Cache** / **CloudFront (AWS)** / **nginx FastCGI** tabs to enable one of the other page cache backends
 6. (Optional) Open the **Optimize Images** tab to compress the media library
 
 The plugin defaults to connecting to `127.0.0.1:6379` with database `0` when no connection constants are defined.
@@ -276,31 +278,34 @@ Automatic purges run on `save_post`, `edit_post`, `delete_post`, `wp_trash_post`
 
 ## Page Cache Backends
 
-The plugin ships three page cache backends and only one of them can be enabled at a time:
+The plugin ships four page cache backends and only one of them can be enabled at a time:
 
 | Backend | Tab | What it does |
 |---|---|---|
 | Local PHP page cache | **Page Cache** | Serves cached HTML from `wp-content` before WordPress boots |
 | Varnish Cache | **Varnish Cache** | Purges an HTTP cache in front of the site with `PURGE` or `BAN` |
+| CloudFront (AWS) | **CloudFront (AWS)** | Creates AWS invalidations for a CloudFront distribution and sends its `Cache-Control` header |
 | nginx FastCGI | **nginx FastCGI** | Purges a `fastcgi_cache_path`, `proxy_cache_path` or `uwsgi_cache_path` zone |
 
 See the [screenshots](#screenshots) for what each tab looks like once it is enabled.
 
 Every page cache tab shows its own status, its own settings and its own clear cache action, and the admin
-bar grows a **Clear Page Cache** / **Purge Varnish Cache** / **Purge nginx FastCGI Cache** entry for each
-backend that is enabled. Trying to enable a second backend is rejected with a message naming the backend
-that is already active — nothing is ever disabled behind your back.
+bar grows a **Clear Page Cache** / **Purge Varnish Cache** / **Purge CloudFront Cache** / **Purge nginx
+FastCGI Cache** entry for each backend that is enabled. Trying to enable a second backend is rejected with
+a message naming the backend that is already active — nothing is ever disabled behind your back.
 
-Sites that intentionally run Varnish in front of nginx can stack the layers: tick **Allow more than one
-page cache backend** on the **Page Cache** tab. The rule stays on by default, and while it is off every
-backend keeps its own status, settings, flush action and statistics. A filter can force either way:
+Sites that intentionally run CloudFront in front of the local page cache, or Varnish in front of nginx,
+can stack the layers: tick **Allow more than one page cache backend** on the **Page Cache** tab. The rule
+stays on by default, and while it is off every backend keeps its own status, settings, flush action and
+statistics. A filter can force either way:
 
 ```php
 add_filter( 'icc_gg_wordpress_super_cache_page_cache_exclusive', '__return_false' );
 ```
 
 The enabled backends are stored in the `icc_gg_wordpress_super_cache_page_cache` option, together with the
-primary one, which can be forced with `ICC_GG_SUPER_CACHE_PAGE_CACHE` (`local`, `varnish` or `nginx`).
+primary one, which can be forced with `ICC_GG_SUPER_CACHE_PAGE_CACHE` (`local`, `varnish`, `cloudfront` or
+`nginx`).
 
 ### Exclusions across backends
 
@@ -312,6 +317,10 @@ Those exclusions are applied by the local PHP engine only. Varnish Cache and ngi
 WordPress runs, so a hit never reaches the engine and the same paths must be repeated in their own
 configuration. `Local_Cache::exclusion_regexes()` compiles the list into PCRE patterns, and both tabs
 render snippets generated from it — copy them again after editing the list.
+
+CloudFront is different: the plugin answers the request itself and decides there, with the same patterns,
+whether the response may be stored (`Cache-Control: public`) or not (`no-store`). Nothing has to be copied
+to AWS.
 
 ### Local page cache
 
@@ -361,6 +370,28 @@ define( 'ICC_GG_SUPER_CACHE_VARNISH_PORT', 6081 );
 define( 'ICC_GG_SUPER_CACHE_VARNISH_KEY', 'change-me' );
 ```
 
+### CloudFront (AWS)
+
+The **CloudFront (AWS)** tab invalidates a distribution through the CloudFront API. The plugin signs every
+request itself (AWS Signature Version 4), so no AWS SDK is bundled. It configures the distribution id, the
+access key pair (plus an optional session token), the invalidation paths (`/*` by default, or the changed
+URL only), a throttle that merges a burst of edits into one invalidation, the max-age and automatic
+purging. **Test Connection** reads the distribution, lists its invalidations and creates one real
+invalidation, reporting the `InProgress`/`Completed` status instead of claiming an instant purge.
+
+The same tab sends `Cache-Control: public, max-age=…, s-maxage=…` to anonymous visitors, because CloudFront
+stores nothing otherwise, and `no-store` to logged-in users, commenters, feeds, previews, 404s, searches
+and the excluded paths. With the local page cache in front, the header is compiled into the engine
+configuration, so a cache hit is stored at the edge too. See [docs/cloudfront.md](docs/cloudfront.md) for
+the IAM policy, the distribution requirements and the troubleshooting table.
+
+```php
+define( 'ICC_GG_SUPER_CACHE_CLOUDFRONT_ENABLED', true );
+define( 'ICC_GG_SUPER_CACHE_CLOUDFRONT_DISTRIBUTION_ID', 'E1PA6795UKMFR9' );
+define( 'ICC_GG_SUPER_CACHE_CLOUDFRONT_ACCESS_KEY_ID', 'AKIA…' );
+define( 'ICC_GG_SUPER_CACHE_CLOUDFRONT_SECRET_ACCESS_KEY', '…' );
+```
+
 ## Image Optimizer
 
 The **Optimize Images** tab compresses the media library in batches, caps image dimensions and file size,
@@ -390,6 +421,8 @@ wp icc-gg-wordpress-super-cache varnish-purge
 wp icc-gg-wordpress-super-cache images-optimize --limit=10
 wp icc-gg-wordpress-super-cache nginx-status
 wp icc-gg-wordpress-super-cache nginx-purge
+wp icc-gg-wordpress-super-cache cloudfront-status
+wp icc-gg-wordpress-super-cache cloudfront-purge
 ```
 
 To flush the cache from the command line, use the built-in `wp cache flush` command.
@@ -417,6 +450,7 @@ The plugin provides actions and filters for customization. See [`object-cache.ph
 - `icc_gg_wordpress_super_cache_page_cache_changed` — Fired after a page cache backend is enabled or disabled (`$active`, `$backend`, `$enabled`)
 - `icc_gg_wordpress_super_cache_local_cache_purged` — Fired after the local page cache was purged
 - `icc_gg_wordpress_super_cache_varnish_purged` — Fired after a Varnish purge request was accepted (`$url`, `$method`)
+- `icc_gg_wordpress_super_cache_cloudfront_purged` — Fired after CloudFront accepted an invalidation (`$paths`, `$id`, `$result`)
 
 **Filters**
 
@@ -435,6 +469,9 @@ The plugin provides actions and filters for customization. See [`object-cache.ph
 - `icc_gg_wordpress_super_cache_local_preload_urls` — Modify the URLs queued for preloading
 - `icc_gg_wordpress_super_cache_preload_sslverify` — Disable SSL verification for preload requests
 - `icc_gg_wordpress_super_cache_varnish_sslverify` — Disable SSL verification for Varnish probe and purge requests
+- `icc_gg_wordpress_super_cache_cloudfront_invalidation_paths` — Modify the paths of the next CloudFront invalidation (`$paths`, `$url`)
+- `icc_gg_wordpress_super_cache_cloudfront_max_age` — Modify the `max-age`/`s-maxage` sent to CloudFront and compiled into the local page cache configuration
+- `icc_gg_wordpress_super_cache_cloudfront_sslverify` — Disable SSL verification for the CloudFront API calls
 - `icc_gg_wordpress_super_cache_image_optimizer_mimes` — Modify the image formats offered by the optimizer
 
 ## Troubleshooting

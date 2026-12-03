@@ -105,6 +105,22 @@ $info['Varnish Cache'] = $varnish->get_status();
 $info['Varnish Endpoint'] = is_wp_error( $varnish->endpoint_url() ) ? '(invalid)' : $varnish->endpoint_url();
 $info['Varnish Method'] = strtoupper( (string) $varnish->get_setting( 'method' ) );
 
+$cloudfront = ICC_GG_WordPress_Super_Cache_CloudFront_Cache::instance();
+$cloudfront_last = $cloudfront->last_invalidation();
+
+$info['CloudFront Cache'] = $cloudfront->get_status();
+$info['CloudFront Distribution'] = '' !== $cloudfront->distribution_id() ? $cloudfront->distribution_id() : '(not set)';
+$info['CloudFront Configured'] = $cloudfront->is_configured() ? 'Yes' : 'No';
+$info['CloudFront Paths'] = 'url' === $cloudfront->get_setting( 'paths' ) ? 'Changed URL' : 'Wildcard (/*)';
+$info['CloudFront Throttle'] = (int) $cloudfront->get_setting( 'throttle' ) . 's';
+$info['CloudFront Last Invalidation'] = '' === (string) $cloudfront_last['id']
+	? '(none)'
+	: sprintf(
+		'%s (%s)',
+		$cloudfront_last['id'],
+		'' === (string) $cloudfront_last['status'] ? 'InProgress' : $cloudfront_last['status']
+	);
+
 $optimizer = ICC_GG_WordPress_Super_Cache_Image_Optimizer::instance();
 $optimizer_stats = $optimizer->stats();
 
@@ -163,6 +179,11 @@ $constants = [
 	'ICC_GG_SUPER_CACHE_VARNISH_HOST',
 	'ICC_GG_SUPER_CACHE_VARNISH_PORT',
 	'ICC_GG_SUPER_CACHE_VARNISH_KEY',
+	'ICC_GG_SUPER_CACHE_CLOUDFRONT_ENABLED',
+	'ICC_GG_SUPER_CACHE_CLOUDFRONT_AUTO_PURGE',
+	'ICC_GG_SUPER_CACHE_CLOUDFRONT_DISTRIBUTION_ID',
+	'ICC_GG_SUPER_CACHE_CLOUDFRONT_ACCESS_KEY_ID',
+	'ICC_GG_SUPER_CACHE_CLOUDFRONT_REGION',
 	'WP_CACHE',
 ];
 

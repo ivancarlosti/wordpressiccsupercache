@@ -491,7 +491,18 @@ function icc_gg_page_cache_serve( $config )
 			header( 'Cache-Control: public, max-age=' . $max_age );
 			header( 'Expires: ' . gmdate( 'D, d M Y H:i:s', time() + $max_age ) . ' GMT' );
 		} else {
+			$max_age = 0;
 			header( 'Cache-Control: public, max-age=0, must-revalidate' );
+		}
+
+		// A hit answered here never reaches the CloudFront backend, so the edge
+		// lifetime is compiled into the configuration and sent as s-maxage.
+		if ( ! empty( $config['s_maxage'] ) ) {
+			header(
+				'Cache-Control: public, max-age=' . $max_age
+					. ', s-maxage=' . (int) $config['s_maxage']
+					. ', must-revalidate'
+			);
 		}
 
 		if ( ! empty( $config['debug_header'] ) ) {
