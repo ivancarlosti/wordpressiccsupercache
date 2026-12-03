@@ -1,1 +1,8 @@
+# [3.5.0](https://github.com/ivancarlosti/wordpressiccsupercache/compare/v3.4.3...v3.5.0) (2026-12-03)
+
+
+### Features
+
+* **page-cache:** allow stacking multiple page cache backends and restructure admin bar ([eda26fb](https://github.com/ivancarlosti/wordpressiccsupercache/commit/eda26fb2aef4478e6384255232b3ee07da0b4f9d))
+
 ## [3.4.3](https://github.com/ivancarlosti/wordpressiccsupercache/compare/v3.4.2...v3.4.3) (2026-11-30)
