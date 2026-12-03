@@ -1,3 +1,10 @@
+## [3.6.1](https://github.com/ivancarlosti/wordpressiccsupercache/compare/v3.6.0...v3.6.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **cloudfront:** refresh the page cache engine config when settings are saved ([3a2c812](https://github.com/ivancarlosti/wordpressiccsupercache/commit/3a2c81270ff319a7565c15b3c9f0f43f2e59fea9))
+
 # [3.6.0](https://github.com/ivancarlosti/wordpressiccsupercache/compare/v3.5.0...v3.6.0) (2026-12-03)
 
 
