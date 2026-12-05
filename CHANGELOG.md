@@ -1,3 +1,10 @@
+## [3.7.2](https://github.com/ivancarlosti/wordpressiccsupercache/compare/v3.7.1...v3.7.2) (2026-12-05)
+
+
+### Bug Fixes
+
+* **admin:** print every settings notice once on single site and network admin ([31376a9](https://github.com/ivancarlosti/wordpressiccsupercache/commit/31376a9612e84c0b858b59205846b8c595c4db5a))
+
 ## [3.7.1](https://github.com/ivancarlosti/wordpressiccsupercache/compare/v3.7.0...v3.7.1) (2026-12-05)
 
 
