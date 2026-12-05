@@ -1,3 +1,10 @@
+# [3.7.0](https://github.com/ivancarlosti/wordpressiccsupercache/compare/v3.6.1...v3.7.0) (2026-12-05)
+
+
+### Features
+
+* **orphan-images:** add Orphan Images tab to find and delete unreferenced upload files ([3b66150](https://github.com/ivancarlosti/wordpressiccsupercache/commit/3b6615085e0470d56224d74a3599f1c6d7350561))
+
 ## [3.6.1](https://github.com/ivancarlosti/wordpressiccsupercache/compare/v3.6.0...v3.6.1) (2026-12-03)
 
 
