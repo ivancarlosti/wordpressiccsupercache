@@ -1,56 +1,46 @@
-# ICC.gg WordPress Super Cache translation.
-# This file is distributed under the same license as the plugin.
 msgid ""
 msgstr ""
 "Project-Id-Version: ICC.gg WordPress Super Cache 2.1.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 20:23-0300\n"
-"PO-Revision-Date: 2026-11-19 00:00+0000\n"
 "Last-Translator: ICC.gg <https://ivancarlos.com.br>\n"
 "Language-Team: ICC.gg\n"
-"Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-02 20:23-0300\n"
+"PO-Revision-Date: 2026-11-19 00:00+0000\n"
+"Language: pt_BR\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: ICC.gg translation helper\n"
 
 #. translators: 1: plugin name, 2: required PHP version, 3: current PHP version.
 #: icc-gg-wordpress-super-cache.php:99
 #, php-format
-msgid ""
-"%1$s requires PHP %2$s or later. This site runs PHP %3$s, so the plugin has "
-"been deactivated."
-msgstr ""
-"%1$s requer PHP %2$s ou posterior. Este site roda PHP %3$s, então o plugin "
-"foi desativado."
+msgid "%1$s requires PHP %2$s or later. This site runs PHP %3$s, so the plugin has been deactivated."
+msgstr "%1$s requer PHP %2$s ou posterior. Este site roda PHP %3$s, então o plugin foi desativado."
 
 #: includes/class-cli-commands.php:56
 msgid "Redis object cache already enabled."
 msgstr "Cache de objeto Redis já ativado."
 
-#: includes/class-cli-commands.php:58 includes/class-cli-commands.php:118
-msgid ""
-"A foreign object cache drop-in was found. To use Redis for object caching, "
-"run: `wp icc-gg-wordpress-super-cache update-dropin`."
-msgstr ""
-"Foi encontrada uma entrada no cache de objetos estranhos. Para usar o Redis "
-"para cache de objetos, execute: `wp icc-gg-wordpress-super-cache update-"
-"dropin`."
+#: includes/class-cli-commands.php:58
+#: includes/class-cli-commands.php:118
+msgid "A foreign object cache drop-in was found. To use Redis for object caching, run: `wp icc-gg-wordpress-super-cache update-dropin`."
+msgstr "Foi encontrada uma entrada no cache de objetos estranhos. Para usar o Redis para cache de objetos, execute: `wp icc-gg-wordpress-super-cache update-dropin`."
 
 #. translators: %s = The Redis connection error message.
 #: includes/class-cli-commands.php:65
 #, php-format
 msgid "Object cache could not be enabled. Redis server is unreachable: %s"
-msgstr ""
-"O cache de objetos não pôde ser ativado. O servidor Redis está inacessível: "
-"%s"
+msgstr "O cache de objetos não pôde ser ativado. O servidor Redis está inacessível: %s"
 
-#: includes/class-cli-commands.php:86 includes/class-plugin.php:1720
+#: includes/class-cli-commands.php:86
+#: includes/class-plugin.php:1732
 msgid "Object cache enabled."
 msgstr "Cache de objetos ativado."
 
-#: includes/class-cli-commands.php:88 includes/class-plugin.php:1726
+#: includes/class-cli-commands.php:88
+#: includes/class-plugin.php:1738
 msgid "Object cache could not be enabled."
 msgstr "O cache de objetos não pôde ser ativado."
 
@@ -58,59 +48,73 @@ msgstr "O cache de objetos não pôde ser ativado."
 msgid "No object cache drop-in found."
 msgstr "Nenhum drop-in de cache de objeto encontrado."
 
-#: includes/class-cli-commands.php:137 includes/class-plugin.php:1750
+#: includes/class-cli-commands.php:137
+#: includes/class-plugin.php:1762
 msgid "Object cache disabled."
 msgstr "Cache de objetos desativado."
 
-#: includes/class-cli-commands.php:139 includes/class-plugin.php:1756
+#: includes/class-cli-commands.php:139
+#: includes/class-plugin.php:1768
 msgid "Object cache could not be disabled."
 msgstr "O cache de objetos não pôde ser desativado."
 
 #. translators: %s = The Redis connection error message.
 #: includes/class-cli-commands.php:183
 #, php-format
-msgid ""
-"Object cache drop-in could not be updated. Redis server is unreachable: %s"
-msgstr ""
-"Não foi possível atualizar o drop-in do cache de objetos. O servidor Redis "
-"está inacessível: %s"
+msgid "Object cache drop-in could not be updated. Redis server is unreachable: %s"
+msgstr "Não foi possível atualizar o drop-in do cache de objetos. O servidor Redis está inacessível: %s"
 
-#: includes/class-cli-commands.php:186 includes/class-plugin.php:1781
+#: includes/class-cli-commands.php:186
+#: includes/class-plugin.php:1793
 msgid "Updated object cache drop-in and enabled Redis object cache."
-msgstr ""
-"Drop-in de cache de objetos atualizado e cache de objetos Redis ativado."
+msgstr "Drop-in de cache de objetos atualizado e cache de objetos Redis ativado."
 
-#: includes/class-cli-commands.php:188 includes/class-plugin.php:1787
+#: includes/class-cli-commands.php:188
+#: includes/class-plugin.php:1799
 msgid "Object cache drop-in could not be updated."
 msgstr "Não foi possível atualizar o drop-in do cache de objetos."
 
-#: includes/class-cli-commands.php:207 includes/class-page-cache.php:128
-#: includes/class-plugin.php:250 includes/class-plugin.php:1396
+#: includes/class-cli-commands.php:207
+#: includes/class-page-cache.php:128
+#: includes/class-plugin.php:251
+#: includes/class-plugin.php:1402
 msgid "nginx FastCGI"
 msgstr "nginx FastCGI"
 
 #: includes/class-cli-commands.php:212
+#: includes/ui/tabs/nginx.php:199
 msgid "Cache Zone Path"
 msgstr "Caminho da zona de cache"
 
-#: includes/class-cli-commands.php:213 includes/class-cli-commands.php:271
+#: includes/class-cli-commands.php:213
+#: includes/class-cli-commands.php:271
 #: includes/ui/tabs/cloudfront.php:43
 msgid "(not set)"
 msgstr "(não definido)"
 
-#: includes/class-cli-commands.php:220 includes/class-cli-commands.php:286
-#: includes/ui/tabs/cloudfront.php:371 includes/ui/tabs/varnish.php:205
+#: includes/class-cli-commands.php:220
+#: includes/class-cli-commands.php:286
+#: includes/ui/tabs/cloudfront.php:371
+#: includes/ui/tabs/nginx.php:225
+#: includes/ui/tabs/varnish.php:205
 msgid "Auto Purge"
 msgstr "Purga automática"
 
-#: includes/class-cli-commands.php:221 includes/class-cli-commands.php:287
+#: includes/class-cli-commands.php:221
+#: includes/class-cli-commands.php:287
+#: includes/ui/tabs/nginx.php:129
 msgid "Enabled"
 msgstr "Ativado"
 
-#: includes/class-cli-commands.php:221 includes/class-cli-commands.php:287
-#: includes/class-cloudfront-cache.php:349 includes/class-local-cache.php:432
-#: includes/class-nginx-cache.php:525 includes/class-plugin.php:672
-#: includes/class-qm-collector.php:79 includes/class-varnish-cache.php:326
+#: includes/class-cli-commands.php:221
+#: includes/class-cli-commands.php:287
+#: includes/class-cloudfront-cache.php:349
+#: includes/class-local-cache.php:432
+#: includes/class-nginx-cache.php:525
+#: includes/class-plugin.php:678
+#: includes/class-qm-collector.php:79
+#: includes/class-varnish-cache.php:326
+#: includes/ui/tabs/nginx.php:134
 #: includes/ui/tabs/redis.php:72
 msgid "Disabled"
 msgstr "Desativado"
@@ -119,24 +123,31 @@ msgstr "Desativado"
 msgid "Files"
 msgstr "Arquivos"
 
-#: includes/class-cli-commands.php:226 includes/ui/query-monitor.php:45
+#: includes/class-cli-commands.php:226
+#: includes/ui/query-monitor.php:45
+#: includes/ui/tabs/orphans.php:290
 msgid "Size"
 msgstr "Tamanho"
 
-#: includes/class-cli-commands.php:243 includes/class-plugin.php:1667
+#: includes/class-cli-commands.php:243
+#: includes/class-plugin.php:1679
 msgid "nginx FastCGI cache purged."
 msgstr "Cache nginx FastCGI eliminado."
 
-#: includes/class-cli-commands.php:247 includes/class-plugin.php:1685
+#: includes/class-cli-commands.php:247
+#: includes/class-plugin.php:1697
 msgid "nginx FastCGI cache purge was skipped."
 msgstr "A limpeza do cache nginx FastCGI foi ignorada."
 
-#: includes/class-cli-commands.php:265 includes/class-page-cache.php:127
-#: includes/class-plugin.php:255 includes/class-plugin.php:1421
+#: includes/class-cli-commands.php:265
+#: includes/class-page-cache.php:127
+#: includes/class-plugin.php:256
+#: includes/class-plugin.php:1427
 msgid "CloudFront (AWS)"
 msgstr "CloudFront (AWS)"
 
-#: includes/class-cli-commands.php:270 includes/ui/tabs/cloudfront.php:172
+#: includes/class-cli-commands.php:270
+#: includes/ui/tabs/cloudfront.php:172
 msgid "Distribution ID"
 msgstr "ID da distribuição"
 
@@ -152,7 +163,8 @@ msgstr "Configurado"
 msgid "Not configured"
 msgstr "Não configurado"
 
-#: includes/class-cli-commands.php:294 includes/ui/tabs/cloudfront.php:272
+#: includes/class-cli-commands.php:294
+#: includes/ui/tabs/cloudfront.php:272
 msgid "Invalidation Paths"
 msgstr "Caminhos da invalidação"
 
@@ -164,12 +176,15 @@ msgstr "URL alterada"
 msgid "Last Invalidation"
 msgstr "Última invalidação"
 
-#: includes/class-cli-commands.php:304 includes/class-cli-commands.php:375
+#: includes/class-cli-commands.php:304
+#: includes/class-cli-commands.php:375
 msgid "(none)"
 msgstr "(nenhum)"
 
-#: includes/class-cli-commands.php:308 includes/class-cloudfront-cache.php:847
-#: includes/class-plugin.php:1439 includes/ui/tabs/cloudfront.php:59
+#: includes/class-cli-commands.php:308
+#: includes/class-cloudfront-cache.php:847
+#: includes/class-plugin.php:1445
+#: includes/ui/tabs/cloudfront.php:59
 msgid "InProgress"
 msgstr "InProgress"
 
@@ -195,8 +210,10 @@ msgstr "Invalidação do CloudFront criada."
 msgid "CloudFront purge was skipped."
 msgstr "A limpeza do CloudFront foi ignorada."
 
-#: includes/class-cli-commands.php:367 includes/class-page-cache.php:125
-#: includes/class-plugin.php:240 includes/class-plugin.php:1343
+#: includes/class-cli-commands.php:367
+#: includes/class-page-cache.php:125
+#: includes/class-plugin.php:241
+#: includes/class-plugin.php:1349
 #: includes/ui/tabs/local.php:293
 msgid "Page Cache"
 msgstr "Cache de Páginas"
@@ -209,7 +226,8 @@ msgstr "Backends habilitados"
 msgid "Exclusive"
 msgstr "Exclusivo"
 
-#: includes/class-cli-commands.php:383 includes/class-qm-collector.php:79
+#: includes/class-cli-commands.php:383
+#: includes/class-qm-collector.php:79
 msgid "Yes"
 msgstr "Sim"
 
@@ -277,11 +295,12 @@ msgstr "O cache da página local está desativado."
 #: includes/class-cli-commands.php:531
 #, php-format
 msgid "%1$d URLs queued, %2$d requested now. The rest runs through WP-Cron."
-msgstr ""
-"%1$d URLs enfileirados, %2$d solicitados agora. O resto passa pelo WP-Cron."
+msgstr "%1$d URLs enfileirados, %2$d solicitados agora. O resto passa pelo WP-Cron."
 
-#: includes/class-cli-commands.php:552 includes/class-page-cache.php:126
-#: includes/class-plugin.php:245 includes/class-plugin.php:1369
+#: includes/class-cli-commands.php:552
+#: includes/class-page-cache.php:126
+#: includes/class-plugin.php:246
+#: includes/class-plugin.php:1375
 #: includes/ui/tabs/varnish.php:84
 msgid "Varnish Cache"
 msgstr "Cache Varnish"
@@ -294,7 +313,8 @@ msgstr "Ponto final"
 msgid "Method"
 msgstr "Método"
 
-#: includes/class-cli-commands.php:579 includes/class-varnish-cache.php:523
+#: includes/class-cli-commands.php:579
+#: includes/class-varnish-cache.php:523
 msgid "Varnish could not be reached."
 msgstr "Não foi possível alcançar o verniz."
 
@@ -302,7 +322,8 @@ msgstr "Não foi possível alcançar o verniz."
 msgid "Varnish answered."
 msgstr "Verniz respondeu."
 
-#: includes/class-cli-commands.php:608 includes/class-plugin.php:2362
+#: includes/class-cli-commands.php:608
+#: includes/class-plugin.php:2374
 msgid "Varnish cache purged."
 msgstr "Cache de verniz limpo."
 
@@ -320,12 +341,14 @@ msgstr "A otimização da imagem foi concluída."
 msgid "Enabled (not configured)"
 msgstr "Habilitado (não configurado)"
 
-#: includes/class-cloudfront-cache.php:357 includes/class-nginx-cache.php:539
+#: includes/class-cloudfront-cache.php:357
+#: includes/class-nginx-cache.php:539
 #: includes/class-varnish-cache.php:330
 msgid "Enabled (auto purge)"
 msgstr "Ativado (limpeza automática)"
 
-#: includes/class-cloudfront-cache.php:358 includes/class-nginx-cache.php:540
+#: includes/class-cloudfront-cache.php:358
+#: includes/class-nginx-cache.php:540
 #: includes/class-varnish-cache.php:331
 msgid "Enabled (manual purge)"
 msgstr "Ativado (limpeza manual)"
@@ -341,9 +364,7 @@ msgid "the request was rejected without a message"
 msgstr "a requisição foi rejeitada sem mensagem"
 
 #: includes/class-cloudfront-cache.php:470
-msgid ""
-"check that the IAM policy allows cloudfront:CreateInvalidation and "
-"cloudfront:GetDistribution."
+msgid "check that the IAM policy allows cloudfront:CreateInvalidation and cloudfront:GetDistribution."
 msgstr "verifique se a política IAM permite cloudfront:CreateInvalidation e cloudfront:GetDistribution."
 
 #: includes/class-cloudfront-cache.php:471
@@ -359,9 +380,7 @@ msgid "check the distribution id."
 msgstr "verifique o id da distribuição."
 
 #: includes/class-cloudfront-cache.php:474
-msgid ""
-"CloudFront is already running too many invalidations; try again in a few "
-"minutes."
+msgid "CloudFront is already running too many invalidations; try again in a few minutes."
 msgstr "O CloudFront já está executando invalidações demais; tente novamente em alguns minutos."
 
 #: includes/class-cloudfront-cache.php:475
@@ -370,8 +389,7 @@ msgstr "a requisição contém caminhos demais."
 
 #: includes/class-cloudfront-cache.php:763
 #: includes/class-cloudfront-cache.php:871
-msgid ""
-"The CloudFront distribution id and the AWS credentials are not configured."
+msgid "The CloudFront distribution id and the AWS credentials are not configured."
 msgstr "O id da distribuição do CloudFront e as credenciais da AWS não estão configurados."
 
 #: includes/class-cloudfront-cache.php:782
@@ -381,8 +399,7 @@ msgstr "Nenhum caminho de invalidação do CloudFront foi informado."
 #. translators: %d = Number of seconds left before the next invalidation.
 #: includes/class-cloudfront-cache.php:796
 #, php-format
-msgid ""
-"Skipped: the previous invalidation was created less than %d seconds ago."
+msgid "Skipped: the previous invalidation was created less than %d seconds ago."
 msgstr "Ignorado: a invalidação anterior foi criada há menos de %d segundos."
 
 #. translators: 1: HTTP status code, 2: Error returned by CloudFront.
@@ -413,39 +430,29 @@ msgstr "Salve o id da distribuição e as credenciais da AWS primeiro."
 #. translators: %s = Distribution status reported by CloudFront.
 #: includes/class-cloudfront-cache.php:958
 #, php-format
-msgid ""
-"The distribution was read, but its status is %s. Wait until it is Deployed."
+msgid "The distribution was read, but its status is %s. Wait until it is Deployed."
 msgstr "A distribuição foi lida, mas seu status é %s. Aguarde até que esteja Deployed."
 
 #: includes/class-cloudfront-cache.php:961
-msgid ""
-"The distribution was read and the credentials can list its invalidations."
+msgid "The distribution was read and the credentials can list its invalidations."
 msgstr "A distribuição foi lida e as credenciais conseguem listar suas invalidações."
 
 #. translators: 1: HTTP status code, 2: Error returned by CloudFront.
 #: includes/class-cloudfront-cache.php:966
 #, php-format
-msgid ""
-"The distribution was read, but listing its invalidations failed with HTTP "
-"%1$d: %2$s"
+msgid "The distribution was read, but listing its invalidations failed with HTTP %1$d: %2$s"
 msgstr "A distribuição foi lida, mas a listagem das invalidações falhou com HTTP %1$d: %2$s"
 
 #: includes/class-cloudfront-cache.php:1002
-msgid ""
-"The credentials work and CloudFront accepted the invalidation. It is applied "
-"in a few seconds."
+msgid "The credentials work and CloudFront accepted the invalidation. It is applied in a few seconds."
 msgstr "As credenciais funcionam e o CloudFront aceitou a invalidação. Ela é aplicada em alguns segundos."
 
 #: includes/class-cloudfront-cache.php:1004
-msgid ""
-"Invalidations are accepted, but the distribution could not be read. Check "
-"cloudfront:GetDistribution and cloudfront:ListInvalidations."
+msgid "Invalidations are accepted, but the distribution could not be read. Check cloudfront:GetDistribution and cloudfront:ListInvalidations."
 msgstr "As invalidações são aceitas, mas não foi possível ler a distribuição. Verifique cloudfront:GetDistribution e cloudfront:ListInvalidations."
 
 #: includes/class-cloudfront-cache.php:1006
-msgid ""
-"The distribution was read, but the invalidation was rejected. Check the "
-"cloudfront:CreateInvalidation permission."
+msgid "The distribution was read, but the invalidation was rejected. Check the cloudfront:CreateInvalidation permission."
 msgstr "A distribuição foi lida, mas a invalidação foi rejeitada. Verifique a permissão cloudfront:CreateInvalidation."
 
 #: includes/class-image-optimizer.php:157
@@ -515,8 +522,10 @@ msgstr "Ativado (advanced-cache.php)"
 msgid "Enabled (must-use plugin loader)"
 msgstr "Ativado (carregador de plugin obrigatório)"
 
-#: includes/class-local-cache.php:922 includes/class-local-cache.php:977
-#: includes/class-local-cache.php:1067 includes/class-nginx-cache.php:294
+#: includes/class-local-cache.php:922
+#: includes/class-local-cache.php:977
+#: includes/class-local-cache.php:1067
+#: includes/class-nginx-cache.php:294
 #: includes/class-nginx-cache.php:352
 msgid "Filesystem API could not be initialized."
 msgstr "A API do sistema de arquivos não pôde ser inicializada."
@@ -556,20 +565,12 @@ msgstr "O modelo do carregador não pôde ser lido."
 #. translators: 1: Loader path, 2: Backup path.
 #: includes/class-local-cache.php:1136
 #, php-format
-msgid ""
-"The existing file %1$s could not be backed up to %2$s, so it was left "
-"untouched."
-msgstr ""
-"Não foi possível fazer backup do arquivo existente %1$s em %2$s, portanto "
-"ele foi deixado intacto."
+msgid "The existing file %1$s could not be backed up to %2$s, so it was left untouched."
+msgstr "Não foi possível fazer backup do arquivo existente %1$s em %2$s, portanto ele foi deixado intacto."
 
 #: includes/class-local-cache.php:1213
-msgid ""
-"Editing wp-config.php is disabled by the "
-"ICC_GG_SUPER_CACHE_ALLOW_WP_CONFIG_EDIT constant."
-msgstr ""
-"A edição de wp-config.php é desativada pela constante "
-"ICC_GG_SUPER_CACHE_ALLOW_WP_CONFIG_EDIT."
+msgid "Editing wp-config.php is disabled by the ICC_GG_SUPER_CACHE_ALLOW_WP_CONFIG_EDIT constant."
+msgstr "A edição de wp-config.php é desativada pela constante ICC_GG_SUPER_CACHE_ALLOW_WP_CONFIG_EDIT."
 
 #: includes/class-local-cache.php:1224
 msgid "wp-config.php could not be located."
@@ -580,12 +581,8 @@ msgid "File modifications are not allowed on this installation."
 msgstr "Modificações de arquivo não são permitidas nesta instalação."
 
 #: includes/class-local-cache.php:1234
-msgid ""
-"WP_CONTENT_DIR is customized, so WP_CACHE has to be added to wp-config.php "
-"manually."
-msgstr ""
-"WP_CONTENT_DIR é customizado, portanto WP_CACHE deve ser adicionado a wp-"
-"config.php manualmente."
+msgid "WP_CONTENT_DIR is customized, so WP_CACHE has to be added to wp-config.php manually."
+msgstr "WP_CONTENT_DIR é customizado, portanto WP_CACHE deve ser adicionado a wp-config.php manualmente."
 
 #: includes/class-local-cache.php:1239
 msgid "wp-config.php is not writable."
@@ -596,17 +593,12 @@ msgid "wp-config.php could not be read."
 msgstr "wp-config.php não pôde ser lido."
 
 #: includes/class-local-cache.php:1265
-msgid ""
-"The WP_CACHE constant in wp-config.php could not be updated automatically."
-msgstr ""
-"A constante WP_CACHE em wp-config.php não pôde ser atualizada "
-"automaticamente."
+msgid "The WP_CACHE constant in wp-config.php could not be updated automatically."
+msgstr "A constante WP_CACHE em wp-config.php não pôde ser atualizada automaticamente."
 
 #: includes/class-local-cache.php:1280
 msgid "The wp-config.php layout was not recognized, so WP_CACHE was not added."
-msgstr ""
-"O layout wp-config.php não foi reconhecido, portanto WP_CACHE não foi "
-"adicionado."
+msgstr "O layout wp-config.php não foi reconhecido, portanto WP_CACHE não foi adicionado."
 
 #: includes/class-local-cache.php:1297
 msgid "wp-config.php could not be backed up."
@@ -633,20 +625,12 @@ msgid "wp-config.php could not be restored from the backup."
 msgstr "wp-config.php não pôde ser restaurado a partir do backup."
 
 #: includes/class-local-cache.php:1387
-msgid ""
-"Another plugin already installed an advanced-cache.php drop-in. Remove it "
-"before enabling the local page cache."
-msgstr ""
-"Outro plugin já instalou um drop-in advanced-cache.php. Remova-o antes de "
-"ativar o cache da página local."
+msgid "Another plugin already installed an advanced-cache.php drop-in. Remove it before enabling the local page cache."
+msgstr "Outro plugin já instalou um drop-in advanced-cache.php. Remova-o antes de ativar o cache da página local."
 
 #: includes/class-local-cache.php:1394
-msgid ""
-"Another must-use plugin already uses the file wp-content/mu-plugins/icc-gg-"
-"page-cache.php. Remove it before enabling the local page cache."
-msgstr ""
-"Outro plugin obrigatório já usa o arquivo wp-content/mu-plugins/icc-gg-page-"
-"cache.php. Remova-o antes de ativar o cache da página local."
+msgid "Another must-use plugin already uses the file wp-content/mu-plugins/icc-gg-page-cache.php. Remove it before enabling the local page cache."
+msgstr "Outro plugin obrigatório já usa o arquivo wp-content/mu-plugins/icc-gg-page-cache.php. Remova-o antes de ativar o cache da página local."
 
 #. translators: %s = Loader path.
 #: includes/class-local-cache.php:1491
@@ -677,10 +661,8 @@ msgid "\"Cache Zone Path\" is not a directory."
 msgstr "\"Cache Zone Path\" não é um diretório."
 
 #: includes/class-nginx-cache.php:366
-msgid ""
-"\"Cache Zone Path\" does not appear to be an Nginx cache zone directory."
-msgstr ""
-"\"Cache Zone Path\" não parece ser um diretório de zona de cache Nginx."
+msgid "\"Cache Zone Path\" does not appear to be an Nginx cache zone directory."
+msgstr "\"Cache Zone Path\" não parece ser um diretório de zona de cache Nginx."
 
 #: includes/class-nginx-cache.php:370
 msgid "\"Cache Zone Path\" is not writable."
@@ -695,22 +677,14 @@ msgstr "Ativado, mas inutilizável: %s"
 #. translators: 1: enabled page cache names, 2: page cache the user wants to enable.
 #: includes/class-page-cache.php:400
 #, php-format
-msgid ""
-"The %1$s page cache is enabled. Disable it before enabling the %2$s page "
-"cache."
-msgstr ""
-"O cache da página %1$s está ativado. Desative-o antes de ativar o cache da "
-"página %2$s."
+msgid "The %1$s page cache is enabled. Disable it before enabling the %2$s page cache."
+msgstr "O cache da página %1$s está ativado. Desative-o antes de ativar o cache da página %2$s."
 
 #. translators: 1: forced backend name, 2: backend the user wants to enable.
 #: includes/class-page-cache.php:423
 #, php-format
-msgid ""
-"The %1$s cache is forced by the ICC_GG_SUPER_CACHE_PAGE_CACHE constant in wp-"
-"config.php, so the %2$s cache cannot be enabled."
-msgstr ""
-"O cache %1$s é forçado pela constante ICC_GG_SUPER_CACHE_PAGE_CACHE em wp-"
-"config.php, portanto o cache %2$s não pode ser ativado."
+msgid "The %1$s cache is forced by the ICC_GG_SUPER_CACHE_PAGE_CACHE constant in wp-config.php, so the %2$s cache cannot be enabled."
+msgstr "O cache %1$s é forçado pela constante ICC_GG_SUPER_CACHE_PAGE_CACHE em wp-config.php, portanto o cache %2$s não pode ser ativado."
 
 #: includes/class-page-cache.php:462
 msgid "Unknown page cache backend."
@@ -744,241 +718,244 @@ msgstr "Habilitados: %s"
 msgid "Conflict: %s are enabled at the same time"
 msgstr "Conflito: %s estão ativados ao mesmo tempo"
 
-#: includes/class-plugin.php:196 includes/class-plugin.php:289
+#. Plugin Name of the plugin
+#: icc-gg-wordpress-super-cache.php
+#: includes/class-plugin.php:197
+#: includes/class-plugin.php:295
 #: includes/ui/settings.php:23
 msgid "ICC.gg WordPress Super Cache"
 msgstr "ICC.gg WordPress Super Cache"
 
-#: includes/class-plugin.php:197 includes/class-plugin.php:1138
+#: includes/class-plugin.php:198
+#: includes/class-plugin.php:1144
 msgid "Super Cache"
 msgstr "Super Cache"
 
-#: includes/class-plugin.php:234 includes/class-plugin.php:1312
+#: includes/class-plugin.php:235
+#: includes/class-plugin.php:1318
 msgid "Redis Object Cache"
 msgstr "Cache de Objetos Redis"
 
-#: includes/class-plugin.php:260 includes/ui/tabs/images.php:322
+#: includes/class-plugin.php:261
+#: includes/ui/tabs/images.php:322
 msgid "Optimize Images"
 msgstr "Otimizar Imagens"
 
-#: includes/class-plugin.php:265
+#: includes/class-plugin.php:271
 msgid "Diagnostics"
 msgstr "Diagnósticos"
 
-#: includes/class-plugin.php:319 includes/ui/widget.php:43
+#: includes/class-plugin.php:325
+#: includes/ui/tabs/nginx.php:155
+#: includes/ui/widget.php:43
 msgid "Settings"
 msgstr "Configurações"
 
-#: includes/class-plugin.php:346 includes/ui/settings.php:102
+#: includes/class-plugin.php:352
+#: includes/ui/settings.php:102
 msgid "Check for updates"
 msgstr "Verificar atualizações"
 
-#: includes/class-plugin.php:353 includes/class-plugin.php:1087
+#: includes/class-plugin.php:359
+#: includes/class-plugin.php:1093
 #: includes/ui/settings.php:126
 msgid "Release notes"
 msgstr "Notas da versão"
 
-#: includes/class-plugin.php:368
-msgid "Sorry, you are not allowed to check for plugin updates on this site."
-msgstr ""
-"Desculpe, você não tem permissão para verificar atualizações de plugins "
-"neste site."
-
 #: includes/class-plugin.php:374
+msgid "Sorry, you are not allowed to check for plugin updates on this site."
+msgstr "Desculpe, você não tem permissão para verificar atualizações de plugins neste site."
+
+#: includes/class-plugin.php:380
 msgid "The update checker is not available."
 msgstr "O verificador de atualização não está disponível."
 
-#: includes/class-plugin.php:469 includes/ui/tabs/redis.php:408
+#: includes/class-plugin.php:475
+#: includes/ui/tabs/redis.php:408
 #: includes/ui/widget.php:23
 msgid "Time"
 msgstr "Tempo"
 
-#: includes/class-plugin.php:470 includes/ui/tabs/redis.php:413
+#: includes/class-plugin.php:476
+#: includes/ui/tabs/redis.php:413
 #: includes/ui/widget.php:28
 msgid "Bytes"
 msgstr "Bytes"
 
-#: includes/class-plugin.php:471 includes/ui/tabs/redis.php:418
+#: includes/class-plugin.php:477
+#: includes/ui/tabs/redis.php:418
 #: includes/ui/widget.php:33
 msgid "Ratio"
 msgstr "Taxa"
 
-#: includes/class-plugin.php:472 includes/ui/tabs/redis.php:423
+#: includes/class-plugin.php:478
+#: includes/ui/tabs/redis.php:423
 #: includes/ui/widget.php:38
 msgid "Calls"
 msgstr "Chamadas"
 
-#: includes/class-plugin.php:473
+#: includes/class-plugin.php:479
 msgid "Not enough data collected, yet."
 msgstr "Ainda não foram coletados dados suficientes."
 
-#: includes/class-plugin.php:474
+#: includes/class-plugin.php:480
 msgid "Enable object cache to collect data."
 msgstr "Habilite o cache de objetos para coletar dados."
 
-#: includes/class-plugin.php:475
+#: includes/class-plugin.php:481
 msgid "Optimizing…"
 msgstr "Otimizando…"
 
-#: includes/class-plugin.php:476
+#: includes/class-plugin.php:482
 msgid "All images were optimized."
 msgstr "Todas as imagens foram otimizadas."
 
-#: includes/class-plugin.php:477
+#: includes/class-plugin.php:483
 msgid "The images could not be optimized."
 msgstr "As imagens não puderam ser otimizadas."
 
-#: includes/class-plugin.php:676
+#: includes/class-plugin.php:682
 msgid "Not enabled"
 msgstr "Não ativado"
 
-#: includes/class-plugin.php:680
+#: includes/class-plugin.php:686
 msgid "Drop-in is outdated"
 msgstr "O drop-in está desatualizado"
 
-#: includes/class-plugin.php:684
+#: includes/class-plugin.php:690
 msgid "Drop-in is invalid"
 msgstr "A entrada é inválida"
 
-#: includes/class-plugin.php:689
+#: includes/class-plugin.php:695
 msgid "Connected"
 msgstr "Conectado"
 
-#: includes/class-plugin.php:690
+#: includes/class-plugin.php:696
 msgid "Not connected"
 msgstr "Não conectado"
 
-#: includes/class-plugin.php:693 includes/ui/tabs/redis.php:389
+#: includes/class-plugin.php:699
+#: includes/ui/tabs/redis.php:389
 msgid "Unknown"
 msgstr "Desconhecido"
 
 #. translators: %s = Action link to update the drop-in.
-#: includes/class-plugin.php:1020
+#: includes/class-plugin.php:1026
 #, php-format
-msgid ""
-"The Redis object cache drop-in is outdated. Please <a href=\"%s\">update the "
-"drop-in</a>."
-msgstr ""
-"O drop-in do cache de objeto Redis está desatualizado. Por favor <a "
-"href=\"%s\">atualize o drop-in</a>."
+msgid "The Redis object cache drop-in is outdated. Please <a href=\"%s\">update the drop-in</a>."
+msgstr "O drop-in do cache de objeto Redis está desatualizado. Por favor <a href=\"%s\">atualize o drop-in</a>."
 
 #. translators: %s = Link to settings page.
-#: includes/class-plugin.php:1027
+#: includes/class-plugin.php:1033
 #, php-format
-msgid ""
-"A foreign object cache drop-in was found. To use Redis for object caching, "
-"please <a href=\"%s\">enable the drop-in</a>."
-msgstr ""
-"Foi encontrada uma entrada no cache de objetos estranhos. Para usar o Redis "
-"para cache de objetos, <a href=\"%s\">ative o drop-in</a>."
+msgid "A foreign object cache drop-in was found. To use Redis for object caching, please <a href=\"%s\">enable the drop-in</a>."
+msgstr "Foi encontrada uma entrada no cache de objetos estranhos. Para usar o Redis para cache de objetos, <a href=\"%s\">ative o drop-in</a>."
 
 #. translators: 1: New version number, 2: Installed version number.
-#: includes/class-plugin.php:1068
+#: includes/class-plugin.php:1074
 #, php-format
-msgid ""
-"<strong>ICC.gg WordPress Super Cache %1$s is available.</strong> You are "
-"running version %2$s."
-msgstr ""
-"<strong>ICC.gg WordPress Super Cache %1$s está disponível.</strong> Você "
-"está executando a versão %2$s."
+msgid "<strong>ICC.gg WordPress Super Cache %1$s is available.</strong> You are running version %2$s."
+msgstr "<strong>ICC.gg WordPress Super Cache %1$s está disponível.</strong> Você está executando a versão %2$s."
 
-#: includes/class-plugin.php:1079 includes/ui/settings.php:120
+#: includes/class-plugin.php:1085
+#: includes/ui/settings.php:120
 msgid "Update now"
 msgstr "Atualizar agora"
 
 #. translators: %s: Installed version number.
-#: includes/class-plugin.php:1106
+#: includes/class-plugin.php:1112
 #, php-format
 msgid "ICC.gg WordPress Super Cache is up to date (version %s)."
 msgstr "ICC.gg WordPress Super Cache está atualizado (versão %s)."
 
-#: includes/class-plugin.php:1117
-msgid ""
-"The update check could not reach GitHub. Please try again in a few minutes."
-msgstr ""
-"A verificação de atualização não pôde chegar ao GitHub. Tente novamente em "
-"alguns minutos."
+#: includes/class-plugin.php:1123
+msgid "The update check could not reach GitHub. Please try again in a few minutes."
+msgstr "A verificação de atualização não pôde chegar ao GitHub. Tente novamente em alguns minutos."
 
-#: includes/class-plugin.php:1160
+#: includes/class-plugin.php:1166
 msgid "Flush Redis Object Cache"
 msgstr "Limpar o Cache de Objetos Redis"
 
-#: includes/class-plugin.php:1163
+#: includes/class-plugin.php:1169
 msgid "Delete every object stored in Redis."
 msgstr "Exclui todos os objetos armazenados no Redis."
 
-#: includes/class-plugin.php:1177 includes/ui/tabs/local.php:516
+#: includes/class-plugin.php:1183
+#: includes/ui/tabs/local.php:516
 msgid "Clear Page Cache"
 msgstr "Limpar cache de páginas"
 
-#: includes/class-plugin.php:1180
+#: includes/class-plugin.php:1186
 msgid "Delete every page cached on disk."
 msgstr "Exclui todas as páginas armazenadas em disco."
 
-#: includes/class-plugin.php:1189 includes/ui/tabs/varnish.php:235
+#: includes/class-plugin.php:1195
+#: includes/ui/tabs/varnish.php:235
 msgid "Purge Varnish Cache"
 msgstr "Purgar cache Varnish"
 
-#: includes/class-plugin.php:1192
+#: includes/class-plugin.php:1198
 msgid "Send a ban request to the Varnish endpoint."
 msgstr "Envia uma requisição de banimento ao endpoint do Varnish."
 
-#: includes/class-plugin.php:1201
+#: includes/class-plugin.php:1207
+#: includes/ui/tabs/nginx.php:255
 msgid "Purge nginx FastCGI Cache"
 msgstr "Purgar cache nginx FastCGI"
 
-#: includes/class-plugin.php:1204
+#: includes/class-plugin.php:1210
 msgid "Drop the files stored in the nginx cache zone."
 msgstr "Descarta os arquivos armazenados na zona de cache do nginx."
 
-#: includes/class-plugin.php:1213 includes/ui/tabs/cloudfront.php:401
+#: includes/class-plugin.php:1219
+#: includes/ui/tabs/cloudfront.php:401
 msgid "Purge CloudFront Cache"
 msgstr "Limpar cache do CloudFront"
 
-#: includes/class-plugin.php:1216
+#: includes/class-plugin.php:1222
 msgid "Create an AWS invalidation for the distribution."
 msgstr "Cria uma invalidação da AWS para a distribuição."
 
-#: includes/class-plugin.php:1233
+#: includes/class-plugin.php:1239
 msgid "Redis Object Cache Settings"
 msgstr "Configurações do Cache de Objetos Redis"
 
-#: includes/class-plugin.php:1234 includes/ui/tabs/local.php:285
+#: includes/class-plugin.php:1240
+#: includes/ui/tabs/local.php:285
 msgid "Page Cache Settings"
 msgstr "Configurações de cache de página"
 
-#: includes/class-plugin.php:1235 includes/ui/tabs/varnish.php:76
+#: includes/class-plugin.php:1241
+#: includes/ui/tabs/varnish.php:76
 msgid "Varnish Cache Settings"
 msgstr "Configurações de cache do Varnish"
 
-#: includes/class-plugin.php:1236
+#: includes/class-plugin.php:1242
 msgid "nginx FastCGI Settings"
 msgstr "Configurações do nginx FastCGI"
 
-#: includes/class-plugin.php:1237
+#: includes/class-plugin.php:1243
 msgid "CloudFront (AWS) Settings"
 msgstr "Configurações do CloudFront (AWS)"
 
-#: includes/class-plugin.php:1238
+#: includes/class-plugin.php:1244
 msgid "Optimize Images Settings"
 msgstr "Configurações de Otimização de Imagens"
 
 #. translators: 1: Hit ratio, 2: Cache hits, 3: Cache misses, 4: Human-readable cache size.
-#: includes/class-plugin.php:1315
+#: includes/class-plugin.php:1321
 #, php-format
 msgid "%1$s%% %2$s/%3$s %4$s"
 msgstr "%1$s%% %2$s/%3$s %4$s"
 
 #. translators: 1: Hit ratio, 2: Hits, 3: Misses. 4: Human-readable size of cache.
-#: includes/class-plugin.php:1324
+#: includes/class-plugin.php:1330
 #, php-format
 msgid "(Current page) Hit Ratio: %1$s%%, Hits %2$s, Misses: %3$s, Size: %4$s"
-msgstr ""
-"(Página atual) Proporção de acertos: %1$s%%, Acertos %2$s, Erros: %3$s, "
-"Tamanho: %4$s"
+msgstr "(Página atual) Proporção de acertos: %1$s%%, Acertos %2$s, Erros: %3$s, Tamanho: %4$s"
 
 #. translators: 1: Number of cached pages, 2: Human-readable cache size.
-#: includes/class-plugin.php:1346
+#: includes/class-plugin.php:1352
 #, php-format
 msgid "%1$s page, %2$s"
 msgid_plural "%1$s pages, %2$s"
@@ -986,26 +963,27 @@ msgstr[0] "%1$s página, %2$s"
 msgstr[1] "%1$s páginas, %2$s"
 
 #. translators: 1: Number of cached pages, 2: Human-readable cache size, 3: Human readable time difference.
-#: includes/class-plugin.php:1353
+#: includes/class-plugin.php:1359
 #, php-format
 msgid "Cached pages: %1$s, Size: %2$s, Newest entry %3$s ago"
 msgstr "Páginas em cache: %1$s, Tamanho: %2$s, Entrada mais recente há %3$s"
 
 #. translators: %s = The status of the Varnish cache.
 #. translators: %s = The status of the CloudFront cache.
-#: includes/class-plugin.php:1372 includes/class-plugin.php:1424
+#: includes/class-plugin.php:1378
+#: includes/class-plugin.php:1430
 #, php-format
 msgid "Status: %s"
 msgstr "Status: %s"
 
 #. translators: 1: Varnish status, 2: URL of the purge endpoint.
-#: includes/class-plugin.php:1380
+#: includes/class-plugin.php:1386
 #, php-format
 msgid "Varnish status: %1$s. Purge endpoint: %2$s"
 msgstr "Status do Varnish: %1$s. Endpoint de purga: %2$s"
 
 #. translators: 1: Number of cached files, 2: Human-readable cache size.
-#: includes/class-plugin.php:1399
+#: includes/class-plugin.php:1405
 #, php-format
 msgid "%1$s file, %2$s"
 msgid_plural "%1$s files, %2$s"
@@ -1013,332 +991,287 @@ msgstr[0] "%1$s arquivo, %2$s"
 msgstr[1] "%1$s arquivos, %2$s"
 
 #. translators: 1: Number of cached files, 2: Human-readable cache size.
-#: includes/class-plugin.php:1406
+#: includes/class-plugin.php:1412
 #, php-format
 msgid "Cached files: %1$s, Size: %2$s"
 msgstr "Arquivos em cache: %1$s, Tamanho: %2$s"
 
 #. translators: %s = The status of the CloudFront cache.
-#: includes/class-plugin.php:1431
+#: includes/class-plugin.php:1437
 #, php-format
 msgid "CloudFront status: %s. No invalidation was created yet."
 msgstr "Status do CloudFront: %s. Nenhuma invalidação foi criada ainda."
 
 #. translators: 1: CloudFront status, 2: Invalidation id, 3: Invalidation status, 4: Human readable time difference.
-#: includes/class-plugin.php:1436
+#: includes/class-plugin.php:1442
 #, php-format
-msgid ""
-"CloudFront status: %1$s. Last invalidation %2$s is %3$s, created %4$s ago."
+msgid "CloudFront status: %1$s. Last invalidation %2$s is %3$s, created %4$s ago."
 msgstr "Status do CloudFront: %1$s. A última invalidação %2$s está %3$s, criada há %4$s."
 
-#: includes/class-plugin.php:1524
+#: includes/class-plugin.php:1530
 msgid "Flushing cache..."
 msgstr "Limpando cache..."
 
-#: includes/class-plugin.php:1649 includes/class-plugin.php:2875
+#: includes/class-plugin.php:1661
+#: includes/class-plugin.php:3134
 msgid "Object cache flushed."
 msgstr "Cache de objetos limpo."
 
-#: includes/class-plugin.php:1655 includes/class-plugin.php:2877
+#: includes/class-plugin.php:1667
+#: includes/class-plugin.php:3136
 msgid "Object cache could not be flushed."
 msgstr "Não foi possível limpar o cache de objetos."
 
 #. translators: %s = The reason the nginx FastCGI cache could not be purged.
-#: includes/class-plugin.php:1676
+#: includes/class-plugin.php:1688
 #, php-format
 msgid "nginx FastCGI cache could not be purged: %s"
 msgstr "O cache nginx FastCGI não pôde ser eliminado: %s"
 
-#: includes/class-plugin.php:1830
-msgid ""
-"Selective flush is defined in wp-config.php and cannot be changed from this "
-"screen. Remove the WP_REDIS_SELECTIVE_FLUSH constant to manage it here."
-msgstr ""
-"A limpeza seletiva é definida em wp-config.php e não pode ser alterada nesta "
-"tela. Remova a constante WP_REDIS_SELECTIVE_FLUSH para gerenciá-la aqui."
+#: includes/class-plugin.php:1842
+msgid "Selective flush is defined in wp-config.php and cannot be changed from this screen. Remove the WP_REDIS_SELECTIVE_FLUSH constant to manage it here."
+msgstr "A limpeza seletiva é definida em wp-config.php e não pode ser alterada nesta tela. Remova a constante WP_REDIS_SELECTIVE_FLUSH para gerenciá-la aqui."
 
-#: includes/class-plugin.php:1860
-msgid ""
-"Selective flush enabled. Cache flushes now delete only keys that belong to "
-"this site."
-msgstr ""
-"Limpeza seletiva ativada. As limpezas de cache agora excluem apenas as "
-"chaves que pertencem a este site."
+#: includes/class-plugin.php:1872
+msgid "Selective flush enabled. Cache flushes now delete only keys that belong to this site."
+msgstr "Limpeza seletiva ativada. As limpezas de cache agora excluem apenas as chaves que pertencem a este site."
 
-#: includes/class-plugin.php:1861
-msgid ""
-"Selective flush disabled. Cache flushes now run FLUSHDB and delete every key "
-"in the Redis database, including other sites."
-msgstr ""
-"Limpeza seletiva desativada. As limpezas de cache agora executam FLUSHDB e "
-"excluem todas as chaves do banco de dados Redis, incluindo outros sites."
+#: includes/class-plugin.php:1873
+msgid "Selective flush disabled. Cache flushes now run FLUSHDB and delete every key in the Redis database, including other sites."
+msgstr "Limpeza seletiva desativada. As limpezas de cache agora executam FLUSHDB e excluem todas as chaves do banco de dados Redis, incluindo outros sites."
 
 #. translators: %s = The cache zone path validation error.
-#: includes/class-plugin.php:1914
+#: includes/class-plugin.php:1926
 #, php-format
 msgid "nginx FastCGI cache settings saved, but the cache zone is unusable: %s"
-msgstr ""
-"As configurações de cache nginx FastCGI foram salvas, mas a zona de cache "
-"está inutilizável: %s"
+msgstr "As configurações de cache nginx FastCGI foram salvas, mas a zona de cache está inutilizável: %s"
 
-#: includes/class-plugin.php:1923
+#: includes/class-plugin.php:1935
 msgid "nginx FastCGI cache settings saved."
 msgstr "Configurações de cache nginx FastCGI salvas."
 
 #. translators: %s = The reason the loader could not be installed.
-#: includes/class-plugin.php:2077
+#: includes/class-plugin.php:2089
 #, php-format
 msgid "The page cache was enabled, but its loader could not be installed: %s"
-msgstr ""
-"O cache da página foi ativado, mas seu carregador não pôde ser instalado: %s"
+msgstr "O cache da página foi ativado, mas seu carregador não pôde ser instalado: %s"
 
-#: includes/class-plugin.php:2086
-msgid ""
-"Use \"Write / Rewrite advanced-cache.php\" in the Maintenance section of the "
-"Page Cache tab to replace it; the current file is copied to a backup first."
-msgstr ""
-"Use \"Write/Rewrite advanced-cache.php\" na seção Manutenção da guia Cache "
-"de Página para substituí-lo; o arquivo atual é copiado primeiro para um "
-"backup."
+#: includes/class-plugin.php:2098
+msgid "Use \"Write / Rewrite advanced-cache.php\" in the Maintenance section of the Page Cache tab to replace it; the current file is copied to a backup first."
+msgstr "Use \"Write/Rewrite advanced-cache.php\" na seção Manutenção da guia Cache de Página para substituí-lo; o arquivo atual é copiado primeiro para um backup."
 
-#: includes/class-plugin.php:2096
+#: includes/class-plugin.php:2108
 msgid "The local page cache is enabled."
 msgstr "O cache da página local está ativado."
 
 #. translators: %s = The reason wp-config.php could not be edited.
-#: includes/class-plugin.php:2107 includes/class-plugin.php:2572
+#: includes/class-plugin.php:2119
+#: includes/class-plugin.php:2584
 #, php-format
-msgid ""
-"WP_CACHE was not added to wp-config.php (%s); the must-use plugin loader was "
-"installed instead."
-msgstr ""
-"WP_CACHE não foi adicionado a wp-config.php (%s); o carregador de plug-ins "
-"obrigatório foi instalado em seu lugar."
+msgid "WP_CACHE was not added to wp-config.php (%s); the must-use plugin loader was installed instead."
+msgstr "WP_CACHE não foi adicionado a wp-config.php (%s); o carregador de plug-ins obrigatório foi instalado em seu lugar."
 
-#: includes/class-plugin.php:2129
+#: includes/class-plugin.php:2141
 msgid "The local page cache is disabled and its loader was removed."
 msgstr "O cache da página local está desativado e seu carregador foi removido."
 
-#: includes/class-plugin.php:2140
+#: includes/class-plugin.php:2152
 msgid "The local page cache was purged."
 msgstr "O cache da página local foi eliminado."
 
-#: includes/class-plugin.php:2150
+#: includes/class-plugin.php:2162
 msgid "The local page cache is disabled, so it cannot be preloaded."
-msgstr ""
-"O cache da página local está desativado, portanto não pode ser pré-carregado."
+msgstr "O cache da página local está desativado, portanto não pode ser pré-carregado."
 
-#: includes/class-plugin.php:2166
+#. translators: %d = Number of queued URLs.
+#: includes/class-plugin.php:2177
 #, php-format
 msgid "%d URL was queued for preloading."
 msgid_plural "%d URLs were queued for preloading."
 msgstr[0] "O URL %d foi colocado na fila para pré-carregamento."
 msgstr[1] "URLs %d foram enfileirados para pré-carregamento."
 
-#: includes/class-plugin.php:2189
+#: includes/class-plugin.php:2201
 msgid "The page cache loader was regenerated."
 msgstr "O carregador de cache de páginas foi regenerado."
 
-#: includes/class-plugin.php:2209
-msgid ""
-"The must-use plugin loader was written because WP_CACHE could not be added "
-"to wp-config.php."
-msgstr ""
-"O carregador de plug-in obrigatório foi escrito porque WP_CACHE não pôde ser "
-"adicionado a wp-config.php."
+#: includes/class-plugin.php:2221
+msgid "The must-use plugin loader was written because WP_CACHE could not be added to wp-config.php."
+msgstr "O carregador de plug-in obrigatório foi escrito porque WP_CACHE não pôde ser adicionado a wp-config.php."
 
-#: includes/class-plugin.php:2215
+#: includes/class-plugin.php:2227
 msgid "advanced-cache.php was written."
 msgstr "advanced-cache.php foi escrito."
 
 #. translators: %s = Path of the backup file.
-#: includes/class-plugin.php:2227
+#: includes/class-plugin.php:2239
 #, php-format
 msgid "The previous file was backed up to %s."
 msgstr "O backup do arquivo anterior foi feito em %s."
 
-#: includes/class-plugin.php:2237
+#: includes/class-plugin.php:2249
 msgid "The page cache is disabled, so caching stays off until it is enabled."
-msgstr ""
-"O cache da página está desativado, portanto o cache permanece desativado até "
-"ser ativado."
+msgstr "O cache da página está desativado, portanto o cache permanece desativado até ser ativado."
 
-#: includes/class-plugin.php:2255
+#: includes/class-plugin.php:2267
 msgid "The default URL exclusions were restored."
 msgstr "As exclusões de URL padrão foram restauradas."
 
-#: includes/class-plugin.php:2272
-msgid ""
-"wp-config.php was restored from the backup. The page cache keeps working "
-"through the must-use plugin loader."
-msgstr ""
-"wp-config.php foi restaurado do backup. O cache da página continua "
-"funcionando por meio do carregador de plug-ins obrigatório."
+#: includes/class-plugin.php:2284
+msgid "wp-config.php was restored from the backup. The page cache keeps working through the must-use plugin loader."
+msgstr "wp-config.php foi restaurado do backup. O cache da página continua funcionando por meio do carregador de plug-ins obrigatório."
 
-#: includes/class-plugin.php:2314
+#: includes/class-plugin.php:2326
 msgid "Varnish is enabled."
 msgstr "O verniz está ativado."
 
-#: includes/class-plugin.php:2337
+#: includes/class-plugin.php:2349
 msgid "Varnish is disabled."
 msgstr "O verniz está desativado."
 
 #. translators: %s = The reason the purge failed.
-#: includes/class-plugin.php:2351
+#: includes/class-plugin.php:2363
 #, php-format
 msgid "Varnish could not be purged: %s"
 msgstr "O verniz não pôde ser eliminado: %s"
 
-#: includes/class-plugin.php:2414
+#: includes/class-plugin.php:2426
 msgid "CloudFront is enabled."
 msgstr "O CloudFront está habilitado."
 
-#: includes/class-plugin.php:2435
+#: includes/class-plugin.php:2447
 msgid "CloudFront is disabled."
 msgstr "O CloudFront está desabilitado."
 
 #. translators: %s = The reason the invalidation failed.
-#: includes/class-plugin.php:2449 includes/class-plugin.php:2775
+#: includes/class-plugin.php:2461
+#: includes/class-plugin.php:2808
 #, php-format
 msgid "CloudFront could not be purged: %s"
 msgstr "Não foi possível limpar o CloudFront: %s"
 
-#: includes/class-plugin.php:2460
+#: includes/class-plugin.php:2472
 msgid "CloudFront accepted the invalidation. It is applied in a few seconds."
 msgstr "O CloudFront aceitou a invalidação. Ela é aplicada em alguns segundos."
 
-#: includes/class-plugin.php:2495
+#: includes/class-plugin.php:2507
 msgid "The image optimization progress was reset."
 msgstr "O progresso da otimização da imagem foi redefinido."
 
 #. translators: %s = The reason the loader could not be written.
-#: includes/class-plugin.php:2553
+#: includes/class-plugin.php:2565
 #, php-format
 msgid "Settings saved, but the page cache loader could not be written: %s"
-msgstr ""
-"Configurações salvas, mas não foi possível gravar o carregador de cache de "
-"páginas: %s"
+msgstr "Configurações salvas, mas não foi possível gravar o carregador de cache de páginas: %s"
 
-#: includes/class-plugin.php:2561
+#: includes/class-plugin.php:2573
 msgid "Page cache settings saved."
 msgstr "Configurações de cache de página salvas."
 
-#: includes/class-plugin.php:2609
+#. translators: %d = Number of purged cache entries.
+#: includes/class-plugin.php:2620
 #, php-format
 msgid "%d cached entry was purged."
 msgid_plural "%d cached entries were purged."
 msgstr[0] "A entrada em cache %d foi limpa."
 msgstr[1] "As entradas em cache %d foram eliminadas."
 
-#: includes/class-plugin.php:2661
+#: includes/class-plugin.php:2673
 msgid "Varnish settings saved."
 msgstr "Configurações de verniz salvas."
 
 #. translators: %s = The reason the page cache configuration could not be written.
-#: includes/class-plugin.php:2718
+#: includes/class-plugin.php:2730
 #, php-format
-msgid ""
-"CloudFront settings saved, but the page cache configuration could not be "
-"refreshed: %s"
-msgstr ""
-"Configurações do CloudFront salvas, mas não foi possível atualizar a "
-"configuração do cache de páginas: %s"
+msgid "CloudFront settings saved, but the page cache configuration could not be refreshed: %s"
+msgstr "Configurações do CloudFront salvas, mas não foi possível atualizar a configuração do cache de páginas: %s"
 
-#: includes/class-plugin.php:2707
+#: includes/class-plugin.php:2740
 msgid "CloudFront settings saved."
 msgstr "Configurações do CloudFront salvas."
 
-#: includes/class-plugin.php:2714
-msgid ""
-"CloudFront is enabled but not configured: the distribution id and the AWS "
-"credentials are still missing."
+#: includes/class-plugin.php:2747
+msgid "CloudFront is enabled but not configured: the distribution id and the AWS credentials are still missing."
 msgstr "O CloudFront está habilitado mas não configurado: ainda faltam o id da distribuição e as credenciais da AWS."
 
-#: includes/class-plugin.php:2788
+#. translators: %d = Number of invalidations created.
+#: includes/class-plugin.php:2820
 #, php-format
 msgid "%d CloudFront invalidation was created."
 msgid_plural "%d CloudFront invalidations were created."
 msgstr[0] "%d invalidação do CloudFront foi criada."
 msgstr[1] "%d invalidações do CloudFront foram criadas."
 
-#: includes/class-plugin.php:2828
+#: includes/class-plugin.php:2861
 msgid "Image optimization settings saved."
 msgstr "Configurações de otimização de imagem salvas."
 
-#: includes/class-plugin.php:2848
+#: includes/class-plugin.php:3107
 msgid "You are not allowed to optimize images."
 msgstr "Você não tem permissão para otimizar imagens."
 
-#: includes/class-plugin.php:2873
+#: includes/class-plugin.php:3132
 msgid "Invalid Nonce."
 msgstr "Nonce inválido."
 
 #. translators: %1$d = number of objects. %2$s = human-readable size of cache. %3$s = name of the used client.
-#: includes/class-plugin.php:3000
+#: includes/class-plugin.php:3259
 #, php-format
 msgid "Retrieved %1$d objects (%2$s) from Redis using %3$s."
 msgstr "Obteve %1$d objetos (%2$s) do Redis usando %3$s."
 
-#: includes/class-plugin.php:3120
+#: includes/class-plugin.php:3379
 msgid "File modifications are not allowed."
 msgstr "Modificações de arquivos não são permitidas."
 
-#: includes/class-plugin.php:3124
+#: includes/class-plugin.php:3383
 msgid "Could not initialize filesystem."
 msgstr "Não foi possível inicializar o sistema de arquivos."
 
-#: includes/class-plugin.php:3135
+#: includes/class-plugin.php:3394
 msgid "Object cache drop-in is not writable."
 msgstr "A entrada do cache de objetos não é gravável."
 
-#: includes/class-plugin.php:3145
+#: includes/class-plugin.php:3404
 msgid "Object cache file doesn’t exist."
 msgstr "O arquivo de cache de objetos não existe."
 
-#: includes/class-plugin.php:3150
+#: includes/class-plugin.php:3409
 msgid "Test file exists, but couldn’t be deleted."
 msgstr "O arquivo de teste existe, mas não pôde ser excluído."
 
-#: includes/class-plugin.php:3155
+#: includes/class-plugin.php:3414
 msgid "Content directory is not writable."
 msgstr "O diretório de conteúdo não é gravável."
 
-#: includes/class-plugin.php:3159
+#: includes/class-plugin.php:3418
 msgid "Failed to copy test file."
 msgstr "Falha ao copiar o arquivo de teste."
 
-#: includes/class-plugin.php:3163
+#: includes/class-plugin.php:3422
 msgid "Copied test file doesn’t exist."
 msgstr "O arquivo de teste copiado não existe."
 
-#: includes/class-plugin.php:3169
+#: includes/class-plugin.php:3428
 msgid "Couldn’t verify test file contents."
 msgstr "Não foi possível verificar o conteúdo do arquivo de teste."
 
-#: includes/class-plugin.php:3173
+#: includes/class-plugin.php:3432
 msgid "Copied test file couldn’t be deleted."
 msgstr "O arquivo de teste copiado não pôde ser excluído."
 
-#: includes/class-qm-collector.php:34 includes/class-qm-output.php:40
+#: includes/class-qm-collector.php:34
+#: includes/class-qm-output.php:40
 msgid "Object Cache"
 msgstr "Cache de Objetos"
 
 #: includes/class-qm-output.php:108
-msgid ""
-"The Redis Object Cache drop-in is not installed. Use WP CLI or go to "
-"\"Settings -> Redis\" to enable drop-in."
-msgstr ""
-"O drop-in Redis Object Cache não está instalado. Use WP CLI ou vá em "
-"\"Configurações -> Redis\" para ativar o drop-in."
+msgid "The Redis Object Cache drop-in is not installed. Use WP CLI or go to \"Settings -> Redis\" to enable drop-in."
+msgstr "O drop-in Redis Object Cache não está instalado. Use WP CLI ou vá em \"Configurações -> Redis\" para ativar o drop-in."
 
 #: includes/class-qm-output.php:119
-msgid ""
-"WordPress is using a foreign object cache drop-in and Redis Object Cache is "
-"not being used. Use WP CLI or go to \"Settings -> Redis\" to enable drop-in."
-msgstr ""
-"O WordPress está usando um cache de objeto estranho e o Redis Object Cache "
-"não está sendo usado. Use WP CLI ou vá em \"Configurações -> Redis\" para "
-"ativar o drop-in."
+msgid "WordPress is using a foreign object cache drop-in and Redis Object Cache is not being used. Use WP CLI or go to \"Settings -> Redis\" to enable drop-in."
+msgstr "O WordPress está usando um cache de objeto estranho e o Redis Object Cache não está sendo usado. Use WP CLI ou vá em \"Configurações -> Redis\" para ativar o drop-in."
 
 #. translators: %s = Tab label.
 #: includes/class-ui-tab.php:163
@@ -1377,20 +1310,12 @@ msgid "Varnish is in front of the site and answers purge requests."
 msgstr "O verniz está na frente do site e atende às solicitações de limpeza."
 
 #: includes/class-varnish-cache.php:519
-msgid ""
-"Varnish answers purge requests, but its headers were not visible on the home "
-"page."
-msgstr ""
-"O Varnish atende às solicitações de limpeza, mas seus cabeçalhos não estavam "
-"visíveis na página inicial."
+msgid "Varnish answers purge requests, but its headers were not visible on the home page."
+msgstr "O Varnish atende às solicitações de limpeza, mas seus cabeçalhos não estavam visíveis na página inicial."
 
 #: includes/class-varnish-cache.php:521
-msgid ""
-"Varnish looks active, but the purge request was rejected. Check the VCL and "
-"the purge key."
-msgstr ""
-"O verniz parece ativo, mas a solicitação de eliminação foi rejeitada. "
-"Verifique o VCL e a chave de purga."
+msgid "Varnish looks active, but the purge request was rejected. Check the VCL and the purge key."
+msgstr "O verniz parece ativo, mas a solicitação de eliminação foi rejeitada. Verifique o VCL e a chave de purga."
 
 #: includes/dropins/object-cache.php:3285
 msgid "Error establishing a Redis connection"
@@ -1399,14 +1324,8 @@ msgstr "Erro ao estabelecer uma conexão Redis"
 #. translators: %s = Formatted wp-config.php file name.
 #: includes/dropins/object-cache.php:3292
 #, php-format
-msgid ""
-"WordPress is unable to establish a connection to Redis. This means that the "
-"connection information in your %s file are incorrect, or that the Redis "
-"server is not reachable."
-msgstr ""
-"O WordPress não consegue estabelecer uma conexão com o Redis. Isso significa "
-"que as informações de conexão em seu arquivo %s estão incorretas ou que o "
-"servidor Redis não está acessível."
+msgid "WordPress is unable to establish a connection to Redis. This means that the connection information in your %s file are incorrect, or that the Redis server is not reachable."
+msgstr "O WordPress não consegue estabelecer uma conexão com o Redis. Isso significa que as informações de conexão em seu arquivo %s estão incorretas ou que o servidor Redis não está acessível."
 
 #: includes/dropins/object-cache.php:3297
 msgid "Is the correct Redis host and port set?"
@@ -1419,11 +1338,8 @@ msgstr "O servidor Redis está em execução?"
 #. translators: %s = Link to installation instructions.
 #: includes/dropins/object-cache.php:3303
 #, php-format
-msgid ""
-"If you need help, please read the <a href=\"%s\">installation instructions</"
-"a>."
-msgstr ""
-"Se precisar de ajuda, leia as <a href=\"%s\">instruções de instalação</a>."
+msgid "If you need help, please read the <a href=\"%s\">installation instructions</a>."
+msgstr "Se precisar de ajuda, leia as <a href=\"%s\">instruções de instalação</a>."
 
 #. translators: %1$s = Formatted object-cache.php file name, %2$s = Formatted wp-content directory name.
 #: includes/dropins/object-cache.php:3310
@@ -1472,31 +1388,19 @@ msgid "More than one page cache is enabled:"
 msgstr "Mais de um cache de página está ativado:"
 
 #: includes/ui/settings.php:33
-msgid ""
-"Only one page cache backend can be active at a time. Disable the others "
-"below, tick \"Allow more than one page cache backend\" on the Page Cache "
-"tab, or remove the constants in wp-config.php that force them."
-msgstr ""
-"Apenas um backend de cache de página pode ficar ativo por vez. Desative os "
-"outros abaixo, marque \"Permitir mais de um backend de cache de página\" na "
-"aba Cache de Página, ou remova as constantes do wp-config.php que os forçam."
+msgid "Only one page cache backend can be active at a time. Disable the others below, tick \"Allow more than one page cache backend\" on the Page Cache tab, or remove the constants in wp-config.php that force them."
+msgstr "Apenas um backend de cache de página pode ficar ativo por vez. Desative os outros abaixo, marque \"Permitir mais de um backend de cache de página\" na aba Cache de Página, ou remova as constantes do wp-config.php que os forçam."
 
 #: includes/ui/settings.php:39
 msgid "Page caches running together:"
 msgstr "Caches de página ativos ao mesmo tempo:"
 
 #: includes/ui/settings.php:41
-msgid ""
-"Each one keeps its own flush action and its own statistics in the admin bar."
-msgstr ""
-"Cada um mantém sua própria ação de limpeza e suas próprias estatísticas na "
-"barra de administração."
+msgid "Each one keeps its own flush action and its own statistics in the admin bar."
+msgstr "Cada um mantém sua própria ação de limpeza e suas próprias estatísticas na barra de administração."
 
 #: includes/ui/settings.php:94
-msgid ""
-"ICC.gg WordPress Super Cache - Redis object cache, Varnish Cache, AWS "
-"CloudFront and nginx FastCGI page caches in one plugin. Enable, configure "
-"and purge each layer independently."
+msgid "ICC.gg WordPress Super Cache - Redis object cache, Varnish Cache, AWS CloudFront and nginx FastCGI page caches in one plugin. Enable, configure and purge each layer independently."
 msgstr "ICC.gg WordPress Super Cache - cache de objetos Redis, caches de página Varnish Cache, AWS CloudFront e nginx FastCGI em um único plugin. Habilite, configure e limpe cada camada de forma independente."
 
 #. translators: %s: New version number.
@@ -1505,8 +1409,11 @@ msgstr "ICC.gg WordPress Super Cache - cache de objetos Redis, caches de página
 msgid "Update available: v%s"
 msgstr "Atualização disponível: v%s"
 
-#: includes/ui/tabs/cloudfront.php:31 includes/ui/tabs/images.php:37
-#: includes/ui/tabs/local.php:85 includes/ui/tabs/redis.php:49
+#: includes/ui/tabs/cloudfront.php:31
+#: includes/ui/tabs/images.php:37
+#: includes/ui/tabs/local.php:85
+#: includes/ui/tabs/nginx.php:90
+#: includes/ui/tabs/redis.php:49
 #: includes/ui/tabs/varnish.php:29
 msgid "Status:"
 msgstr "Status:"
@@ -1516,9 +1423,7 @@ msgid "Distribution:"
 msgstr "Distribuição:"
 
 #: includes/ui/tabs/cloudfront.php:46
-msgid ""
-"Invalidations are created with the CloudFront API and signed with AWS "
-"Signature Version 4, without the AWS SDK."
+msgid "Invalidations are created with the CloudFront API and signed with AWS Signature Version 4, without the AWS SDK."
 msgstr "As invalidações são criadas com a API do CloudFront e assinadas com AWS Signature Version 4, sem o SDK da AWS."
 
 #: includes/ui/tabs/cloudfront.php:52
@@ -1531,14 +1436,14 @@ msgstr "Nenhuma invalidação foi criada ainda."
 
 #. translators: %s = Human readable time difference.
 #: includes/ui/tabs/cloudfront.php:63
+#: includes/ui/tabs/orphans.php:202
+#: includes/ui/tabs/orphans.php:334
 #, php-format
 msgid "%s ago"
 msgstr "há %s"
 
 #: includes/ui/tabs/cloudfront.php:71
-msgid ""
-"CloudFront applies an invalidation asynchronously: while the status is "
-"InProgress the old copies may still be served."
+msgid "CloudFront applies an invalidation asynchronously: while the status is InProgress the old copies may still be served."
 msgstr "O CloudFront aplica a invalidação de forma assíncrona: enquanto o status é InProgress, as cópias antigas ainda podem ser servidas."
 
 #: includes/ui/tabs/cloudfront.php:79
@@ -1548,12 +1453,11 @@ msgstr "Intervalo mínimo:"
 #. translators: %d = Number of seconds left before the next automatic invalidation.
 #: includes/ui/tabs/cloudfront.php:84
 #, php-format
-msgid ""
-"Automatic invalidations are paused for another %d seconds. The manual purge "
-"ignores the throttle."
+msgid "Automatic invalidations are paused for another %d seconds. The manual purge ignores the throttle."
 msgstr "As invalidações automáticas ficam pausadas por mais %d segundos. A limpeza manual ignora o intervalo."
 
-#: includes/ui/tabs/cloudfront.php:94 includes/ui/tabs/varnish.php:51
+#: includes/ui/tabs/cloudfront.php:94
+#: includes/ui/tabs/varnish.php:51
 msgid "Last Test:"
 msgstr "Último teste:"
 
@@ -1572,35 +1476,23 @@ msgid "CloudFront Cache"
 msgstr "Cache CloudFront"
 
 #: includes/ui/tabs/cloudfront.php:150
-msgid ""
-"Create invalidations on the CloudFront distribution in front of this site"
+msgid "Create invalidations on the CloudFront distribution in front of this site"
 msgstr "Criar invalidações na distribuição do CloudFront à frente deste site"
 
 #: includes/ui/tabs/cloudfront.php:155
-msgid ""
-"Only one page cache backend can be enabled at a time: enabling CloudFront "
-"requires disabling the local page cache, Varnish and the nginx FastCGI cache "
-"first, or ticking \"Allow more than one page cache backend\" on the Page "
-"Cache tab. CloudFront in front of the local page cache is the usual "
-"combination."
+msgid "Only one page cache backend can be enabled at a time: enabling CloudFront requires disabling the local page cache, Varnish and the nginx FastCGI cache first, or ticking \"Allow more than one page cache backend\" on the Page Cache tab. CloudFront in front of the local page cache is the usual combination."
 msgstr "Apenas um backend de cache de página pode ser habilitado por vez: habilitar o CloudFront exige desabilitar antes o cache de página local, o Varnish e o cache nginx FastCGI, ou marcar \"Permitir mais de um backend de cache de página\" na aba Cache de Página. CloudFront à frente do cache de página local é a combinação usual."
 
 #: includes/ui/tabs/cloudfront.php:157
-msgid ""
-"CloudFront can stay enabled together with the other page caches; the edge "
-"serves the local page cache hits."
+msgid "CloudFront can stay enabled together with the other page caches; the edge serves the local page cache hits."
 msgstr "O CloudFront pode ficar habilitado junto com os outros caches de página; a borda serve os acertos do cache de página local."
 
 #: includes/ui/tabs/cloudfront.php:163
-msgid ""
-"Overridden by the ICC_GG_SUPER_CACHE_CLOUDFRONT_ENABLED constant in wp-"
-"config.php."
+msgid "Overridden by the ICC_GG_SUPER_CACHE_CLOUDFRONT_ENABLED constant in wp-config.php."
 msgstr "Substituído pela constante ICC_GG_SUPER_CACHE_CLOUDFRONT_ENABLED no wp-config.php."
 
 #: includes/ui/tabs/cloudfront.php:188
-msgid ""
-"The distribution id from the CloudFront console, for example E1PA6795UKMFR9. "
-"The domain name is not accepted."
+msgid "The distribution id from the CloudFront console, for example E1PA6795UKMFR9. The domain name is not accepted."
 msgstr "O id da distribuição no console do CloudFront, por exemplo E1PA6795UKMFR9. O nome de domínio não é aceito."
 
 #: includes/ui/tabs/cloudfront.php:196
@@ -1608,10 +1500,7 @@ msgid "Access Key ID"
 msgstr "ID da chave de acesso"
 
 #: includes/ui/tabs/cloudfront.php:211
-msgid ""
-"An IAM user with cloudfront:CreateInvalidation. Prefer the "
-"ICC_GG_SUPER_CACHE_CLOUDFRONT_ACCESS_KEY_ID constant in wp-config.php over "
-"the database."
+msgid "An IAM user with cloudfront:CreateInvalidation. Prefer the ICC_GG_SUPER_CACHE_CLOUDFRONT_ACCESS_KEY_ID constant in wp-config.php over the database."
 msgstr "Um usuário IAM com cloudfront:CreateInvalidation. Prefira a constante ICC_GG_SUPER_CACHE_CLOUDFRONT_ACCESS_KEY_ID no wp-config.php em vez do banco de dados."
 
 #: includes/ui/tabs/cloudfront.php:219
@@ -1627,10 +1516,7 @@ msgid "Secret access key"
 msgstr "Chave de acesso secreta"
 
 #: includes/ui/tabs/cloudfront.php:235
-msgid ""
-"The value is never printed back: leaving the field empty keeps the stored "
-"secret. It is stored in the database unless the "
-"ICC_GG_SUPER_CACHE_CLOUDFRONT_SECRET_ACCESS_KEY constant is defined."
+msgid "The value is never printed back: leaving the field empty keeps the stored secret. It is stored in the database unless the ICC_GG_SUPER_CACHE_CLOUDFRONT_SECRET_ACCESS_KEY constant is defined."
 msgstr "O valor nunca é exibido novamente: deixar o campo vazio mantém a chave salva. Ela fica no banco de dados a menos que a constante ICC_GG_SUPER_CACHE_CLOUDFRONT_SECRET_ACCESS_KEY esteja definida."
 
 #: includes/ui/tabs/cloudfront.php:243
@@ -1638,15 +1524,11 @@ msgid "Session Token"
 msgstr "Token de sessão"
 
 #: includes/ui/tabs/cloudfront.php:258
-msgid ""
-"Optional. Only needed when the credentials come from an assumed role or from "
-"temporary security credentials."
+msgid "Optional. Only needed when the credentials come from an assumed role or from temporary security credentials."
 msgstr "Opcional. Necessário apenas quando as credenciais vêm de uma role assumida ou de credenciais temporárias."
 
 #: includes/ui/tabs/cloudfront.php:263
-msgid ""
-"Overridden by the ICC_GG_SUPER_CACHE_CLOUDFRONT_SESSION_TOKEN constant in wp-"
-"config.php."
+msgid "Overridden by the ICC_GG_SUPER_CACHE_CLOUDFRONT_SESSION_TOKEN constant in wp-config.php."
 msgstr "Substituído pela constante ICC_GG_SUPER_CACHE_CLOUDFRONT_SESSION_TOKEN no wp-config.php."
 
 #: includes/ui/tabs/cloudfront.php:281
@@ -1658,10 +1540,7 @@ msgid "Only the changed URL &mdash; one path per URL"
 msgstr "Apenas a URL alterada &mdash; um caminho por URL"
 
 #: includes/ui/tabs/cloudfront.php:289
-msgid ""
-"CloudFront bills per invalidation path: the wildcard keeps the monthly "
-"allowance for a heavy publishing site, while the URL mode only removes the "
-"pages that changed. Either way the manual purge uses the selection above."
+msgid "CloudFront bills per invalidation path: the wildcard keeps the monthly allowance for a heavy publishing site, while the URL mode only removes the pages that changed. Either way the manual purge uses the selection above."
 msgstr "O CloudFront cobra por caminho de invalidação: o curinga preserva a franquia mensal em sites com muita publicação, enquanto o modo URL remove apenas as páginas alteradas. De qualquer forma, a limpeza manual usa a seleção acima."
 
 #: includes/ui/tabs/cloudfront.php:297
@@ -1673,10 +1552,7 @@ msgid "Browser and edge max-age (seconds)"
 msgstr "max-age no navegador e na borda (segundos)"
 
 #: includes/ui/tabs/cloudfront.php:325
-msgid ""
-"The throttle merges a burst of edits into one invalidation; 0 disables it. "
-"The max-age is sent as Cache-Control and 0 stops the plugin from sending the "
-"header."
+msgid "The throttle merges a burst of edits into one invalidation; 0 disables it. The max-age is sent as Cache-Control and 0 stops the plugin from sending the header."
 msgstr "O intervalo mínimo agrupa uma sequência de edições em uma única invalidação; 0 o desativa. O max-age é enviado como Cache-Control e 0 faz o plugin parar de enviar o cabeçalho."
 
 #: includes/ui/tabs/cloudfront.php:331
@@ -1688,14 +1564,11 @@ msgid "Let CloudFront cache the pages of this site"
 msgstr "Permitir que o CloudFront armazene as páginas deste site"
 
 #: includes/ui/tabs/cloudfront.php:346
-msgid ""
-"WordPress sends no Cache-Control of its own, so CloudFront stores nothing "
-"without this header. Logged in visitors, commenters, feeds, previews, 404s, "
-"search results and the URL exclusions of the Page Cache tab always get no-"
-"store."
+msgid "WordPress sends no Cache-Control of its own, so CloudFront stores nothing without this header. Logged in visitors, commenters, feeds, previews, 404s, search results and the URL exclusions of the Page Cache tab always get no-store."
 msgstr "O WordPress não envia Cache-Control próprio, então o CloudFront não armazena nada sem este cabeçalho. Visitantes logados, comentaristas, feeds, pré-visualizações, 404s, resultados de busca e as exclusões de URL da aba Cache de Página sempre recebem no-store."
 
-#: includes/ui/tabs/cloudfront.php:354 includes/ui/tabs/varnish.php:167
+#: includes/ui/tabs/cloudfront.php:354
+#: includes/ui/tabs/varnish.php:167
 msgid "Timeout (seconds)"
 msgstr "Tempo limite (segundos)"
 
@@ -1704,16 +1577,15 @@ msgid "Create an invalidation when posts, comments, menus or themes change"
 msgstr "Criar uma invalidação quando posts, comentários, menus ou temas mudarem"
 
 #: includes/ui/tabs/cloudfront.php:388
-msgid ""
-"Overridden by the ICC_GG_SUPER_CACHE_CLOUDFRONT_AUTO_PURGE constant in wp-"
-"config.php."
+msgid "Overridden by the ICC_GG_SUPER_CACHE_CLOUDFRONT_AUTO_PURGE constant in wp-config.php."
 msgstr "Substituído pela constante ICC_GG_SUPER_CACHE_CLOUDFRONT_AUTO_PURGE no wp-config.php."
 
 #: includes/ui/tabs/cloudfront.php:397
 msgid "Save CloudFront Settings"
 msgstr "Salvar configurações do CloudFront"
 
-#: includes/ui/tabs/cloudfront.php:406 includes/ui/tabs/varnish.php:240
+#: includes/ui/tabs/cloudfront.php:406
+#: includes/ui/tabs/varnish.php:240
 msgid "Test Connection"
 msgstr "Conexão de teste"
 
@@ -1721,14 +1593,13 @@ msgstr "Conexão de teste"
 msgid "Purge a Single URL"
 msgstr "Limpar uma única URL"
 
-#: includes/ui/tabs/cloudfront.php:423 includes/ui/tabs/local.php:434
+#: includes/ui/tabs/cloudfront.php:423
+#: includes/ui/tabs/local.php:434
 msgid "URLs"
 msgstr "URLs"
 
 #: includes/ui/tabs/cloudfront.php:436
-msgid ""
-"One URL per line, up to 20 lines. Each line creates its own invalidation and "
-"is never throttled, so use it for a handful of pages, not for a bulk edit."
+msgid "One URL per line, up to 20 lines. Each line creates its own invalidation and is never throttled, so use it for a handful of pages, not for a bulk edit."
 msgstr "Uma URL por linha, até 20 linhas. Cada linha cria sua própria invalidação e nunca é limitada pelo intervalo, então use para poucas páginas, não para edição em massa."
 
 #: includes/ui/tabs/cloudfront.php:444
@@ -1740,17 +1611,11 @@ msgid "CloudFront Configuration"
 msgstr "Configuração do CloudFront"
 
 #: includes/ui/tabs/cloudfront.php:452
-msgid ""
-"The plugin signs its requests with an access key pair, so the IAM user only "
-"needs the invalidation permissions of this distribution:"
+msgid "The plugin signs its requests with an access key pair, so the IAM user only needs the invalidation permissions of this distribution:"
 msgstr "O plugin assina suas requisições com um par de chaves de acesso, então o usuário IAM precisa apenas das permissões de invalidação desta distribuição:"
 
 #: includes/ui/tabs/cloudfront.php:472
-msgid ""
-"Replace ACCOUNT_ID and DISTRIBUTION_ID, then paste the access key id and the "
-"secret access key in the form above. Test Connection reads the distribution, "
-"lists its invalidations and creates one real invalidation, so the permission "
-"is proven instead of assumed."
+msgid "Replace ACCOUNT_ID and DISTRIBUTION_ID, then paste the access key id and the secret access key in the form above. Test Connection reads the distribution, lists its invalidations and creates one real invalidation, so the permission is proven instead of assumed."
 msgstr "Substitua ACCOUNT_ID e DISTRIBUTION_ID, depois cole o id da chave de acesso e a chave de acesso secreta no formulário acima. Testar conexão lê a distribuição, lista suas invalidações e cria uma invalidação real, comprovando a permissão em vez de supô-la."
 
 #: includes/ui/tabs/cloudfront.php:476
@@ -1758,47 +1623,27 @@ msgid "On the distribution side:"
 msgstr "No lado da distribuição:"
 
 #: includes/ui/tabs/cloudfront.php:480
-msgid ""
-"The origin has to answer with the Cache-Control header sent by this plugin: "
-"the PHP page cache keeps it, and a dynamic WordPress origin gets it from the "
-"send_headers hook."
+msgid "The origin has to answer with the Cache-Control header sent by this plugin: the PHP page cache keeps it, and a dynamic WordPress origin gets it from the send_headers hook."
 msgstr "A origem precisa responder com o cabeçalho Cache-Control enviado por este plugin: o cache de página em PHP o mantém, e uma origem WordPress dinâmica o recebe pelo hook send_headers."
 
 #: includes/ui/tabs/cloudfront.php:481
-msgid ""
-"Use a cache policy that does not forward cookies (for example Managed-"
-"CachingOptimized). When cookies are forwarded, CloudFront stops caching "
-"instead of serving a personalised page."
+msgid "Use a cache policy that does not forward cookies (for example Managed-CachingOptimized). When cookies are forwarded, CloudFront stops caching instead of serving a personalised page."
 msgstr "Use uma política de cache que não encaminhe cookies (por exemplo Managed-CachingOptimized). Quando os cookies são encaminhados, o CloudFront para de armazenar em vez de servir uma página personalizada."
 
 #: includes/ui/tabs/cloudfront.php:482
-msgid ""
-"Set the Minimum TTL of the cache policy to 0, otherwise it overrides the max-"
-"age of the plugin."
+msgid "Set the Minimum TTL of the cache policy to 0, otherwise it overrides the max-age of the plugin."
 msgstr "Defina o TTL mínimo da política de cache como 0, caso contrário ele sobrepõe o max-age do plugin."
 
 #: includes/ui/tabs/cloudfront.php:483
-msgid ""
-"Keep the local page cache enabled: CloudFront in front of the local cache "
-"answers most requests without reaching PHP at all."
+msgid "Keep the local page cache enabled: CloudFront in front of the local cache answers most requests without reaching PHP at all."
 msgstr "Mantenha o cache de página local habilitado: o CloudFront à frente do cache local responde à maioria das requisições sem chegar ao PHP."
 
 #: includes/ui/tabs/cloudfront.php:484
-msgid ""
-"An invalidation is asynchronous. The status is InProgress until CloudFront "
-"removed the objects, which usually takes from a few seconds to a minute."
+msgid "An invalidation is asynchronous. The status is InProgress until CloudFront removed the objects, which usually takes from a few seconds to a minute."
 msgstr "A invalidação é assíncrona. O status fica InProgress até o CloudFront remover os objetos, o que normalmente leva de alguns segundos a um minuto."
 
 #: includes/ui/tabs/cloudfront.php:488
-msgid ""
-"The same values can be defined in wp-config.php with the "
-"ICC_GG_SUPER_CACHE_CLOUDFRONT_ENABLED, "
-"ICC_GG_SUPER_CACHE_CLOUDFRONT_DISTRIBUTION_ID, "
-"ICC_GG_SUPER_CACHE_CLOUDFRONT_ACCESS_KEY_ID, "
-"ICC_GG_SUPER_CACHE_CLOUDFRONT_SECRET_ACCESS_KEY, "
-"ICC_GG_SUPER_CACHE_CLOUDFRONT_SESSION_TOKEN, "
-"ICC_GG_SUPER_CACHE_CLOUDFRONT_REGION and "
-"ICC_GG_SUPER_CACHE_CLOUDFRONT_AUTO_PURGE constants."
+msgid "The same values can be defined in wp-config.php with the ICC_GG_SUPER_CACHE_CLOUDFRONT_ENABLED, ICC_GG_SUPER_CACHE_CLOUDFRONT_DISTRIBUTION_ID, ICC_GG_SUPER_CACHE_CLOUDFRONT_ACCESS_KEY_ID, ICC_GG_SUPER_CACHE_CLOUDFRONT_SECRET_ACCESS_KEY, ICC_GG_SUPER_CACHE_CLOUDFRONT_SESSION_TOKEN, ICC_GG_SUPER_CACHE_CLOUDFRONT_REGION and ICC_GG_SUPER_CACHE_CLOUDFRONT_AUTO_PURGE constants."
 msgstr "Os mesmos valores podem ser definidos no wp-config.php com as constantes ICC_GG_SUPER_CACHE_CLOUDFRONT_ENABLED, ICC_GG_SUPER_CACHE_CLOUDFRONT_DISTRIBUTION_ID, ICC_GG_SUPER_CACHE_CLOUDFRONT_ACCESS_KEY_ID, ICC_GG_SUPER_CACHE_CLOUDFRONT_SECRET_ACCESS_KEY, ICC_GG_SUPER_CACHE_CLOUDFRONT_SESSION_TOKEN, ICC_GG_SUPER_CACHE_CLOUDFRONT_REGION e ICC_GG_SUPER_CACHE_CLOUDFRONT_AUTO_PURGE."
 
 #: includes/ui/tabs/diagnostics.php:22
@@ -1814,8 +1659,7 @@ msgid "No image editor is available:"
 msgstr "Nenhum editor de imagens está disponível:"
 
 #: includes/ui/tabs/images.php:29
-msgid ""
-"WordPress needs either the GD or the Imagick extension to optimize images."
+msgid "WordPress needs either the GD or the Imagick extension to optimize images."
 msgstr "O WordPress precisa da extensão GD ou Imagick para otimizar imagens."
 
 #: includes/ui/tabs/images.php:47
@@ -1823,7 +1667,8 @@ msgid "Library:"
 msgstr "Biblioteca:"
 
 #. translators: 1: Number of optimized images, 2: Total number of images.
-#: includes/ui/tabs/images.php:54 includes/ui/tabs/images.php:312
+#: includes/ui/tabs/images.php:54
+#: includes/ui/tabs/images.php:312
 #, php-format
 msgid "%1$s of %2$s images optimized"
 msgstr "%1$s de %2$s imagens otimizadas"
@@ -1847,12 +1692,8 @@ msgid "Supported Formats:"
 msgstr "Formatos suportados:"
 
 #: includes/ui/tabs/images.php:99
-msgid ""
-"Detected from the image editor available on this server. Formats the editor "
-"cannot write are not offered."
-msgstr ""
-"Detectado no editor de imagens disponível neste servidor. Formatos que o "
-"editor não pode escrever não são oferecidos."
+msgid "Detected from the image editor available on this server. Formats the editor cannot write are not offered."
+msgstr "Detectado no editor de imagens disponível neste servidor. Formatos que o editor não pode escrever não são oferecidos."
 
 #: includes/ui/tabs/images.php:102
 msgid "None"
@@ -1868,20 +1709,15 @@ msgstr "Formatos"
 
 #: includes/ui/tabs/images.php:135
 msgid "Leave every box checked to optimize all supported formats."
-msgstr ""
-"Deixe todas as caixas marcadas para otimizar todos os formatos suportados."
+msgstr "Deixe todas as caixas marcadas para otimizar todos os formatos suportados."
 
 #: includes/ui/tabs/images.php:143
 msgid "Compression Quality"
 msgstr "Qualidade de compressão"
 
 #: includes/ui/tabs/images.php:159
-msgid ""
-"Higher values keep more detail and produce larger files. 82 is a good "
-"balance for JPEG and WebP."
-msgstr ""
-"Valores mais altos mantêm mais detalhes e produzem arquivos maiores. 82 é um "
-"bom equilíbrio para JPEG e WebP."
+msgid "Higher values keep more detail and produce larger files. 82 is a good balance for JPEG and WebP."
+msgstr "Valores mais altos mantêm mais detalhes e produzem arquivos maiores. 82 é um bom equilíbrio para JPEG e WebP."
 
 #: includes/ui/tabs/images.php:165
 msgid "Maximum Dimensions"
@@ -1900,12 +1736,8 @@ msgid "pixels"
 msgstr "pixels"
 
 #: includes/ui/tabs/images.php:191
-msgid ""
-"Set to 0 to keep the original dimensions. Resizing regenerates the thumbnail "
-"sizes of each image."
-msgstr ""
-"Defina como 0 para manter as dimensões originais. O redimensionamento "
-"regenera os tamanhos das miniaturas de cada imagem."
+msgid "Set to 0 to keep the original dimensions. Resizing regenerates the thumbnail sizes of each image."
+msgstr "Defina como 0 para manter as dimensões originais. O redimensionamento regenera os tamanhos das miniaturas de cada imagem."
 
 #: includes/ui/tabs/images.php:199
 msgid "Maximum File Size"
@@ -1916,14 +1748,11 @@ msgid "MB"
 msgstr "MB"
 
 #: includes/ui/tabs/images.php:215
-msgid ""
-"Optional. Images heavier than this are re-compressed with a lower quality "
-"until they fit. Set to 0 to disable."
-msgstr ""
-"Opcional. Imagens mais pesadas que isso são recompactadas com qualidade "
-"inferior até caberem. Defina como 0 para desativar."
+msgid "Optional. Images heavier than this are re-compressed with a lower quality until they fit. Set to 0 to disable."
+msgstr "Opcional. Imagens mais pesadas que isso são recompactadas com qualidade inferior até caberem. Defina como 0 para desativar."
 
-#: includes/ui/tabs/images.php:221 includes/ui/tabs/local.php:377
+#: includes/ui/tabs/images.php:221
+#: includes/ui/tabs/local.php:377
 msgid "Behaviour"
 msgstr "Comportamento"
 
@@ -1948,12 +1777,8 @@ msgid "images per batch"
 msgstr "imagens por lote"
 
 #: includes/ui/tabs/images.php:279
-msgid ""
-"Backups are stored in wp-content/icc-gg-image-backups so an image can be "
-"restored later."
-msgstr ""
-"Os backups são armazenados em wp-content/icc-gg-image-backups para que uma "
-"imagem possa ser restaurada posteriormente."
+msgid "Backups are stored in wp-content/icc-gg-image-backups so an image can be restored later."
+msgstr "Os backups são armazenados em wp-content/icc-gg-image-backups para que uma imagem possa ser restaurada posteriormente."
 
 #: includes/ui/tabs/images.php:287
 msgid "Save Image Settings"
@@ -1964,12 +1789,8 @@ msgid "Optimize the Library"
 msgstr "Otimize a biblioteca"
 
 #: includes/ui/tabs/images.php:295
-msgid ""
-"Runs through the media library in small batches, so you can close the tab at "
-"any time and continue later."
-msgstr ""
-"Executa a biblioteca de mídia em pequenos lotes, para que você possa fechar "
-"a guia a qualquer momento e continuar mais tarde."
+msgid "Runs through the media library in small batches, so you can close the tab at any time and continue later."
+msgstr "Executa a biblioteca de mídia em pequenos lotes, para que você possa fechar a guia a qualquer momento e continuar mais tarde."
 
 #: includes/ui/tabs/images.php:326
 msgid "Pause"
@@ -2040,44 +1861,24 @@ msgid "The page cache is enabled but no loader is installed:"
 msgstr "O cache da página está ativado, mas nenhum carregador está instalado:"
 
 #: includes/ui/tabs/local.php:64
-msgid ""
-"wp-content/advanced-cache.php was installed by another plugin. Use \"Write / "
-"Rewrite advanced-cache.php\" in Maintenance to replace it; the current file "
-"is copied to a backup first."
-msgstr ""
-"wp-content/advanced-cache.php foi instalado por outro plugin. Use \"Write/"
-"Rewrite advanced-cache.php\" em Manutenção para substituí-lo; o arquivo "
-"atual é copiado primeiro para um backup."
+msgid "wp-content/advanced-cache.php was installed by another plugin. Use \"Write / Rewrite advanced-cache.php\" in Maintenance to replace it; the current file is copied to a backup first."
+msgstr "wp-content/advanced-cache.php foi instalado por outro plugin. Use \"Write/Rewrite advanced-cache.php\" em Manutenção para substituí-lo; o arquivo atual é copiado primeiro para um backup."
 
 #: includes/ui/tabs/local.php:66
-msgid ""
-"wp-content/advanced-cache.php does not match this plugin version. Use "
-"\"Write / Rewrite advanced-cache.php\" in Maintenance to restore it; the "
-"current file is copied to a backup first."
-msgstr ""
-"wp-content/advanced-cache.php não corresponde à versão deste plugin. Use "
-"\"Write/Rewrite advanced-cache.php\" em Manutenção para restaurá-lo; o "
-"arquivo atual é copiado primeiro para um backup."
+msgid "wp-content/advanced-cache.php does not match this plugin version. Use \"Write / Rewrite advanced-cache.php\" in Maintenance to restore it; the current file is copied to a backup first."
+msgstr "wp-content/advanced-cache.php não corresponde à versão deste plugin. Use \"Write/Rewrite advanced-cache.php\" em Manutenção para restaurá-lo; o arquivo atual é copiado primeiro para um backup."
 
 #: includes/ui/tabs/local.php:68
-msgid ""
-"Save the settings or use \"Write / Rewrite advanced-cache.php\" in "
-"Maintenance so pages start being cached."
-msgstr ""
-"Salve as configurações ou use \"Write/Rewrite advanced-cache.php\" em "
-"Manutenção para que as páginas comecem a ser armazenadas em cache."
+msgid "Save the settings or use \"Write / Rewrite advanced-cache.php\" in Maintenance so pages start being cached."
+msgstr "Salve as configurações ou use \"Write/Rewrite advanced-cache.php\" em Manutenção para que as páginas comecem a ser armazenadas em cache."
 
 #: includes/ui/tabs/local.php:75
 msgid "The advanced-cache.php drop-in is not the one this plugin expects:"
 msgstr "O drop-in advanced-cache.php não é o que este plugin espera:"
 
 #: includes/ui/tabs/local.php:77
-msgid ""
-"WordPress loads that file on every request, so rewrite it from Maintenance; "
-"the current file is copied to a backup first."
-msgstr ""
-"O WordPress carrega esse arquivo em cada solicitação, então reescreva-o em "
-"Manutenção; o arquivo atual é copiado primeiro para um backup."
+msgid "WordPress loads that file on every request, so rewrite it from Maintenance; the current file is copied to a backup first."
+msgstr "O WordPress carrega esse arquivo em cada solicitação, então reescreva-o em Manutenção; o arquivo atual é copiado primeiro para um backup."
 
 #. translators: %s = Comma separated list of enabled page cache backends.
 #: includes/ui/tabs/local.php:100
@@ -2094,20 +1895,12 @@ msgid "Loader:"
 msgstr "Carregador:"
 
 #: includes/ui/tabs/local.php:117
-msgid ""
-"WP_CACHE could not be added to wp-config.php, so the cache is loaded from wp-"
-"content/mu-plugins/icc-gg-page-cache.php."
-msgstr ""
-"WP_CACHE não pôde ser adicionado a wp-config.php, portanto o cache é "
-"carregado de wp-content/mu-plugins/icc-gg-page-cache.php."
+msgid "WP_CACHE could not be added to wp-config.php, so the cache is loaded from wp-content/mu-plugins/icc-gg-page-cache.php."
+msgstr "WP_CACHE não pôde ser adicionado a wp-config.php, portanto o cache é carregado de wp-content/mu-plugins/icc-gg-page-cache.php."
 
 #: includes/ui/tabs/local.php:119
-msgid ""
-"Define WP_CACHE in wp-config.php to load the cache through advanced-cache."
-"php, or let the plugin install the must-use plugin loader instead."
-msgstr ""
-"Defina WP_CACHE em wp-config.php para carregar o cache por meio de advanced-"
-"cache.php ou deixe o plug-in instalar o carregador de plug-in obrigatório."
+msgid "Define WP_CACHE in wp-config.php to load the cache through advanced-cache.php, or let the plugin install the must-use plugin loader instead."
+msgstr "Defina WP_CACHE em wp-config.php para carregar o cache por meio de advanced-cache.php ou deixe o plug-in instalar o carregador de plug-in obrigatório."
 
 #. translators: %s = Path of the generated engine directory.
 #: includes/ui/tabs/local.php:128
@@ -2120,13 +1913,8 @@ msgid "advanced-cache.php:"
 msgstr "advanced-cache.php:"
 
 #: includes/ui/tabs/local.php:151
-msgid ""
-"Another plugin owns this file. Rewriting it replaces that plugin loader, so "
-"keep the backup until the site is confirmed to work."
-msgstr ""
-"Outro plugin possui este arquivo. Reescrevê-lo substitui o carregador de "
-"plugins, portanto, mantenha o backup até que o site seja confirmado para "
-"funcionar."
+msgid "Another plugin owns this file. Rewriting it replaces that plugin loader, so keep the backup until the site is confirmed to work."
+msgstr "Outro plugin possui este arquivo. Reescrevê-lo substitui o carregador de plugins, portanto, mantenha o backup até que o site seja confirmado para funcionar."
 
 #. translators: %s = Path of the advanced-cache.php backup.
 #: includes/ui/tabs/local.php:161
@@ -2178,9 +1966,7 @@ msgstr "Nenhuma página em cache ainda."
 
 #: includes/ui/tabs/local.php:251
 msgid "The cache directory is not writable, so pages cannot be cached."
-msgstr ""
-"O diretório de cache não é gravável, portanto as páginas não podem ser "
-"armazenadas em cache."
+msgstr "O diretório de cache não é gravável, portanto as páginas não podem ser armazenadas em cache."
 
 #. translators: %d = Number of URLs waiting to be preloaded.
 #: includes/ui/tabs/local.php:261
@@ -2212,8 +1998,7 @@ msgstr "Envie cabeçalhos de cache do navegador com páginas em cache"
 
 #: includes/ui/tabs/local.php:280
 msgid "Add an X-ICC-Page-Cache header to cached responses"
-msgstr ""
-"Adicione um cabeçalho X-ICC-Page-Cache às respostas armazenadas em cache"
+msgstr "Adicione um cabeçalho X-ICC-Page-Cache às respostas armazenadas em cache"
 
 #: includes/ui/tabs/local.php:281
 msgid "Preload the cache automatically after it is cleared"
@@ -2224,28 +2009,16 @@ msgid "Cache pages with the local PHP page cache"
 msgstr "Armazenar páginas em cache com o cache de página PHP local"
 
 #: includes/ui/tabs/local.php:310
-msgid ""
-"Only one page cache backend can be enabled at a time: enabling this one "
-"requires disabling the Varnish Cache and nginx FastCGI page caches first, or "
-"ticking \"Allow more than one page cache backend\" below."
-msgstr ""
-"Apenas um backend de cache de página pode ser habilitado por vez: habilitar "
-"este exige desativar antes o Varnish Cache e o cache nginx FastCGI, ou "
-"marcar \"Permitir mais de um backend de cache de página\" abaixo."
+msgid "Only one page cache backend can be enabled at a time: enabling this one requires disabling the Varnish Cache and nginx FastCGI page caches first, or ticking \"Allow more than one page cache backend\" below."
+msgstr "Apenas um backend de cache de página pode ser habilitado por vez: habilitar este exige desativar antes o Varnish Cache e o cache nginx FastCGI, ou marcar \"Permitir mais de um backend de cache de página\" abaixo."
 
 #: includes/ui/tabs/local.php:312
-msgid ""
-"Every enabled page cache works independently, so this one can stay on "
-"together with the Varnish Cache and the nginx FastCGI cache."
-msgstr ""
-"Cada cache de página habilitado funciona de forma independente, então este "
-"pode permanecer ativo junto com o Varnish Cache e o cache nginx FastCGI."
+msgid "Every enabled page cache works independently, so this one can stay on together with the Varnish Cache and the nginx FastCGI cache."
+msgstr "Cada cache de página habilitado funciona de forma independente, então este pode permanecer ativo junto com o Varnish Cache e o cache nginx FastCGI."
 
 #: includes/ui/tabs/local.php:318
-msgid ""
-"Overridden by the ICC_GG_SUPER_CACHE_LOCAL_ENABLED constant in wp-config.php."
-msgstr ""
-"Substituído pela constante ICC_GG_SUPER_CACHE_LOCAL_ENABLED em wp-config.php."
+msgid "Overridden by the ICC_GG_SUPER_CACHE_LOCAL_ENABLED constant in wp-config.php."
+msgstr "Substituído pela constante ICC_GG_SUPER_CACHE_LOCAL_ENABLED em wp-config.php."
 
 #: includes/ui/tabs/local.php:325
 msgid "Multiple Backends"
@@ -2256,33 +2029,20 @@ msgid "Allow more than one page cache backend at the same time"
 msgstr "Permitir mais de um backend de cache de página ao mesmo tempo"
 
 #: includes/ui/tabs/local.php:341
-msgid ""
-"Leave this off to keep a single page cache, as in previous versions. Turn it "
-"on to stack layers, for example Varnish in front of the nginx FastCGI cache; "
-"every backend then keeps its own status, settings and flush action."
-msgstr ""
-"Deixe desmarcado para manter um único cache de página, como nas versões "
-"anteriores. Marque para empilhar camadas, por exemplo Varnish na frente do "
-"cache nginx FastCGI; cada backend mantém seu próprio status, configurações e "
-"ação de limpeza."
+msgid "Leave this off to keep a single page cache, as in previous versions. Turn it on to stack layers, for example Varnish in front of the nginx FastCGI cache; every backend then keeps its own status, settings and flush action."
+msgstr "Deixe desmarcado para manter um único cache de página, como nas versões anteriores. Marque para empilhar camadas, por exemplo Varnish na frente do cache nginx FastCGI; cada backend mantém seu próprio status, configurações e ação de limpeza."
 
 #: includes/ui/tabs/local.php:346
-msgid ""
-"Overridden by the icc_gg_wordpress_super_cache_page_cache_exclusive filter."
-msgstr ""
-"Substituído pelo filtro icc_gg_wordpress_super_cache_page_cache_exclusive."
+msgid "Overridden by the icc_gg_wordpress_super_cache_page_cache_exclusive filter."
+msgstr "Substituído pelo filtro icc_gg_wordpress_super_cache_page_cache_exclusive."
 
 #: includes/ui/tabs/local.php:355
 msgid "Cache Expiry"
 msgstr "Expiração do Cache"
 
 #: includes/ui/tabs/local.php:371
-msgid ""
-"Cached pages older than this are regenerated on the next visit. Content "
-"changes always clear the cache immediately."
-msgstr ""
-"As páginas armazenadas em cache mais antigas serão regeneradas na próxima "
-"visita. As alterações de conteúdo sempre limpam o cache imediatamente."
+msgid "Cached pages older than this are regenerated on the next visit. Content changes always clear the cache immediately."
+msgstr "As páginas armazenadas em cache mais antigas serão regeneradas na próxima visita. As alterações de conteúdo sempre limpam o cache imediatamente."
 
 #: includes/ui/tabs/local.php:394
 msgid "(zlib is not available on this server)"
@@ -2293,85 +2053,48 @@ msgid "Preload Batch Size"
 msgstr "Tamanho do lote pré-carregado"
 
 #: includes/ui/tabs/local.php:420
-msgid ""
-"Number of URLs requested per preload batch. Lower values are gentler on "
-"small servers."
-msgstr ""
-"Número de URLs solicitados por lote de pré-carregamento. Valores mais baixos "
-"são mais suaves em servidores pequenos."
+msgid "Number of URLs requested per preload batch. Lower values are gentler on small servers."
+msgstr "Número de URLs solicitados por lote de pré-carregamento. Valores mais baixos são mais suaves em servidores pequenos."
 
 #: includes/ui/tabs/local.php:427
 msgid "Exclusions"
 msgstr "Exclusões"
 
 #: includes/ui/tabs/local.php:446
-msgid ""
-"One path or URL per line, for example /cart/ or /my-account/*. Wildcards are "
-"supported, and a line can start with regex: to use a regular expression."
-msgstr ""
-"Um caminho ou URL por linha, por exemplo /carrinho/ ou /minha-conta/*. "
-"Curingas são suportados e uma linha pode começar com regex: para usar uma "
-"expressão regular."
+msgid "One path or URL per line, for example /cart/ or /my-account/*. Wildcards are supported, and a line can start with regex: to use a regular expression."
+msgstr "Um caminho ou URL por linha, por exemplo /carrinho/ ou /minha-conta/*. Curingas são suportados e uma linha pode começar com regex: para usar uma expressão regular."
 
 #: includes/ui/tabs/local.php:450
-msgid ""
-"The plugin already fills in the WordPress paths that should never be cached. "
-"The engine also skips /wp-admin, wp-login.php, wp-json, wp-cron.php, xmlrpc."
-"php, feeds and trackbacks even when they are missing from this list."
-msgstr ""
-"O plugin já preenche os caminhos do WordPress que nunca devem ser "
-"armazenados em cache. O mecanismo também ignora /wp-admin, wp-login.php, wp-"
-"json, wp-cron.php, xmlrpc.php, feeds e trackbacks mesmo quando estão "
-"ausentes nesta lista."
+msgid "The plugin already fills in the WordPress paths that should never be cached. The engine also skips /wp-admin, wp-login.php, wp-json, wp-cron.php, xmlrpc.php, feeds and trackbacks even when they are missing from this list."
+msgstr "O plugin já preenche os caminhos do WordPress que nunca devem ser armazenados em cache. O mecanismo também ignora /wp-admin, wp-login.php, wp-json, wp-cron.php, xmlrpc.php, feeds e trackbacks mesmo quando estão ausentes nesta lista."
 
 #: includes/ui/tabs/local.php:454
-msgid ""
-"These exclusions only apply to this local page cache. Varnish Cache and "
-"nginx FastCGI answer before WordPress runs, so they need the same paths in "
-"their own configuration; the snippets on their tabs are generated from this "
-"list."
-msgstr ""
-"Essas exclusões se aplicam apenas a esse cache de página local. O Varnish "
-"Cache e o nginx FastCGI respondem antes da execução do WordPress, portanto, "
-"eles precisam dos mesmos caminhos em sua própria configuração; os trechos em "
-"suas guias são gerados a partir desta lista."
+msgid "These exclusions only apply to this local page cache. Varnish Cache and nginx FastCGI answer before WordPress runs, so they need the same paths in their own configuration; the snippets on their tabs are generated from this list."
+msgstr "Essas exclusões se aplicam apenas a esse cache de página local. O Varnish Cache e o nginx FastCGI respondem antes da execução do WordPress, portanto, eles precisam dos mesmos caminhos em sua própria configuração; os trechos em suas guias são gerados a partir desta lista."
 
 #: includes/ui/tabs/local.php:459
 msgid "Restore default exclusions"
 msgstr "Restaurar exclusões padrão"
 
 #: includes/ui/tabs/local.php:464
-msgid ""
-"Restoring the defaults replaces the current list, including your own "
-"entries. Save the form first if you want to keep a copy."
-msgstr ""
-"A restauração dos padrões substitui a lista atual, incluindo suas próprias "
-"entradas. Salve o formulário primeiro se quiser manter uma cópia."
+msgid "Restoring the defaults replaces the current list, including your own entries. Save the form first if you want to keep a copy."
+msgstr "A restauração dos padrões substitui a lista atual, incluindo suas próprias entradas. Salve o formulário primeiro se quiser manter uma cópia."
 
 #: includes/ui/tabs/local.php:472
 msgid "User Agents"
 msgstr "Agentes de usuário"
 
 #: includes/ui/tabs/local.php:484
-msgid ""
-"One user agent fragment per line, for example Googlebot or bot. Matching "
-"requests are never cached."
-msgstr ""
-"Um fragmento de agente de usuário por linha, por exemplo, Googlebot ou bot. "
-"As solicitações correspondentes nunca são armazenadas em cache."
+msgid "One user agent fragment per line, for example Googlebot or bot. Matching requests are never cached."
+msgstr "Um fragmento de agente de usuário por linha, por exemplo, Googlebot ou bot. As solicitações correspondentes nunca são armazenadas em cache."
 
 #: includes/ui/tabs/local.php:492
 msgid "Cookies"
 msgstr "Biscoitos"
 
 #: includes/ui/tabs/local.php:504
-msgid ""
-"One cookie name per line. Requests carrying these cookies are never cached. "
-"Logged-in users, commenters and password protected posts are always excluded."
-msgstr ""
-"Um nome de cookie por linha. As solicitações que transportam esses cookies "
-"nunca são armazenadas em cache. Usuários logados, comentaristas e postagens "
-"protegidas por senha são sempre excluídos."
+msgid "One cookie name per line. Requests carrying these cookies are never cached. Logged-in users, commenters and password protected posts are always excluded."
+msgstr "Um nome de cookie por linha. As solicitações que transportam esses cookies nunca são armazenadas em cache. Usuários logados, comentaristas e postagens protegidas por senha são sempre excluídos."
 
 #: includes/ui/tabs/local.php:512
 msgid "Save Page Cache Settings"
@@ -2386,24 +2109,17 @@ msgid "Clear Cache"
 msgstr "Limpar Cache"
 
 #: includes/ui/tabs/local.php:530
-msgid ""
-"Clear everything at once, or purge only the pages that changed. Purging a "
-"URL also removes its gzipped copy and any empty directory left behind."
-msgstr ""
-"Limpe tudo de uma vez ou limpe apenas as páginas que foram alteradas. A "
-"limpeza de um URL também remove sua cópia compactada e qualquer diretório "
-"vazio deixado para trás."
+msgid "Clear everything at once, or purge only the pages that changed. Purging a URL also removes its gzipped copy and any empty directory left behind."
+msgstr "Limpe tudo de uma vez ou limpe apenas as páginas que foram alteradas. A limpeza de um URL também remove sua cópia compactada e qualquer diretório vazio deixado para trás."
 
-#: includes/ui/tabs/local.php:541 includes/ui/tabs/local.php:562
+#: includes/ui/tabs/local.php:541
+#: includes/ui/tabs/local.php:562
 msgid "Purge URLs"
 msgstr "Limpar URLs"
 
 #: includes/ui/tabs/local.php:554
-msgid ""
-"One URL or path per line. Use a trailing * to purge everything below a path."
-msgstr ""
-"Um URL ou caminho por linha. Use um * à direita para limpar tudo abaixo de "
-"um caminho."
+msgid "One URL or path per line. Use a trailing * to purge everything below a path."
+msgstr "Um URL ou caminho por linha. Use um * à direita para limpar tudo abaixo de um caminho."
 
 #: includes/ui/tabs/local.php:567
 msgid "Maintenance"
@@ -2422,42 +2138,20 @@ msgid "Revert wp-config.php Backup"
 msgstr "Reverter backup wp-config.php"
 
 #: includes/ui/tabs/local.php:586
-msgid ""
-"\"Regenerate Page Cache Loader\" refreshes the engine files and rewrites the "
-"loader only when it already belongs to this plugin."
-msgstr ""
-"\"Regenerate Page Cache Loader\" atualiza os arquivos do mecanismo e "
-"reescreve o carregador somente quando ele já pertence a este plugin."
+msgid "\"Regenerate Page Cache Loader\" refreshes the engine files and rewrites the loader only when it already belongs to this plugin."
+msgstr "\"Regenerate Page Cache Loader\" atualiza os arquivos do mecanismo e reescreve o carregador somente quando ele já pertence a este plugin."
 
 #: includes/ui/tabs/local.php:590
-msgid ""
-"\"Write / Rewrite advanced-cache.php\" writes the loader even when the file "
-"is missing, damaged, outdated or owned by another plugin. The current file "
-"is copied to advanced-cache.icc-gg-backup.php before it is replaced."
-msgstr ""
-"\"Write / Rewrite advanced-cache.php\" grava o carregador mesmo quando o "
-"arquivo está ausente, danificado, desatualizado ou de propriedade de outro "
-"plugin. O arquivo atual é copiado para advanced-cache.icc-gg-backup.php "
-"antes de ser substituído."
+msgid "\"Write / Rewrite advanced-cache.php\" writes the loader even when the file is missing, damaged, outdated or owned by another plugin. The current file is copied to advanced-cache.icc-gg-backup.php before it is replaced."
+msgstr "\"Write / Rewrite advanced-cache.php\" grava o carregador mesmo quando o arquivo está ausente, danificado, desatualizado ou de propriedade de outro plugin. O arquivo atual é copiado para advanced-cache.icc-gg-backup.php antes de ser substituído."
 
 #: includes/ui/tabs/local.php:594
-msgid ""
-"When WP_CACHE cannot be added to wp-config.php, both buttons write the must-"
-"use plugin loader (wp-content/mu-plugins/icc-gg-page-cache.php) instead."
-msgstr ""
-"Quando WP_CACHE não pode ser adicionado a wp-config.php, ambos os botões "
-"gravam o carregador de plug-in obrigatório (wp-content/mu-plugins/icc-gg-"
-"page-cache.php)."
+msgid "When WP_CACHE cannot be added to wp-config.php, both buttons write the must-use plugin loader (wp-content/mu-plugins/icc-gg-page-cache.php) instead."
+msgstr "Quando WP_CACHE não pode ser adicionado a wp-config.php, ambos os botões gravam o carregador de plug-in obrigatório (wp-content/mu-plugins/icc-gg-page-cache.php)."
 
 #: includes/ui/tabs/local.php:598
-msgid ""
-"The same values can be defined in wp-config.php with the "
-"ICC_GG_SUPER_CACHE_LOCAL_ENABLED, ICC_GG_SUPER_CACHE_LOCAL_AUTO_PURGE and "
-"ICC_GG_SUPER_CACHE_LOCAL_PATH constants."
-msgstr ""
-"Os mesmos valores podem ser definidos em wp-config.php com as constantes "
-"ICC_GG_SUPER_CACHE_LOCAL_ENABLED, ICC_GG_SUPER_CACHE_LOCAL_AUTO_PURGE e "
-"ICC_GG_SUPER_CACHE_LOCAL_PATH."
+msgid "The same values can be defined in wp-config.php with the ICC_GG_SUPER_CACHE_LOCAL_ENABLED, ICC_GG_SUPER_CACHE_LOCAL_AUTO_PURGE and ICC_GG_SUPER_CACHE_LOCAL_PATH constants."
+msgstr "Os mesmos valores podem ser definidos em wp-config.php com as constantes ICC_GG_SUPER_CACHE_LOCAL_ENABLED, ICC_GG_SUPER_CACHE_LOCAL_AUTO_PURGE e ICC_GG_SUPER_CACHE_LOCAL_PATH."
 
 #: includes/ui/tabs/redis.php:40
 msgid "Redis is unreachable:"
@@ -2504,26 +2198,12 @@ msgstr "(de %s)"
 #. translators: 1: Example Redis key pattern, 2: WP_REDIS_PREFIX, 3: WP_CACHE_KEY_SALT.
 #: includes/ui/tabs/redis.php:133
 #, php-format
-msgid ""
-"Every key is stored as %1$s. The prefix comes from %2$s or %3$s. When "
-"neither constant is defined, the plugin generates a stable prefix for this "
-"site so cache flushes can stay scoped to it."
-msgstr ""
-"Cada chave é armazenada como %1$s. O prefixo vem de %2$s ou %3$s. Quando "
-"nenhuma constante é definida, o plugin gera um prefixo estável para este "
-"site para que as limpezas de cache possam permanecer no escopo dele."
+msgid "Every key is stored as %1$s. The prefix comes from %2$s or %3$s. When neither constant is defined, the plugin generates a stable prefix for this site so cache flushes can stay scoped to it."
+msgstr "Cada chave é armazenada como %1$s. O prefixo vem de %2$s ou %3$s. Quando nenhuma constante é definida, o plugin gera um prefixo estável para este site para que as limpezas de cache possam permanecer no escopo dele."
 
 #: includes/ui/tabs/redis.php:146
-msgid ""
-"The configured prefix contained characters other than letters and digits. "
-"They were removed automatically to keep Redis keys and selective flush "
-"patterns safe. Update WP_REDIS_PREFIX in wp-config.php to silence this "
-"warning."
-msgstr ""
-"O prefixo configurado continha caracteres diferentes de letras e dígitos. "
-"Eles foram removidos automaticamente para manter seguras as chaves do Redis "
-"e os padrões de limpeza seletiva. Atualize WP_REDIS_PREFIX no wp-config.php "
-"para silenciar este aviso."
+msgid "The configured prefix contained characters other than letters and digits. They were removed automatically to keep Redis keys and selective flush patterns safe. Update WP_REDIS_PREFIX in wp-config.php to silence this warning."
+msgstr "O prefixo configurado continha caracteres diferentes de letras e dígitos. Eles foram removidos automaticamente para manter seguras as chaves do Redis e os padrões de limpeza seletiva. Atualize WP_REDIS_PREFIX no wp-config.php para silenciar este aviso."
 
 #: includes/ui/tabs/redis.php:156
 msgid "Max. TTL:"
@@ -2548,45 +2228,24 @@ msgstr "Limpar apenas as chaves que pertencem a este site"
 #. translators: %s = Name of the constant that locks the setting.
 #: includes/ui/tabs/redis.php:207
 #, php-format
-msgid ""
-"Defined as %s in wp-config.php (or by the environment). This setting is read-"
-"only here."
-msgstr ""
-"Definido como %s em wp-config.php (ou pelo ambiente). Esta configuração é "
-"somente leitura aqui."
+msgid "Defined as %s in wp-config.php (or by the environment). This setting is read-only here."
+msgstr "Definido como %s em wp-config.php (ou pelo ambiente). Esta configuração é somente leitura aqui."
 
 #: includes/ui/tabs/redis.php:216
-msgid ""
-"Enabled by default. When enabled, wp_cache_flush() uses SCAN + DEL and only "
-"deletes keys that start with this site's prefix. When disabled, it runs "
-"FLUSHDB and deletes every key in the Redis database, including keys from "
-"other sites that share the same database."
-msgstr ""
-"Ativado por padrão. Quando ativado, wp_cache_flush() usa SCAN + DEL e exclui "
-"apenas chaves que começam com o prefixo deste site. Quando desativado, ele "
-"executa FLUSHDB e exclui todas as chaves do banco de dados Redis, incluindo "
-"chaves de outros sites que compartilham o mesmo banco de dados."
+msgid "Enabled by default. When enabled, wp_cache_flush() uses SCAN + DEL and only deletes keys that start with this site's prefix. When disabled, it runs FLUSHDB and deletes every key in the Redis database, including keys from other sites that share the same database."
+msgstr "Ativado por padrão. Quando ativado, wp_cache_flush() usa SCAN + DEL e exclui apenas chaves que começam com o prefixo deste site. Quando desativado, ele executa FLUSHDB e exclui todas as chaves do banco de dados Redis, incluindo chaves de outros sites que compartilham o mesmo banco de dados."
 
 #: includes/ui/tabs/redis.php:219
-msgid ""
-"Group flushes (wp_cache_flush_group()) always delete only the requested "
-"group and remain scoped to this site."
-msgstr ""
-"As limpezas de grupo (wp_cache_flush_group()) sempre excluem apenas o grupo "
-"solicitado e permanecem com escopo neste site."
+msgid "Group flushes (wp_cache_flush_group()) always delete only the requested group and remain scoped to this site."
+msgstr "As limpezas de grupo (wp_cache_flush_group()) sempre excluem apenas o grupo solicitado e permanecem com escopo neste site."
 
 #: includes/ui/tabs/redis.php:226
 msgid "Warning:"
 msgstr "Aviso:"
 
 #: includes/ui/tabs/redis.php:227
-msgid ""
-"selective flush is disabled, so the next cache flush will delete every key "
-"in the Redis database. Only use this when Redis is dedicated to this site."
-msgstr ""
-"A limpeza seletiva está desativada, portanto, a próxima limpeza de cache "
-"excluirá todas as chaves do banco de dados Redis. Use isso apenas quando o "
-"Redis for dedicado a este site."
+msgid "selective flush is disabled, so the next cache flush will delete every key in the Redis database. Only use this when Redis is dedicated to this site."
+msgstr "A limpeza seletiva está desativada, portanto, a próxima limpeza de cache excluirá todas as chaves do banco de dados Redis. Use isso apenas quando o Redis for dedicado a este site."
 
 #: includes/ui/tabs/redis.php:237
 msgid "Save Redis Settings"
@@ -2637,7 +2296,8 @@ msgid "Connection Timeout:"
 msgstr "Tempo limite de conexão:"
 
 #. translators: %s = Redis connection/read timeout in seconds.
-#: includes/ui/tabs/redis.php:343 includes/ui/tabs/redis.php:360
+#: includes/ui/tabs/redis.php:343
+#: includes/ui/tabs/redis.php:360
 #, php-format
 msgid "%ss"
 msgstr "%ss"
@@ -2664,25 +2324,23 @@ msgstr "Versão Redis:"
 msgid "Metrics"
 msgstr "Métricas"
 
-#: includes/ui/tabs/redis.php:407 includes/ui/widget.php:22
-msgid ""
-"The total amount of time (in milliseconds) it took Redis to return cache "
-"data."
-msgstr ""
-"O tempo total (em milissegundos) que o Redis levou para retornar os dados do "
-"cache."
+#: includes/ui/tabs/redis.php:407
+#: includes/ui/widget.php:22
+msgid "The total amount of time (in milliseconds) it took Redis to return cache data."
+msgstr "O tempo total (em milissegundos) que o Redis levou para retornar os dados do cache."
 
-#: includes/ui/tabs/redis.php:412 includes/ui/widget.php:27
+#: includes/ui/tabs/redis.php:412
+#: includes/ui/widget.php:27
 msgid "The total amount of bytes that was retrieved from Redis."
 msgstr "A quantidade total de bytes recuperados do Redis."
 
-#: includes/ui/tabs/redis.php:417 includes/ui/widget.php:32
+#: includes/ui/tabs/redis.php:417
+#: includes/ui/widget.php:32
 msgid "The hit/miss ratio of cache data that was already cached."
-msgstr ""
-"A proporção de acertos/erros de dados de cache que já foram armazenados em "
-"cache."
+msgstr "A proporção de acertos/erros de dados de cache que já foram armazenados em cache."
 
-#: includes/ui/tabs/redis.php:422 includes/ui/widget.php:37
+#: includes/ui/tabs/redis.php:422
+#: includes/ui/widget.php:37
 msgid "The total amount of commands sent to Redis."
 msgstr "A quantidade total de comandos enviados ao Redis."
 
@@ -2694,7 +2352,8 @@ msgstr "Limpar cache"
 msgid "Disable Object Cache"
 msgstr "Desativar cache de objetos"
 
-#: includes/ui/tabs/redis.php:451 includes/ui/tabs/redis.php:455
+#: includes/ui/tabs/redis.php:451
+#: includes/ui/tabs/redis.php:455
 msgid "Enable Object Cache"
 msgstr "Ativar cache de objetos"
 
@@ -2703,44 +2362,24 @@ msgid "Purge Endpoint:"
 msgstr "Limpar ponto final:"
 
 #: includes/ui/tabs/varnish.php:44
-msgid ""
-"The plugin sends PURGE or BAN requests to this address, using the site host "
-"header so Varnish can match the virtual host."
-msgstr ""
-"O plugin envia solicitações PURGE ou BAN para este endereço, usando o "
-"cabeçalho do host do site para que o Varnish possa corresponder ao host "
-"virtual."
+msgid "The plugin sends PURGE or BAN requests to this address, using the site host header so Varnish can match the virtual host."
+msgstr "O plugin envia solicitações PURGE ou BAN para este endereço, usando o cabeçalho do host do site para que o Varnish possa corresponder ao host virtual."
 
 #: includes/ui/tabs/varnish.php:96
 msgid "Purge the Varnish cache in front of this site"
 msgstr "Limpe o cache do Varnish na frente deste site"
 
 #: includes/ui/tabs/varnish.php:101
-msgid ""
-"Only one page cache backend can be enabled at a time: enabling Varnish Cache "
-"requires disabling the local page cache and the nginx FastCGI cache first, "
-"or ticking \"Allow more than one page cache backend\" on the Page Cache tab."
-msgstr ""
-"Apenas um backend de cache de página pode ser habilitado por vez: habilitar "
-"o Varnish Cache exige desativar antes o cache de página local e o cache "
-"nginx FastCGI, ou marcar \"Permitir mais de um backend de cache de página\" "
-"na aba Cache de Página."
+msgid "Only one page cache backend can be enabled at a time: enabling Varnish Cache requires disabling the local page cache and the nginx FastCGI cache first, or ticking \"Allow more than one page cache backend\" on the Page Cache tab."
+msgstr "Apenas um backend de cache de página pode ser habilitado por vez: habilitar o Varnish Cache exige desativar antes o cache de página local e o cache nginx FastCGI, ou marcar \"Permitir mais de um backend de cache de página\" na aba Cache de Página."
 
 #: includes/ui/tabs/varnish.php:103
-msgid ""
-"Varnish can stay enabled together with the other page caches; visitors are "
-"answered by the layer closest to them."
-msgstr ""
-"O Varnish pode permanecer habilitado junto com os outros caches de página; "
-"os visitantes são atendidos pela camada mais próxima deles."
+msgid "Varnish can stay enabled together with the other page caches; visitors are answered by the layer closest to them."
+msgstr "O Varnish pode permanecer habilitado junto com os outros caches de página; os visitantes são atendidos pela camada mais próxima deles."
 
 #: includes/ui/tabs/varnish.php:109
-msgid ""
-"Overridden by the ICC_GG_SUPER_CACHE_VARNISH_ENABLED constant in wp-config."
-"php."
-msgstr ""
-"Substituído pela constante ICC_GG_SUPER_CACHE_VARNISH_ENABLED em wp-config."
-"php."
+msgid "Overridden by the ICC_GG_SUPER_CACHE_VARNISH_ENABLED constant in wp-config.php."
+msgstr "Substituído pela constante ICC_GG_SUPER_CACHE_VARNISH_ENABLED em wp-config.php."
 
 #: includes/ui/tabs/varnish.php:118
 msgid "Varnish Host"
@@ -2751,12 +2390,8 @@ msgid "Port"
 msgstr "Porto"
 
 #: includes/ui/tabs/varnish.php:147
-msgid ""
-"Address Varnish listens on. Inside a Docker network this is usually the "
-"service name, for example varnish."
-msgstr ""
-"Address Varnish escuta. Dentro de uma rede Docker este é geralmente o nome "
-"do serviço, por exemplo verniz."
+msgid "Address Varnish listens on. Inside a Docker network this is usually the service name, for example varnish."
+msgstr "Address Varnish escuta. Dentro de uma rede Docker este é geralmente o nome do serviço, por exemplo verniz."
 
 #: includes/ui/tabs/varnish.php:154
 msgid "Purge Method"
@@ -2775,24 +2410,16 @@ msgid "Purge Key"
 msgstr "Chave de purga"
 
 #: includes/ui/tabs/varnish.php:199
-msgid ""
-"Optional. When set, it is sent as the X-Purge-Key header and the VCL snippet "
-"below rejects requests without it."
-msgstr ""
-"Opcional. Quando definido, ele é enviado como cabeçalho X-Purge-Key e o "
-"snippet VCL abaixo rejeita solicitações sem ele."
+msgid "Optional. When set, it is sent as the X-Purge-Key header and the VCL snippet below rejects requests without it."
+msgstr "Opcional. Quando definido, ele é enviado como cabeçalho X-Purge-Key e o snippet VCL abaixo rejeita solicitações sem ele."
 
 #: includes/ui/tabs/varnish.php:217
 msgid "Purge Varnish when posts, comments, menus or themes change"
 msgstr "Limpe o Varnish quando postagens, comentários, menus ou temas mudarem"
 
 #: includes/ui/tabs/varnish.php:222
-msgid ""
-"Overridden by the ICC_GG_SUPER_CACHE_VARNISH_AUTO_PURGE constant in wp-"
-"config.php."
-msgstr ""
-"Substituído pela constante ICC_GG_SUPER_CACHE_VARNISH_AUTO_PURGE em wp-"
-"config.php."
+msgid "Overridden by the ICC_GG_SUPER_CACHE_VARNISH_AUTO_PURGE constant in wp-config.php."
+msgstr "Substituído pela constante ICC_GG_SUPER_CACHE_VARNISH_AUTO_PURGE em wp-config.php."
 
 #: includes/ui/tabs/varnish.php:231
 msgid "Save Varnish Settings"
@@ -2803,56 +2430,375 @@ msgid "Varnish Cache Configuration"
 msgstr "Configuração de cache de verniz"
 
 #: includes/ui/tabs/varnish.php:249
-msgid ""
-"The plugin only sends purge requests; Varnish has to accept them. Add this "
-"to the vcl_recv subroutine of your VCL:"
-msgstr ""
-"O plugin envia apenas solicitações de limpeza; O verniz tem que aceitá-los. "
-"Adicione isto à sub-rotina vcl_recv da sua VCL:"
+msgid "The plugin only sends purge requests; Varnish has to accept them. Add this to the vcl_recv subroutine of your VCL:"
+msgstr "O plugin envia apenas solicitações de limpeza; O verniz tem que aceitá-los. Adicione isto à sub-rotina vcl_recv da sua VCL:"
 
 #: includes/ui/tabs/varnish.php:254
 msgid "Varnish Cache Exclusions"
 msgstr "Exclusões de cache de verniz"
 
 #: includes/ui/tabs/varnish.php:257
-msgid ""
-"Varnish answers before WordPress runs, so the URL exclusions on the Page "
-"Cache tab are not applied to it. Merge this into the same vcl_recv "
-"subroutine, before the lookups, so the excluded paths and logged in visitors "
-"always reach WordPress:"
-msgstr ""
-"O Varnish responde antes da execução do WordPress, para que as exclusões de "
-"URL na guia Cache de página não sejam aplicadas a ele. Mescle isso na mesma "
-"sub-rotina vcl_recv, antes das pesquisas, para que os caminhos excluídos e "
-"os visitantes logados sempre cheguem ao WordPress:"
+msgid "Varnish answers before WordPress runs, so the URL exclusions on the Page Cache tab are not applied to it. Merge this into the same vcl_recv subroutine, before the lookups, so the excluded paths and logged in visitors always reach WordPress:"
+msgstr "O Varnish responde antes da execução do WordPress, para que as exclusões de URL na guia Cache de página não sejam aplicadas a ele. Mescle isso na mesma sub-rotina vcl_recv, antes das pesquisas, para que os caminhos excluídos e os visitantes logados sempre cheguem ao WordPress:"
 
 #: includes/ui/tabs/varnish.php:263
-msgid ""
-"PURGE and BAN remove whatever Varnish stored; they do not respect the "
-"exclusion list either. The snippet above is generated from the saved "
-"exclusions, so update your VCL when you change them."
-msgstr ""
-"PURGE e BAN removem qualquer verniz armazenado; eles também não respeitam a "
-"lista de exclusão. O snippet acima é gerado a partir das exclusões salvas, "
-"portanto atualize sua VCL ao alterá-las."
+msgid "PURGE and BAN remove whatever Varnish stored; they do not respect the exclusion list either. The snippet above is generated from the saved exclusions, so update your VCL when you change them."
+msgstr "PURGE e BAN removem qualquer verniz armazenado; eles também não respeitam a lista de exclusão. O snippet acima é gerado a partir das exclusões salvas, portanto atualize sua VCL ao alterá-las."
 
 #: includes/ui/tabs/varnish.php:267
-msgid ""
-"The same values can be defined in wp-config.php with the "
-"ICC_GG_SUPER_CACHE_VARNISH_ENABLED, ICC_GG_SUPER_CACHE_VARNISH_HOST, "
-"ICC_GG_SUPER_CACHE_VARNISH_PORT, ICC_GG_SUPER_CACHE_VARNISH_KEY and "
-"ICC_GG_SUPER_CACHE_VARNISH_AUTO_PURGE constants."
-msgstr ""
-"Os mesmos valores podem ser definidos em wp-config.php com as constantes "
-"ICC_GG_SUPER_CACHE_VARNISH_ENABLED, ICC_GG_SUPER_CACHE_VARNISH_HOST, "
-"ICC_GG_SUPER_CACHE_VARNISH_PORT, ICC_GG_SUPER_CACHE_VARNISH_KEY e "
-"ICC_GG_SUPER_CACHE_VARNISH_AUTO_PURGE."
+msgid "The same values can be defined in wp-config.php with the ICC_GG_SUPER_CACHE_VARNISH_ENABLED, ICC_GG_SUPER_CACHE_VARNISH_HOST, ICC_GG_SUPER_CACHE_VARNISH_PORT, ICC_GG_SUPER_CACHE_VARNISH_KEY and ICC_GG_SUPER_CACHE_VARNISH_AUTO_PURGE constants."
+msgstr "Os mesmos valores podem ser definidos em wp-config.php com as constantes ICC_GG_SUPER_CACHE_VARNISH_ENABLED, ICC_GG_SUPER_CACHE_VARNISH_HOST, ICC_GG_SUPER_CACHE_VARNISH_PORT, ICC_GG_SUPER_CACHE_VARNISH_KEY e ICC_GG_SUPER_CACHE_VARNISH_AUTO_PURGE."
 
-#~ msgid ""
-#~ "ICC.gg WordPress Super Cache - Redis object cache, Varnish Cache and "
-#~ "nginx FastCGI page cache in one plugin. Enable, configure and purge each "
-#~ "layer independently."
-#~ msgstr ""
-#~ "ICC.gg WordPress Super Cache - Cache de objeto Redis, Varnish Cache e "
-#~ "cache de página nginx FastCGI em um plugin. Habilite, configure e limpe "
-#~ "cada camada de forma independente."
+#. Plugin URI of the plugin
+#: icc-gg-wordpress-super-cache.php
+msgid "https://github.com/ivancarlosti/wordpressiccsupercache"
+msgstr ""
+
+#. Description of the plugin
+#: icc-gg-wordpress-super-cache.php
+msgid "Redis object cache, Varnish Cache, AWS CloudFront and nginx FastCGI page caches in one plugin. Enable, configure and purge each layer independently."
+msgstr ""
+
+#. Author of the plugin
+#: icc-gg-wordpress-super-cache.php
+msgid "ivancarlosti"
+msgstr ""
+
+#. Author URI of the plugin
+#: icc-gg-wordpress-super-cache.php
+msgid "https://ivancarlos.com.br"
+msgstr ""
+
+#: includes/class-orphan-images.php:196
+msgid "The selected site does not exist on this network."
+msgstr ""
+
+#. translators: 1: Site name, 2: Site URL.
+#: includes/class-orphan-images.php:230
+#, php-format
+msgid "%1$s (%2$s)"
+msgstr ""
+
+#: includes/class-orphan-images.php:259
+#: includes/class-orphan-images.php:314
+msgid "Scan the uploads folder again before deleting files."
+msgstr ""
+
+#: includes/class-orphan-images.php:268
+msgid "That file is not part of the last scan. Scan the uploads folder again."
+msgstr ""
+
+#. translators: %s = Number of orphan images the scan may delete at once.
+#: includes/class-orphan-images.php:325
+#, php-format
+msgid "More than %s orphan images were found, so the bulk delete is disabled. Delete them in smaller batches and scan again."
+msgstr ""
+
+#: includes/class-orphan-images.php:394
+#: includes/class-orphan-images.php:554
+msgid "The uploads folder could not be read. Check the folder permissions."
+msgstr ""
+
+#: includes/class-orphan-images.php:507
+msgid "That file is registered in the media library and was kept."
+msgstr ""
+
+#: includes/class-orphan-images.php:514
+msgid "That file is still referenced by your content and was kept."
+msgstr ""
+
+#: includes/class-orphan-images.php:525
+msgid "The file could not be deleted. Check the file permissions."
+msgstr ""
+
+#: includes/class-orphan-images.php:545
+msgid "That path is outside the WordPress media folders."
+msgstr ""
+
+#: includes/class-orphan-images.php:563
+msgid "That file no longer exists."
+msgstr ""
+
+#: includes/class-orphan-images.php:573
+msgid "That file is outside the uploads folder."
+msgstr ""
+
+#: includes/class-plugin.php:266
+#: includes/ui/tabs/orphans.php:230
+msgid "Orphan Images"
+msgstr ""
+
+#. translators: 1: Number of orphan images, 2: Total size of the orphan images.
+#: includes/class-plugin.php:2931
+#, php-format
+msgid "Scan finished: %1$s orphan image (%2$s)."
+msgid_plural "Scan finished: %1$s orphan images (%2$s)."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s = Number of files left alone.
+#: includes/class-plugin.php:2948
+#: includes/ui/tabs/orphans.php:181
+#, php-format
+msgid "%s file is still referenced by your content and was left alone."
+msgid_plural "%s files are still referenced by your content and were left alone."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-plugin.php:2963
+msgid "The scan stopped early because it reached the time or file limit, so the list may be incomplete."
+msgstr ""
+
+#. translators: %s = Number of orphan images that may be listed at once.
+#: includes/class-plugin.php:2973
+#, php-format
+msgid "More than %s orphan images were found, so only the largest ones are listed and the bulk delete is disabled. Delete them in smaller batches."
+msgstr ""
+
+#. translators: 1: File path relative to the uploads folder, 2: File size.
+#: includes/class-plugin.php:3003
+#, php-format
+msgid "Deleted %1$s (%2$s)."
+msgstr ""
+
+#. translators: 1: Number of deleted orphan images, 2: Space freed.
+#: includes/class-plugin.php:3032
+#, php-format
+msgid "Deleted %1$s orphan image and freed %2$s."
+msgid_plural "Deleted %1$s orphan images and freed %2$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s = Number of files left alone.
+#: includes/class-plugin.php:3049
+#, php-format
+msgid "%s file was registered or referenced again and was left alone."
+msgid_plural "%s files were registered or referenced again and were left alone."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s = Number of files that could not be deleted.
+#: includes/class-plugin.php:3066
+#, php-format
+msgid "%s file could not be deleted. Check the file permissions."
+msgid_plural "%s files could not be deleted. Check the file permissions."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/ui/tabs/nginx.php:81
+msgid "The nginx FastCGI cache zone is unusable:"
+msgstr ""
+
+#: includes/ui/tabs/nginx.php:107
+msgid "Cache Zone Path:"
+msgstr ""
+
+#: includes/ui/tabs/nginx.php:110
+msgid "Not set"
+msgstr ""
+
+#: includes/ui/tabs/nginx.php:124
+msgid "Auto Purge:"
+msgstr ""
+
+#: includes/ui/tabs/nginx.php:142
+msgid "Cached Files:"
+msgstr ""
+
+#: includes/ui/tabs/nginx.php:147
+msgid "Cache Size:"
+msgstr ""
+
+#: includes/ui/tabs/nginx.php:165
+msgid "nginx FastCGI Cache"
+msgstr ""
+
+#: includes/ui/tabs/nginx.php:177
+msgid "Enable the nginx FastCGI cache integration"
+msgstr ""
+
+#: includes/ui/tabs/nginx.php:182
+msgid "Only one page cache backend can be enabled at a time: enabling nginx FastCGI requires disabling the local page cache and Varnish Cache first, or ticking \"Allow more than one page cache backend\" on the Page Cache tab."
+msgstr ""
+
+#: includes/ui/tabs/nginx.php:184
+msgid "nginx FastCGI can stay enabled together with the other page caches; visitors are answered by the layer closest to them."
+msgstr ""
+
+#: includes/ui/tabs/nginx.php:190
+msgid "Overridden by the ICC_GG_SUPER_CACHE_NGINX_ENABLED constant in wp-config.php."
+msgstr ""
+
+#: includes/ui/tabs/nginx.php:213
+msgid "Absolute path of the directory used by fastcgi_cache_path or proxy_cache_path."
+msgstr ""
+
+#: includes/ui/tabs/nginx.php:218
+msgid "Overridden by the ICC_GG_SUPER_CACHE_NGINX_PATH or NGINX_CACHE_PATH constant in wp-config.php."
+msgstr ""
+
+#: includes/ui/tabs/nginx.php:237
+msgid "Purge the cache zone when posts, comments, menus or themes change"
+msgstr ""
+
+#: includes/ui/tabs/nginx.php:242
+msgid "Overridden by the ICC_GG_SUPER_CACHE_NGINX_AUTO_PURGE constant in wp-config.php."
+msgstr ""
+
+#: includes/ui/tabs/nginx.php:251
+msgid "Save nginx FastCGI Settings"
+msgstr ""
+
+#: includes/ui/tabs/nginx.php:263
+msgid "nginx FastCGI Configuration"
+msgstr ""
+
+#: includes/ui/tabs/nginx.php:267
+msgid "The plugin only purges the cache zone; nginx itself has to be configured to store responses in it. A minimal FastCGI configuration looks like this:"
+msgstr ""
+
+#: includes/ui/tabs/nginx.php:273
+msgid "nginx answers before WordPress runs, so the URL exclusions on the Page Cache tab are not applied to a FastCGI cache. The example above repeats them with fastcgi_cache_bypass and fastcgi_no_cache; keep it in sync when you edit the exclusion list."
+msgstr ""
+
+#: includes/ui/tabs/nginx.php:277
+msgid "The plugin purges by deleting the files of the cache zone, so no extra PURGE endpoint or location block is required."
+msgstr ""
+
+#: includes/ui/tabs/nginx.php:281
+msgid "The same values can be defined in wp-config.php with the ICC_GG_SUPER_CACHE_NGINX_ENABLED, ICC_GG_SUPER_CACHE_NGINX_PATH and ICC_GG_SUPER_CACHE_NGINX_AUTO_PURGE constants."
+msgstr ""
+
+#: includes/ui/tabs/orphans.php:43
+msgid "Permanently delete this image? The file is removed from the server and this cannot be undone."
+msgstr ""
+
+#. translators: %s = Number of orphan images.
+#: includes/ui/tabs/orphans.php:46
+#, php-format
+msgid "Permanently delete %s orphan image? The file is removed from the server and this cannot be undone."
+msgid_plural "Permanently delete all %s orphan images? The files are removed from the server and this cannot be undone."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/ui/tabs/orphans.php:57
+msgid "Finds image files inside the uploads folder that no attachment points at: leftovers of deleted attachments, failed uploads and files copied in by hand. Files that the media library still knows about, files referenced by your content and everything outside the WordPress month folders are never listed."
+msgstr ""
+
+#: includes/ui/tabs/orphans.php:61
+msgid "Deletions are permanent: there is no trash for these files. Back up wp-content/uploads before cleaning a large list."
+msgstr ""
+
+#: includes/ui/tabs/orphans.php:68
+msgid "Every site of the network has its own uploads folder."
+msgstr ""
+
+#: includes/ui/tabs/orphans.php:69
+msgid "This screen runs in Network Admin, which has no uploads folder of its own, so the scan only looks at the site selected below (the main site by default). To clean another site, select it, run the scan again and review the new list: the files of the other sites are never touched. Repeat that for every site whose media you want to clean."
+msgstr ""
+
+#. translators: %s = Site name and URL.
+#: includes/ui/tabs/orphans.php:78
+#, php-format
+msgid "Currently scanning: %s"
+msgstr ""
+
+#: includes/ui/tabs/orphans.php:89
+msgid "Scan the Uploads Folder"
+msgstr ""
+
+#: includes/ui/tabs/orphans.php:99
+msgid "Site:"
+msgstr ""
+
+#: includes/ui/tabs/orphans.php:119
+msgid "Scan Again"
+msgstr ""
+
+#: includes/ui/tabs/orphans.php:119
+msgid "Scan Uploads Folder"
+msgstr ""
+
+#: includes/ui/tabs/orphans.php:131
+msgid "Run a scan to list the orphan images of this site."
+msgstr ""
+
+#: includes/ui/tabs/orphans.php:136
+#: includes/ui/tabs/orphans.php:144
+msgid "Last Scan"
+msgstr ""
+
+#: includes/ui/tabs/orphans.php:148
+msgid "Orphan Images:"
+msgstr ""
+
+#. translators: 1: Number of orphan images, 2: Total size of the orphan images.
+#: includes/ui/tabs/orphans.php:154
+#, php-format
+msgid "%1$s image (%2$s)"
+msgid_plural "%1$s images (%2$s)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/ui/tabs/orphans.php:169
+msgid "Files Inspected:"
+msgstr ""
+
+#: includes/ui/tabs/orphans.php:175
+msgid "Kept Because Referenced:"
+msgstr ""
+
+#: includes/ui/tabs/orphans.php:196
+msgid "Scanned:"
+msgstr ""
+
+#: includes/ui/tabs/orphans.php:225
+msgid "The scan stopped early because it reached the time or file limit, so the list may be incomplete. Run it again to continue with the remaining files."
+msgstr ""
+
+#: includes/ui/tabs/orphans.php:234
+msgid "No orphan images were found in the uploads folder of this site."
+msgstr ""
+
+#: includes/ui/tabs/orphans.php:242
+msgid "Too many orphan images for a single click."
+msgstr ""
+
+#. translators: 1: Number of orphan images found, 2: Number of images listed.
+#: includes/ui/tabs/orphans.php:247
+#, php-format
+msgid "%1$s orphan images were found. Only the %2$s largest are listed and \"Delete All\" is disabled, so one click cannot empty the whole uploads folder. Delete the listed files in smaller batches: the list fills up with the next largest files after every deletion, and scanning again rebuilds the full list."
+msgstr ""
+
+#: includes/ui/tabs/orphans.php:258
+#: includes/ui/tabs/orphans.php:273
+msgid "Delete All Orphan Images"
+msgstr ""
+
+#: includes/ui/tabs/orphans.php:261
+msgid "Unavailable while the scan holds more images than the limit."
+msgstr ""
+
+#: includes/ui/tabs/orphans.php:284
+msgid "Name"
+msgstr ""
+
+#: includes/ui/tabs/orphans.php:296
+msgid "Modified"
+msgstr ""
+
+#: includes/ui/tabs/orphans.php:300
+msgid "Action"
+msgstr ""
+
+#: includes/ui/tabs/orphans.php:350
+msgid "Delete"
+msgstr ""
+
+#: includes/ui/tabs/orphans.php:363
+msgid "Only the largest files of the scan are listed. Delete a few of them and scan again to continue with the rest."
+msgstr ""
+
+#: includes/ui/tabs/orphans.php:368
+msgid "Files that a theme or a plugin loads with a hardcoded URL cannot be recognized as used. Double check a file before deleting it when you are not sure where it comes from."
+msgstr ""

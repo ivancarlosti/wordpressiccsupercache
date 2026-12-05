@@ -99,6 +99,28 @@ Then, through `http://localhost:8080`:
 9. **Snippets** — with `/cart/` saved as an exclusion, the **Varnish Cache** tab must show
    `req.url ~ "…^/cart…"` and the **nginx FastCGI** tab an `if ($request_uri ~* "^/cart")` line.
 
+## Orphan images
+
+`tests/e2e/orphan-images-e2e.php` creates the fixtures, runs the scanner and checks the listing rules, the
+delete guards, the per-row and bulk deletions, the 100 file cap and the rendered tab:
+
+```bash
+docker compose -f docker/docker-compose.yml run --rm cli \
+  wp eval-file wp-content/plugins/icc-gg-wordpress-super-cache/tests/e2e/orphan-images-e2e.php
+
+# The same script checks the site selector after a conversion to multi site.
+docker compose -f docker/docker-compose.yml run --rm cli wp core multisite-convert
+docker compose -f docker/docker-compose.yml run --rm cli \
+  wp site create --slug=second --title=Second --email=second@example.com
+docker compose -f docker/docker-compose.yml run --rm cli \
+  wp eval-file wp-content/plugins/icc-gg-wordpress-super-cache/tests/e2e/orphan-images-e2e.php
+```
+
+In the browser, on the **Orphan Images** tab: run the scan, sort by name, size and modified date (a second
+click on the same header reverses the order), delete one file through its confirmation dialog, then delete
+the rest with **Delete All Orphan Images**. A file that a post content still mentions must never appear in
+the list, and above 100 orphans only the 100 largest must be rendered with the bulk delete disabled.
+
 ## Update checks
 
 The plugin proxies `api.github.com/repos/ivancarlosti/wordpressiccsupercache/releases/latest` into the

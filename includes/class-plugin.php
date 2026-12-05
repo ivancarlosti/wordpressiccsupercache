@@ -114,6 +114,7 @@ class ICC_GG_WordPress_Super_Cache_Plugin
 		ICC_GG_WordPress_Super_Cache_Varnish_Cache::instance();
 		ICC_GG_WordPress_Super_Cache_CloudFront_Cache::instance();
 		ICC_GG_WordPress_Super_Cache_Image_Optimizer::instance();
+		ICC_GG_WordPress_Super_Cache_Orphan_Images::instance();
 
 		$this->add_actions_and_filters();
 	}
@@ -258,6 +259,11 @@ class ICC_GG_WordPress_Super_Cache_Plugin
 		ICC_GG_WordPress_Super_Cache_UI::register_tab(
 			'images',
 			__( 'Optimize Images', 'icc-gg-wordpress-super-cache' )
+		);
+
+		ICC_GG_WordPress_Super_Cache_UI::register_tab(
+			'orphans',
+			__( 'Orphan Images', 'icc-gg-wordpress-super-cache' )
 		);
 
 		ICC_GG_WordPress_Super_Cache_UI::register_tab(
@@ -1627,6 +1633,12 @@ HTML;
 			return;
 		}
 
+		if ( isset( $_POST['icc_gg_wordpress_super_cache_orphans'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
+			$this->handle_orphan_images_request();
+
+			return;
+		}
+
 		if ( isset( $_GET['_wpnonce'], $_GET['action'] ) ) {
 			$action = sanitize_key( $_GET['action'] );
 			$nonce = sanitize_key( $_GET['_wpnonce'] );
@@ -2852,6 +2864,232 @@ HTML;
 		);
 
 		$this->redirect_with_messages( '#images' );
+	}
+
+	/**
+	 * Handles the scan, the per-row delete and the bulk delete of the Orphan
+	 * Images tab.
+	 *
+	 * @return void
+	 */
+	protected function handle_orphan_images_request()
+	{
+		check_admin_referer( 'icc_gg_wordpress_super_cache_orphans' );
+
+		if ( ! $this->current_user_can_manage_redis() ) {
+			return;
+		}
+
+		$orphans = ICC_GG_WordPress_Super_Cache_Orphan_Images::instance();
+		$task    = isset( $_POST['task'] ) ? sanitize_key( wp_unslash( $_POST['task'] ) ) : '';
+		$site    = $orphans->resolve_blog_id( isset( $_POST['icc_orphans_site'] ) ? (int) $_POST['icc_orphans_site'] : 0 );
+
+		if ( is_wp_error( $site ) ) {
+			$this->add_action_message( $site->get_error_message(), 'error', 'images_orphans' );
+			$this->redirect_with_messages( $this->orphan_images_fragment( 0 ) );
+		}
+
+		if ( 'scan' === $task ) {
+			$this->scan_orphan_images( $orphans, $site );
+		} elseif ( 'delete' === $task ) {
+			$this->delete_orphan_image( $orphans, $site );
+		} elseif ( 'delete_all' === $task ) {
+			$this->delete_all_orphan_images( $orphans, $site );
+		}
+
+		$this->redirect_with_messages( $this->orphan_images_fragment( $site ) );
+	}
+
+	/**
+	 * Scans the uploads folder of a site and queues the result messages.
+	 *
+	 * @param ICC_GG_WordPress_Super_Cache_Orphan_Images $orphans Orphan images service.
+	 * @param int                                        $site    Site to scan.
+	 * @return void
+	 */
+	protected function scan_orphan_images( $orphans, $site )
+	{
+		$scan = $orphans->scan( $site );
+
+		if ( is_wp_error( $scan ) ) {
+			$this->add_action_message( $scan->get_error_message(), 'error', 'images_orphans' );
+
+			return;
+		}
+
+		if ( '' !== $scan['error'] ) {
+			$this->add_action_message( $scan['error'], 'error', 'images_orphans' );
+
+			return;
+		}
+
+		$summary = $orphans->summarize( $scan['files'] );
+
+		$this->add_action_message(
+			sprintf(
+				/* translators: 1: Number of orphan images, 2: Total size of the orphan images. */
+				_n(
+					'Scan finished: %1$s orphan image (%2$s).',
+					'Scan finished: %1$s orphan images (%2$s).',
+					$summary['count'],
+					'icc-gg-wordpress-super-cache'
+				),
+				number_format_i18n( $summary['count'] ),
+				size_format( $summary['bytes'], 2 )
+			),
+			'updated',
+			'images_orphans'
+		);
+
+		if ( $scan['skipped'] > 0 ) {
+			$this->add_action_message(
+				sprintf(
+					/* translators: %s = Number of files left alone. */
+					_n(
+						'%s file is still referenced by your content and was left alone.',
+						'%s files are still referenced by your content and were left alone.',
+						(int) $scan['skipped'],
+						'icc-gg-wordpress-super-cache'
+					),
+					number_format_i18n( (int) $scan['skipped'] )
+				),
+				'updated',
+				'images_orphans'
+			);
+		}
+
+		if ( ! empty( $scan['truncated'] ) ) {
+			$this->add_action_message(
+				__( 'The scan stopped early because it reached the time or file limit, so the list may be incomplete.', 'icc-gg-wordpress-super-cache' ),
+				'error',
+				'images_orphans'
+			);
+		}
+
+		if ( $summary['count'] > ICC_GG_WordPress_Super_Cache_Orphan_Images::BULK_LIMIT ) {
+			$this->add_action_message(
+				sprintf(
+					/* translators: %s = Number of orphan images that may be listed at once. */
+					__( 'More than %s orphan images were found, so only the largest ones are listed and the bulk delete is disabled. Delete them in smaller batches.', 'icc-gg-wordpress-super-cache' ),
+					number_format_i18n( ICC_GG_WordPress_Super_Cache_Orphan_Images::BULK_LIMIT )
+				),
+				'error',
+				'images_orphans'
+			);
+		}
+	}
+
+	/**
+	 * Deletes one orphan image of the last scan and queues the result message.
+	 *
+	 * @param ICC_GG_WordPress_Super_Cache_Orphan_Images $orphans Orphan images service.
+	 * @param int                                        $site    Site the scan belongs to.
+	 * @return void
+	 */
+	protected function delete_orphan_image( $orphans, $site )
+	{
+		$file   = isset( $_POST['file'] ) ? sanitize_text_field( wp_unslash( $_POST['file'] ) ) : '';
+		$result = $orphans->delete_one( $site, $file );
+
+		if ( is_wp_error( $result ) ) {
+			$this->add_action_message( $result->get_error_message(), 'error', 'images_orphans' );
+
+			return;
+		}
+
+		$this->add_action_message(
+			sprintf(
+				/* translators: 1: File path relative to the uploads folder, 2: File size. */
+				__( 'Deleted %1$s (%2$s).', 'icc-gg-wordpress-super-cache' ),
+				$result['file'],
+				size_format( $result['bytes'], 2 )
+			),
+			'updated',
+			'images_orphans'
+		);
+	}
+
+	/**
+	 * Deletes every orphan image of the last scan and queues the result messages.
+	 *
+	 * @param ICC_GG_WordPress_Super_Cache_Orphan_Images $orphans Orphan images service.
+	 * @param int                                        $site    Site the scan belongs to.
+	 * @return void
+	 */
+	protected function delete_all_orphan_images( $orphans, $site )
+	{
+		$result = $orphans->delete_all( $site );
+
+		if ( is_wp_error( $result ) ) {
+			$this->add_action_message( $result->get_error_message(), 'error', 'images_orphans' );
+
+			return;
+		}
+
+		$this->add_action_message(
+			sprintf(
+				/* translators: 1: Number of deleted orphan images, 2: Space freed. */
+				_n(
+					'Deleted %1$s orphan image and freed %2$s.',
+					'Deleted %1$s orphan images and freed %2$s.',
+					$result['deleted'],
+					'icc-gg-wordpress-super-cache'
+				),
+				number_format_i18n( $result['deleted'] ),
+				size_format( $result['bytes'], 2 )
+			),
+			'updated',
+			'images_orphans'
+		);
+
+		if ( $result['kept'] > 0 ) {
+			$this->add_action_message(
+				sprintf(
+					/* translators: %s = Number of files left alone. */
+					_n(
+						'%s file was registered or referenced again and was left alone.',
+						'%s files were registered or referenced again and were left alone.',
+						(int) $result['kept'],
+						'icc-gg-wordpress-super-cache'
+					),
+					number_format_i18n( (int) $result['kept'] )
+				),
+				'updated',
+				'images_orphans'
+			);
+		}
+
+		if ( $result['failed'] > 0 ) {
+			$this->add_action_message(
+				sprintf(
+					/* translators: %s = Number of files that could not be deleted. */
+					_n(
+						'%s file could not be deleted. Check the file permissions.',
+						'%s files could not be deleted. Check the file permissions.',
+						(int) $result['failed'],
+						'icc-gg-wordpress-super-cache'
+					),
+					number_format_i18n( (int) $result['failed'] )
+				),
+				'error',
+				'images_orphans'
+			);
+		}
+	}
+
+	/**
+	 * URL fragment that reopens the Orphan Images tab of a site.
+	 *
+	 * @param int $site Site the fragment points at.
+	 * @return string
+	 */
+	protected function orphan_images_fragment( $site )
+	{
+		if ( ! is_multisite() || (int) $site <= 0 ) {
+			return '#orphans';
+		}
+
+		return '&icc_orphans_site=' . (int) $site . '#orphans';
 	}
 
 	/**

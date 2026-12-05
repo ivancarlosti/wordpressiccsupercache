@@ -197,3 +197,64 @@
     margin-left: 0;
     font-variant-numeric: tabular-nums;
 }
+
+#icc-gg-wordpress-super-cache .icc-gg-wordpress-super-cache-orphans {
+    margin-top: 1.5em;
+}
+
+#icc-gg-wordpress-super-cache .icc-gg-wordpress-super-cache-orphans th {
+    font-weight: 600;
+}
+
+#icc-gg-wordpress-super-cache .icc-gg-wordpress-super-cache-orphans .icc-gg-wordpress-super-cache-orphans-sort {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    text-align: inherit;
+    cursor: pointer;
+}
+
+#icc-gg-wordpress-super-cache .icc-gg-wordpress-super-cache-orphans .icc-gg-wordpress-super-cache-orphans-sort:hover,
+#icc-gg-wordpress-super-cache .icc-gg-wordpress-super-cache-orphans .icc-gg-wordpress-super-cache-orphans-sort:focus {
+    color: var(--wp-admin-theme-color, #2271b1);
+}
+
+#icc-gg-wordpress-super-cache .icc-gg-wordpress-super-cache-orphans .icc-gg-wordpress-super-cache-orphans-arrow {
+    display: inline-block;
+    width: 0;
+    height: 0;
+    border-right: 4px solid transparent;
+    border-left: 4px solid transparent;
+    opacity: 0;
+}
+
+#icc-gg-wordpress-super-cache .icc-gg-wordpress-super-cache-orphans .icc-gg-wordpress-super-cache-orphans-sorted-asc .icc-gg-wordpress-super-cache-orphans-arrow {
+    border-bottom: 5px solid currentColor;
+    opacity: 1;
+}
+
+#icc-gg-wordpress-super-cache .icc-gg-wordpress-super-cache-orphans .icc-gg-wordpress-super-cache-orphans-sorted-desc .icc-gg-wordpress-super-cache-orphans-arrow {
+    border-top: 5px solid currentColor;
+    opacity: 1;
+}
+
+#icc-gg-wordpress-super-cache .icc-gg-wordpress-super-cache-orphans .icc-gg-wordpress-super-cache-orphans-number {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+#icc-gg-wordpress-super-cache .icc-gg-wordpress-super-cache-orphans td form {
+    margin: 0;
+}
+
+#icc-gg-wordpress-super-cache .icc-gg-wordpress-super-cache-orphans td code {
+    background: none;
+    padding: 0;
+    color: #646970;
+    font-size: 12px;
+}

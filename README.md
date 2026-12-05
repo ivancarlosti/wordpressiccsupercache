@@ -32,6 +32,7 @@ A WordPress plugin that provides a persistent object cache backend powered by Re
 - **nginx FastCGI Page Cache** — Purge a FastCGI, Proxy or uWSGI cache zone automatically or manually, with an nginx snippet generated from your exclusions
 - **One Page Cache by Default** — The local, Varnish Cache, CloudFront and nginx FastCGI backends are mutually exclusive unless you tick **Allow more than one page cache backend**, so a page is never cached twice by accident
 - **Image Optimizer** — Compress the media library, cap image dimensions and file size, and store new uploads as WebP; formats are detected at runtime
+- **Orphan Images Scanner** — List the image files left in the uploads folder without an attachment, sort them by name, size or date, and delete them one by one or in one confirmed click
 - **Metrics Dashboard** — Track hit ratio, hits, misses, cache size, calls and response time with charts
 - **Diagnostics** — Inspect the Redis server, client, connection and key configuration
 - **Dashboard Widget** — View cache performance directly from the WordPress dashboard
@@ -399,6 +400,17 @@ keeps a backup of every original in `wp-content/icc-gg-image-backups` and can st
 as WebP. Formats are discovered at runtime with `wp_image_editor_supports()`, so a server without WebP or
 AVIF support simply does not offer them. See [docs/image-optimizer.md](docs/image-optimizer.md) and the
 [screenshot](#screenshots) of a half optimized library.
+
+## Orphan Images
+
+The **Orphan Images** tab goes the other way: it walks the uploads folder of a site and lists the image
+files that no attachment points at — the leftovers of deleted attachments, failed uploads and files
+copied in by hand. The list can be sorted by name, size or date and deleted one file at a time or all at
+once, each with its own confirmation dialog. Every deletion is validated again on the server: the path
+must stay inside the uploads folder, the file must still be unregistered and its name must not appear in
+the content tables. On multisite the tab scans one site at a time from a site selector, and once more
+than 100 orphans are found only the 100 largest are listed and the bulk delete is disabled. See
+[docs/orphan-images.md](docs/orphan-images.md).
 
 ## WP-CLI
 

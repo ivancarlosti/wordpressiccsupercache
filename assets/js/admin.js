@@ -412,6 +412,90 @@
         } );
     };
 
+    var setup_orphan_images_table = function () {
+        var $page = $( '#icc-gg-wordpress-super-cache' );
+
+        // Destructive forms ask before they submit.
+        $page.on( 'submit.icc-gg-wordpress-super-cache', 'form[data-confirm]', function ( event ) {
+            var message = $( this ).attr( 'data-confirm' );
+
+            if ( message && ! root.confirm( message ) ) {
+                event.preventDefault();
+            }
+        } );
+
+        var $table = $page.find( '.icc-gg-wordpress-super-cache-orphans' );
+
+        if ( ! $table.length ) {
+            return;
+        }
+
+        var $body = $table.find( 'tbody' );
+        var $buttons = $table.find( '.icc-gg-wordpress-super-cache-orphans-sort' );
+        var active = '';
+        var order = '';
+
+        var compare = function ( a, b, key ) {
+            if ( 'name' === key ) {
+                return String( a.getAttribute( 'data-name' ) || '' )
+                    .toLowerCase()
+                    .localeCompare( String( b.getAttribute( 'data-name' ) || '' ).toLowerCase() );
+            }
+
+            return ( parseInt( a.getAttribute( 'data-' + key ), 10 ) || 0 ) -
+                ( parseInt( b.getAttribute( 'data-' + key ), 10 ) || 0 );
+        };
+
+        var sort = function ( key, direction ) {
+            var entries = $.map( $body.children( 'tr' ).get(), function ( row, index ) {
+                return { row: row, index: index };
+            } );
+
+            entries.sort( function ( a, b ) {
+                var result = compare( a.row, b.row, key );
+
+                if ( 0 === result ) {
+                    return a.index - b.index;
+                }
+
+                return 'asc' === direction ? result : -result;
+            } );
+
+            $.each( entries, function ( index, entry ) {
+                $body.append( entry.row );
+            } );
+        };
+
+        $buttons.on( 'click.icc-gg-wordpress-super-cache', function () {
+            var $button = $( this );
+            var key = String( $button.attr( 'data-sort' ) );
+            var direction;
+
+            if ( active === key ) {
+                direction = 'asc' === order ? 'desc' : 'asc';
+            } else {
+                direction = 'desc' === String( $button.attr( 'data-default' ) ) ? 'desc' : 'asc';
+            }
+
+            active = key;
+            order = direction;
+
+            $buttons.each( function () {
+                $( this )
+                    .closest( 'th' )
+                    .removeClass( 'icc-gg-wordpress-super-cache-orphans-sorted-asc icc-gg-wordpress-super-cache-orphans-sorted-desc' )
+                    .attr( 'aria-sort', 'none' );
+            } );
+
+            $button
+                .closest( 'th' )
+                .addClass( 'icc-gg-wordpress-super-cache-orphans-sorted-' + direction )
+                .attr( 'aria-sort', 'asc' === direction ? 'ascending' : 'descending' );
+
+            sort( key, direction );
+        } );
+    };
+
     // executed on page load
     $(function () {
         var $tabs = $( '#icc-gg-wordpress-super-cache .nav-tab-wrapper' );
@@ -462,6 +546,7 @@
         $( window ).on( 'hashchange', show_current_tab );
 
         setup_image_optimizer();
+        setup_orphan_images_table();
 
         if ( $( '#widget-redis-stats' ).length ) {
             icc_gg_wordpress_super_cache.metrics.computed = compute_metrics( root.icc_gg_wordpress_super_cache_metrics );
