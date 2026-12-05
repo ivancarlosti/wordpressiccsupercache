@@ -1,3 +1,10 @@
+## [3.7.1](https://github.com/ivancarlosti/wordpressiccsupercache/compare/v3.7.0...v3.7.1) (2026-12-05)
+
+
+### Bug Fixes
+
+* **i18n:** translate the Orphan Images strings in every catalog ([3e3f53a](https://github.com/ivancarlosti/wordpressiccsupercache/commit/3e3f53a823e8c90b0e975a17bc28e6f9265855e6))
+
 # [3.7.0](https://github.com/ivancarlosti/wordpressiccsupercache/compare/v3.6.1...v3.7.0) (2026-12-05)
 
 
