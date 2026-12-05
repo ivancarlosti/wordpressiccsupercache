@@ -36,9 +36,25 @@ class ICC_GG_WordPress_Super_Cache_Plugin
 	/**
 	 * Settings page slug
 	 *
+	 * Screen id of the settings page. On multisite it ends with `-network`,
+	 * like every other network admin screen.
+	 *
 	 * @var string $screen
 	 */
 	private $screen = '';
+
+	/**
+	 * Settings page hook suffix
+	 *
+	 * Hook fired by `add_submenu_page()` for the settings page, which is the
+	 * same on single site and on network admin, because the parent menu file
+	 * is mapped to the `settings` prefix in both cases. It must not be
+	 * replaced by `$screen`: the `-network` suffix belongs to screen ids
+	 * only, so hooks built from it never run under network admin.
+	 *
+	 * @var string $page_hook
+	 */
+	private $page_hook = 'settings_page_icc-gg-wordpress-super-cache';
 
 	/**
 	 * Allowed setting page actions
@@ -70,6 +86,18 @@ class ICC_GG_WordPress_Super_Cache_Plugin
 		'purge-cloudfront-urls',
 		'reset-image-optimizer',
 	];
+
+	/**
+	 * Settings messages of this plugin waiting to be printed on its page
+	 *
+	 * They are taken out of the Settings API storage by
+	 * `capture_admin_notices()` before the admin header is printed, because
+	 * `wp-admin/admin-header.php` prints every pending settings error through
+	 * `wp-admin/options-head.php` on pages under "Settings".
+	 *
+	 * @var array[] $settings_notices
+	 */
+	private $settings_notices = [];
 
 	/**
 	 * Plugin instance property
@@ -148,7 +176,10 @@ class ICC_GG_WordPress_Super_Cache_Plugin
 
 		add_action( 'admin_bar_menu', [ $this, 'render_admin_bar' ], 998 );
 
-		add_action( sprintf( 'load-%s', $this->screen ), [ $this, 'do_admin_actions' ] );
+		add_action( sprintf( 'load-%s', $this->page_hook ), [ $this, 'do_admin_actions' ] );
+
+		// After do_admin_actions(), which ends every POST request with a redirect.
+		add_action( sprintf( 'load-%s', $this->page_hook ), [ $this, 'capture_admin_notices' ], 20 );
 
 		add_action( 'wp_dashboard_setup', [ $this, 'setup_dashboard_widget' ] );
 		add_action( 'wp_network_dashboard_setup', [ $this, 'setup_dashboard_widget' ] );
@@ -273,6 +304,75 @@ class ICC_GG_WordPress_Super_Cache_Plugin
 
 		// Show the admin page.
 		require_once ICC_GG_WORDPRESS_SUPER_CACHE_PLUGIN_PATH . '/includes/ui/settings.php';
+	}
+
+	/**
+	 * Collects the settings messages of this plugin before the admin header runs
+	 *
+	 * `wp-admin/admin-header.php` includes `wp-admin/options-head.php` for every
+	 * page whose `$parent_file` is `options-general.php`, and that file calls
+	 * `settings_errors()`. On a single site install the messages stored by
+	 * `redirect_with_messages()` were therefore printed once there and once more
+	 * by `includes/ui/settings.php`, so every notice of this plugin showed up
+	 * twice on the settings page.
+	 *
+	 * Taking the messages of this plugin out of the Settings API storage before
+	 * the header is printed leaves a single copy of each notice, in the same
+	 * place, on single site and network admin installs alike. Messages of
+	 * WordPress and of other plugins are left untouched.
+	 *
+	 * @return void
+	 */
+	public function capture_admin_notices()
+	{
+		global $wp_settings_errors;
+
+		$this->settings_notices = [];
+
+		$settings_errors = get_settings_errors();
+
+		if ( empty( $settings_errors ) ) {
+			return;
+		}
+
+		$foreign_errors = [];
+
+		foreach ( $settings_errors as $settings_error ) {
+			if ( 'icc-gg-wordpress-super-cache' === $settings_error['setting'] ) {
+				$this->settings_notices[] = $settings_error;
+
+				continue;
+			}
+
+			$foreign_errors[] = $settings_error;
+		}
+
+		$wp_settings_errors = $foreign_errors;
+	}
+
+	/**
+	 * Prints the settings messages collected by `capture_admin_notices()`
+	 *
+	 * The markup mirrors the one of `settings_errors()`, so the notices keep the
+	 * WordPress look, their dismiss button and their accessible role.
+	 *
+	 * @return void
+	 */
+	public function render_admin_notices()
+	{
+		foreach ( $this->settings_notices as $settings_notice ) {
+			$type = isset( $settings_notice['type'] ) ? $settings_notice['type'] : 'error';
+			$type = 'updated' === $type ? 'success' : $type;
+			$type = in_array( $type, [ 'error', 'success', 'warning', 'info' ], true ) ? 'notice-' . $type : $type;
+			$code = isset( $settings_notice['code'] ) ? $settings_notice['code'] : 'icc_gg_action';
+
+			printf(
+				'<div id="%1$s" class="notice %2$s settings-error is-dismissible"><p><strong>%3$s</strong></p></div>',
+				esc_attr( 'setting-error-' . $code ),
+				esc_attr( $type ),
+				wp_kses_post( $settings_notice['message'] )
+			);
+		}
 	}
 
 	/**

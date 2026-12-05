@@ -23,7 +23,7 @@ $icc_page_cache_conflict = count( $icc_page_cache_enabled ) > 1 && $icc_page_cac
 		<?php esc_html_e( 'ICC.gg WordPress Super Cache', 'icc-gg-wordpress-super-cache' ); ?>
 	</h1>
 
-	<?php settings_errors(); ?>
+	<?php $this->render_admin_notices(); ?>
 
 	<?php if ( $icc_page_cache_conflict ) : ?>
 		<div class="notice notice-warning">

@@ -121,7 +121,25 @@ click on the same header reverses the order), delete one file through its confir
 the rest with **Delete All Orphan Images**. A file that a post content still mentions must never appear in
 the list, and above 100 orphans only the 100 largest must be rendered with the bulk delete disabled.
 
-## Update checks
+## Admin notices
+
+`tests/e2e/admin-notices-e2e.php` guards the duplicated notice regression: it checks that the page hook is
+`load-settings_page_icc-gg-wordpress-super-cache` (the `-network` suffix belongs to screen ids only, so
+network admin uses the same hook), that the plugin prints its own `settings_errors()` messages exactly once,
+that the messages of other plugins stay in the Settings API storage for core to print, that the markup keeps
+`id="setting-error-{code}"` plus the `notice notice-{type} settings-error is-dismissible` classes, that the
+HTML of a message survives, that the order is kept and that the `settings_errors` transient is consumed so a
+reload does not repeat the message:
+
+```bash
+docker compose -f docker/docker-compose.yml run --rm cli \
+  wp eval-file wp-content/plugins/icc-gg-wordpress-super-cache/tests/e2e/admin-notices-e2e.php
+```
+
+The transient is read only when the request carries `settings-updated`, so check the browser flow by
+running a scan on the **Orphan Images** tab and reloading once: the *Scan finished* notice must appear once
+after the redirect and not again on the reload, on both the single site and the network admin page.
+
 
 The plugin proxies `api.github.com/repos/ivancarlosti/wordpressiccsupercache/releases/latest` into the
 `update_plugins` transient. Force a check without waiting for the 12 hour cache:
