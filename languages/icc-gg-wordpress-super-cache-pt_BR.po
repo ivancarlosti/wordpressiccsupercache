@@ -8,7 +8,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-12-02 20:23-0300\n"
-"PO-Revision-Date: 2026-11-19 00:00+0000\n"
+"PO-Revision-Date: 2026-12-05 00:00+0000\n"
 "Language: pt_BR\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: ICC.gg translation helper\n"
@@ -2471,70 +2471,70 @@ msgstr ""
 
 #: includes/class-orphan-images.php:196
 msgid "The selected site does not exist on this network."
-msgstr ""
+msgstr "O site selecionado não existe nesta rede."
 
 #. translators: 1: Site name, 2: Site URL.
 #: includes/class-orphan-images.php:230
 #, php-format
 msgid "%1$s (%2$s)"
-msgstr ""
+msgstr "%1$s (%2$s)"
 
 #: includes/class-orphan-images.php:259
 #: includes/class-orphan-images.php:314
 msgid "Scan the uploads folder again before deleting files."
-msgstr ""
+msgstr "Verifique a pasta de uploads novamente antes de excluir arquivos."
 
 #: includes/class-orphan-images.php:268
 msgid "That file is not part of the last scan. Scan the uploads folder again."
-msgstr ""
+msgstr "Esse arquivo não faz parte da última verificação. Verifique a pasta de uploads novamente."
 
 #. translators: %s = Number of orphan images the scan may delete at once.
 #: includes/class-orphan-images.php:325
 #, php-format
 msgid "More than %s orphan images were found, so the bulk delete is disabled. Delete them in smaller batches and scan again."
-msgstr ""
+msgstr "Mais de %s imagens órfãs foram encontradas, então a exclusão em massa está desativada. Exclua-as em lotes menores e verifique novamente."
 
 #: includes/class-orphan-images.php:394
 #: includes/class-orphan-images.php:554
 msgid "The uploads folder could not be read. Check the folder permissions."
-msgstr ""
+msgstr "Não foi possível ler a pasta de uploads. Verifique as permissões da pasta."
 
 #: includes/class-orphan-images.php:507
 msgid "That file is registered in the media library and was kept."
-msgstr ""
+msgstr "Esse arquivo está registrado na biblioteca de mídia e foi mantido."
 
 #: includes/class-orphan-images.php:514
 msgid "That file is still referenced by your content and was kept."
-msgstr ""
+msgstr "Esse arquivo ainda é referenciado pelo seu conteúdo e foi mantido."
 
 #: includes/class-orphan-images.php:525
 msgid "The file could not be deleted. Check the file permissions."
-msgstr ""
+msgstr "Não foi possível excluir o arquivo. Verifique as permissões do arquivo."
 
 #: includes/class-orphan-images.php:545
 msgid "That path is outside the WordPress media folders."
-msgstr ""
+msgstr "Esse caminho está fora das pastas de mídia do WordPress."
 
 #: includes/class-orphan-images.php:563
 msgid "That file no longer exists."
-msgstr ""
+msgstr "Esse arquivo não existe mais."
 
 #: includes/class-orphan-images.php:573
 msgid "That file is outside the uploads folder."
-msgstr ""
+msgstr "Esse arquivo está fora da pasta de uploads."
 
 #: includes/class-plugin.php:266
 #: includes/ui/tabs/orphans.php:230
 msgid "Orphan Images"
-msgstr ""
+msgstr "Imagens órfãs"
 
 #. translators: 1: Number of orphan images, 2: Total size of the orphan images.
 #: includes/class-plugin.php:2931
 #, php-format
 msgid "Scan finished: %1$s orphan image (%2$s)."
 msgid_plural "Scan finished: %1$s orphan images (%2$s)."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Verificação concluída: %1$s imagem órfã (%2$s)."
+msgstr[1] "Verificação concluída: %1$s imagens órfãs (%2$s)."
 
 #. translators: %s = Number of files left alone.
 #: includes/class-plugin.php:2948
@@ -2542,48 +2542,48 @@ msgstr[1] ""
 #, php-format
 msgid "%s file is still referenced by your content and was left alone."
 msgid_plural "%s files are still referenced by your content and were left alone."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%s arquivo ainda é referenciado pelo seu conteúdo e foi mantido."
+msgstr[1] "%s arquivos ainda são referenciados pelo seu conteúdo e foram mantidos."
 
 #: includes/class-plugin.php:2963
 msgid "The scan stopped early because it reached the time or file limit, so the list may be incomplete."
-msgstr ""
+msgstr "A verificação parou antes do fim porque atingiu o limite de tempo ou de arquivos, então a lista pode estar incompleta."
 
 #. translators: %s = Number of orphan images that may be listed at once.
 #: includes/class-plugin.php:2973
 #, php-format
 msgid "More than %s orphan images were found, so only the largest ones are listed and the bulk delete is disabled. Delete them in smaller batches."
-msgstr ""
+msgstr "Mais de %s imagens órfãs foram encontradas, então apenas as maiores são listadas e a exclusão em massa está desativada. Exclua-as em lotes menores."
 
 #. translators: 1: File path relative to the uploads folder, 2: File size.
 #: includes/class-plugin.php:3003
 #, php-format
 msgid "Deleted %1$s (%2$s)."
-msgstr ""
+msgstr "%1$s excluído (%2$s)."
 
 #. translators: 1: Number of deleted orphan images, 2: Space freed.
 #: includes/class-plugin.php:3032
 #, php-format
 msgid "Deleted %1$s orphan image and freed %2$s."
 msgid_plural "Deleted %1$s orphan images and freed %2$s."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1$s imagem órfã excluída e %2$s liberados."
+msgstr[1] "%1$s imagens órfãs excluídas e %2$s liberados."
 
 #. translators: %s = Number of files left alone.
 #: includes/class-plugin.php:3049
 #, php-format
 msgid "%s file was registered or referenced again and was left alone."
 msgid_plural "%s files were registered or referenced again and were left alone."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%s arquivo foi registrado ou referenciado novamente e foi mantido."
+msgstr[1] "%s arquivos foram registrados ou referenciados novamente e foram mantidos."
 
 #. translators: %s = Number of files that could not be deleted.
 #: includes/class-plugin.php:3066
 #, php-format
 msgid "%s file could not be deleted. Check the file permissions."
 msgid_plural "%s files could not be deleted. Check the file permissions."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%s arquivo não pôde ser excluído. Verifique as permissões do arquivo."
+msgstr[1] "%s arquivos não puderam ser excluídos. Verifique as permissões dos arquivos."
 
 #: includes/ui/tabs/nginx.php:81
 msgid "The nginx FastCGI cache zone is unusable:"
@@ -2671,134 +2671,134 @@ msgstr ""
 
 #: includes/ui/tabs/orphans.php:43
 msgid "Permanently delete this image? The file is removed from the server and this cannot be undone."
-msgstr ""
+msgstr "Excluir esta imagem permanentemente? O arquivo será removido do servidor e isso não pode ser desfeito."
 
 #. translators: %s = Number of orphan images.
 #: includes/ui/tabs/orphans.php:46
 #, php-format
 msgid "Permanently delete %s orphan image? The file is removed from the server and this cannot be undone."
 msgid_plural "Permanently delete all %s orphan images? The files are removed from the server and this cannot be undone."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Excluir %s imagem órfã permanentemente? O arquivo será removido do servidor e isso não pode ser desfeito."
+msgstr[1] "Excluir todas as %s imagens órfãs permanentemente? Os arquivos serão removidos do servidor e isso não pode ser desfeito."
 
 #: includes/ui/tabs/orphans.php:57
 msgid "Finds image files inside the uploads folder that no attachment points at: leftovers of deleted attachments, failed uploads and files copied in by hand. Files that the media library still knows about, files referenced by your content and everything outside the WordPress month folders are never listed."
-msgstr ""
+msgstr "Encontra arquivos de imagem dentro da pasta de uploads para os quais nenhum anexo aponta: restos de anexos excluídos, uploads que falharam e arquivos copiados manualmente. Arquivos que a biblioteca de mídia ainda conhece, arquivos referenciados pelo seu conteúdo e tudo o que está fora das pastas mensais do WordPress nunca são listados."
 
 #: includes/ui/tabs/orphans.php:61
 msgid "Deletions are permanent: there is no trash for these files. Back up wp-content/uploads before cleaning a large list."
-msgstr ""
+msgstr "As exclusões são permanentes: não há lixeira para esses arquivos. Faça backup de wp-content/uploads antes de limpar uma lista grande."
 
 #: includes/ui/tabs/orphans.php:68
 msgid "Every site of the network has its own uploads folder."
-msgstr ""
+msgstr "Cada site da rede tem sua própria pasta de uploads."
 
 #: includes/ui/tabs/orphans.php:69
 msgid "This screen runs in Network Admin, which has no uploads folder of its own, so the scan only looks at the site selected below (the main site by default). To clean another site, select it, run the scan again and review the new list: the files of the other sites are never touched. Repeat that for every site whose media you want to clean."
-msgstr ""
+msgstr "Esta tela é executada na administração da rede, que não tem uma pasta de uploads própria, então a verificação considera apenas o site selecionado abaixo (o site principal por padrão). Para limpar outro site, selecione-o, execute a verificação novamente e revise a nova lista: os arquivos dos outros sites nunca são tocados. Repita isso para cada site cuja mídia você queira limpar."
 
 #. translators: %s = Site name and URL.
 #: includes/ui/tabs/orphans.php:78
 #, php-format
 msgid "Currently scanning: %s"
-msgstr ""
+msgstr "Verificando no momento: %s"
 
 #: includes/ui/tabs/orphans.php:89
 msgid "Scan the Uploads Folder"
-msgstr ""
+msgstr "Verificar a pasta de uploads"
 
 #: includes/ui/tabs/orphans.php:99
 msgid "Site:"
-msgstr ""
+msgstr "Site:"
 
 #: includes/ui/tabs/orphans.php:119
 msgid "Scan Again"
-msgstr ""
+msgstr "Verificar novamente"
 
 #: includes/ui/tabs/orphans.php:119
 msgid "Scan Uploads Folder"
-msgstr ""
+msgstr "Verificar a pasta de uploads"
 
 #: includes/ui/tabs/orphans.php:131
 msgid "Run a scan to list the orphan images of this site."
-msgstr ""
+msgstr "Execute uma verificação para listar as imagens órfãs deste site."
 
 #: includes/ui/tabs/orphans.php:136
 #: includes/ui/tabs/orphans.php:144
 msgid "Last Scan"
-msgstr ""
+msgstr "Última verificação"
 
 #: includes/ui/tabs/orphans.php:148
 msgid "Orphan Images:"
-msgstr ""
+msgstr "Imagens órfãs:"
 
 #. translators: 1: Number of orphan images, 2: Total size of the orphan images.
 #: includes/ui/tabs/orphans.php:154
 #, php-format
 msgid "%1$s image (%2$s)"
 msgid_plural "%1$s images (%2$s)"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1$s imagem (%2$s)"
+msgstr[1] "%1$s imagens (%2$s)"
 
 #: includes/ui/tabs/orphans.php:169
 msgid "Files Inspected:"
-msgstr ""
+msgstr "Arquivos inspecionados:"
 
 #: includes/ui/tabs/orphans.php:175
 msgid "Kept Because Referenced:"
-msgstr ""
+msgstr "Mantidos por estarem referenciados:"
 
 #: includes/ui/tabs/orphans.php:196
 msgid "Scanned:"
-msgstr ""
+msgstr "Verificado:"
 
 #: includes/ui/tabs/orphans.php:225
 msgid "The scan stopped early because it reached the time or file limit, so the list may be incomplete. Run it again to continue with the remaining files."
-msgstr ""
+msgstr "A verificação parou antes do fim porque atingiu o limite de tempo ou de arquivos, então a lista pode estar incompleta. Execute-a novamente para continuar com os arquivos restantes."
 
 #: includes/ui/tabs/orphans.php:234
 msgid "No orphan images were found in the uploads folder of this site."
-msgstr ""
+msgstr "Nenhuma imagem órfã foi encontrada na pasta de uploads deste site."
 
 #: includes/ui/tabs/orphans.php:242
 msgid "Too many orphan images for a single click."
-msgstr ""
+msgstr "Imagens órfãs demais para um único clique."
 
 #. translators: 1: Number of orphan images found, 2: Number of images listed.
 #: includes/ui/tabs/orphans.php:247
 #, php-format
 msgid "%1$s orphan images were found. Only the %2$s largest are listed and \"Delete All\" is disabled, so one click cannot empty the whole uploads folder. Delete the listed files in smaller batches: the list fills up with the next largest files after every deletion, and scanning again rebuilds the full list."
-msgstr ""
+msgstr "%1$s imagens órfãs foram encontradas. Apenas as %2$s maiores são listadas e \"Excluir tudo\" está desativado, para que um único clique não esvazie toda a pasta de uploads. Exclua os arquivos listados em lotes menores: a lista é preenchida com os próximos arquivos maiores após cada exclusão, e verificar novamente reconstrói a lista completa."
 
 #: includes/ui/tabs/orphans.php:258
 #: includes/ui/tabs/orphans.php:273
 msgid "Delete All Orphan Images"
-msgstr ""
+msgstr "Excluir todas as imagens órfãs"
 
 #: includes/ui/tabs/orphans.php:261
 msgid "Unavailable while the scan holds more images than the limit."
-msgstr ""
+msgstr "Indisponível enquanto a verificação contiver mais imagens que o limite."
 
 #: includes/ui/tabs/orphans.php:284
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #: includes/ui/tabs/orphans.php:296
 msgid "Modified"
-msgstr ""
+msgstr "Modificado"
 
 #: includes/ui/tabs/orphans.php:300
 msgid "Action"
-msgstr ""
+msgstr "Ação"
 
 #: includes/ui/tabs/orphans.php:350
 msgid "Delete"
-msgstr ""
+msgstr "Excluir"
 
 #: includes/ui/tabs/orphans.php:363
 msgid "Only the largest files of the scan are listed. Delete a few of them and scan again to continue with the rest."
-msgstr ""
+msgstr "Apenas os arquivos maiores da verificação são listados. Exclua alguns deles e verifique novamente para continuar com o restante."
 
 #: includes/ui/tabs/orphans.php:368
 msgid "Files that a theme or a plugin loads with a hardcoded URL cannot be recognized as used. Double check a file before deleting it when you are not sure where it comes from."
-msgstr ""
+msgstr "Arquivos que um tema ou plugin carrega com uma URL fixa não podem ser reconhecidos como usados. Verifique um arquivo antes de excluí-lo quando não tiver certeza de onde ele vem."

@@ -8,7 +8,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-12-02 20:23-0300\n"
-"PO-Revision-Date: 2026-11-19 00:00+0000\n"
+"PO-Revision-Date: 2026-12-05 00:00+0000\n"
 "Language: hi_IN\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: ICC.gg translation helper\n"
@@ -1440,7 +1440,7 @@ msgstr ""
 #: includes/ui/tabs/orphans.php:334
 #, php-format
 msgid "%s ago"
-msgstr ""
+msgstr "%s पहले"
 
 #: includes/ui/tabs/cloudfront.php:71
 msgid "CloudFront applies an invalidation asynchronously: while the status is InProgress the old copies may still be served."
@@ -2471,70 +2471,70 @@ msgstr ""
 
 #: includes/class-orphan-images.php:196
 msgid "The selected site does not exist on this network."
-msgstr ""
+msgstr "चयनित साइट इस नेटवर्क पर मौजूद नहीं है।"
 
 #. translators: 1: Site name, 2: Site URL.
 #: includes/class-orphan-images.php:230
 #, php-format
 msgid "%1$s (%2$s)"
-msgstr ""
+msgstr "%1$s (%2$s)"
 
 #: includes/class-orphan-images.php:259
 #: includes/class-orphan-images.php:314
 msgid "Scan the uploads folder again before deleting files."
-msgstr ""
+msgstr "फ़ाइलें हटाने से पहले अपलोड फ़ोल्डर को फिर से स्कैन करें।"
 
 #: includes/class-orphan-images.php:268
 msgid "That file is not part of the last scan. Scan the uploads folder again."
-msgstr ""
+msgstr "वह फ़ाइल पिछले स्कैन का हिस्सा नहीं है। अपलोड फ़ोल्डर को फिर से स्कैन करें।"
 
 #. translators: %s = Number of orphan images the scan may delete at once.
 #: includes/class-orphan-images.php:325
 #, php-format
 msgid "More than %s orphan images were found, so the bulk delete is disabled. Delete them in smaller batches and scan again."
-msgstr ""
+msgstr "%s से अधिक अनाथ छवियाँ मिलीं, इसलिए बल्क डिलीट अक्षम है। उन्हें छोटे बैचों में हटाएँ और फिर से स्कैन करें।"
 
 #: includes/class-orphan-images.php:394
 #: includes/class-orphan-images.php:554
 msgid "The uploads folder could not be read. Check the folder permissions."
-msgstr ""
+msgstr "अपलोड फ़ोल्डर पढ़ा नहीं जा सका। फ़ोल्डर अनुमतियाँ जाँचें।"
 
 #: includes/class-orphan-images.php:507
 msgid "That file is registered in the media library and was kept."
-msgstr ""
+msgstr "वह फ़ाइल मीडिया लाइब्रेरी में पंजीकृत है और उसे रखा गया है।"
 
 #: includes/class-orphan-images.php:514
 msgid "That file is still referenced by your content and was kept."
-msgstr ""
+msgstr "वह फ़ाइल अभी भी आपकी सामग्री द्वारा संदर्भित है और उसे रखा गया है।"
 
 #: includes/class-orphan-images.php:525
 msgid "The file could not be deleted. Check the file permissions."
-msgstr ""
+msgstr "फ़ाइल हटाई नहीं जा सकी। फ़ाइल अनुमतियाँ जाँचें।"
 
 #: includes/class-orphan-images.php:545
 msgid "That path is outside the WordPress media folders."
-msgstr ""
+msgstr "वह पथ WordPress मीडिया फ़ोल्डरों से बाहर है।"
 
 #: includes/class-orphan-images.php:563
 msgid "That file no longer exists."
-msgstr ""
+msgstr "वह फ़ाइल अब मौजूद नहीं है।"
 
 #: includes/class-orphan-images.php:573
 msgid "That file is outside the uploads folder."
-msgstr ""
+msgstr "वह फ़ाइल अपलोड फ़ोल्डर से बाहर है।"
 
 #: includes/class-plugin.php:266
 #: includes/ui/tabs/orphans.php:230
 msgid "Orphan Images"
-msgstr ""
+msgstr "अनाथ छवियाँ"
 
 #. translators: 1: Number of orphan images, 2: Total size of the orphan images.
 #: includes/class-plugin.php:2931
 #, php-format
 msgid "Scan finished: %1$s orphan image (%2$s)."
 msgid_plural "Scan finished: %1$s orphan images (%2$s)."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "स्कैन पूरा हुआ: %1$s अनाथ छवि (%2$s)।"
+msgstr[1] "स्कैन पूरा हुआ: %1$s अनाथ छवियाँ (%2$s)।"
 
 #. translators: %s = Number of files left alone.
 #: includes/class-plugin.php:2948
@@ -2542,48 +2542,48 @@ msgstr[1] ""
 #, php-format
 msgid "%s file is still referenced by your content and was left alone."
 msgid_plural "%s files are still referenced by your content and were left alone."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%s फ़ाइल अभी भी आपकी सामग्री द्वारा संदर्भित है और उसे अछूता छोड़ दिया गया।"
+msgstr[1] "%s फ़ाइलें अभी भी आपकी सामग्री द्वारा संदर्भित हैं और उन्हें अछूता छोड़ दिया गया।"
 
 #: includes/class-plugin.php:2963
 msgid "The scan stopped early because it reached the time or file limit, so the list may be incomplete."
-msgstr ""
+msgstr "स्कैन समय या फ़ाइल सीमा तक पहुँचने के कारण जल्दी रुक गया, इसलिए सूची अधूरी हो सकती है।"
 
 #. translators: %s = Number of orphan images that may be listed at once.
 #: includes/class-plugin.php:2973
 #, php-format
 msgid "More than %s orphan images were found, so only the largest ones are listed and the bulk delete is disabled. Delete them in smaller batches."
-msgstr ""
+msgstr "%s से अधिक अनाथ छवियाँ मिलीं, इसलिए केवल सबसे बड़ी छवियाँ सूचीबद्ध हैं और बल्क डिलीट अक्षम है। उन्हें छोटे बैचों में हटाएँ।"
 
 #. translators: 1: File path relative to the uploads folder, 2: File size.
 #: includes/class-plugin.php:3003
 #, php-format
 msgid "Deleted %1$s (%2$s)."
-msgstr ""
+msgstr "%1$s हटाया गया (%2$s)।"
 
 #. translators: 1: Number of deleted orphan images, 2: Space freed.
 #: includes/class-plugin.php:3032
 #, php-format
 msgid "Deleted %1$s orphan image and freed %2$s."
 msgid_plural "Deleted %1$s orphan images and freed %2$s."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1$s अनाथ छवि हटाई गई और %2$s मुक्त किया गया।"
+msgstr[1] "%1$s अनाथ छवियाँ हटाई गईं और %2$s मुक्त किया गया।"
 
 #. translators: %s = Number of files left alone.
 #: includes/class-plugin.php:3049
 #, php-format
 msgid "%s file was registered or referenced again and was left alone."
 msgid_plural "%s files were registered or referenced again and were left alone."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%s फ़ाइल फिर से पंजीकृत या संदर्भित हुई और उसे अछूता छोड़ दिया गया।"
+msgstr[1] "%s फ़ाइलें फिर से पंजीकृत या संदर्भित हुईं और उन्हें अछूता छोड़ दिया गया।"
 
 #. translators: %s = Number of files that could not be deleted.
 #: includes/class-plugin.php:3066
 #, php-format
 msgid "%s file could not be deleted. Check the file permissions."
 msgid_plural "%s files could not be deleted. Check the file permissions."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%s फ़ाइल हटाई नहीं जा सकी। फ़ाइल अनुमतियाँ जाँचें।"
+msgstr[1] "%s फ़ाइलें हटाई नहीं जा सकीं। फ़ाइल अनुमतियाँ जाँचें।"
 
 #: includes/ui/tabs/nginx.php:81
 msgid "The nginx FastCGI cache zone is unusable:"
@@ -2671,134 +2671,134 @@ msgstr ""
 
 #: includes/ui/tabs/orphans.php:43
 msgid "Permanently delete this image? The file is removed from the server and this cannot be undone."
-msgstr ""
+msgstr "इस छवि को स्थायी रूप से हटाएँ? फ़ाइल सर्वर से हटा दी जाएगी और इसे पूर्ववत नहीं किया जा सकता।"
 
 #. translators: %s = Number of orphan images.
 #: includes/ui/tabs/orphans.php:46
 #, php-format
 msgid "Permanently delete %s orphan image? The file is removed from the server and this cannot be undone."
 msgid_plural "Permanently delete all %s orphan images? The files are removed from the server and this cannot be undone."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%s अनाथ छवि को स्थायी रूप से हटाएँ? फ़ाइल सर्वर से हटा दी जाएगी और इसे पूर्ववत नहीं किया जा सकता।"
+msgstr[1] "सभी %s अनाथ छवियों को स्थायी रूप से हटाएँ? फ़ाइलें सर्वर से हटा दी जाएंगी और इसे पूर्ववत नहीं किया जा सकता।"
 
 #: includes/ui/tabs/orphans.php:57
 msgid "Finds image files inside the uploads folder that no attachment points at: leftovers of deleted attachments, failed uploads and files copied in by hand. Files that the media library still knows about, files referenced by your content and everything outside the WordPress month folders are never listed."
-msgstr ""
+msgstr "अपलोड फ़ोल्डर के अंदर ऐसी छवि फ़ाइलें ढूँढता है जिनकी ओर कोई संलग्नक इंगित नहीं करता: हटाए गए संलग्नकों के अवशेष, विफल अपलोड और मैन्युअल रूप से कॉपी की गई फ़ाइलें। जिन फ़ाइलों को मीडिया लाइब्रेरी अभी भी जानती है, आपकी सामग्री द्वारा संदर्भित फ़ाइलें और WordPress के माह-फ़ोल्डरों के बाहर की हर चीज़ कभी सूचीबद्ध नहीं की जाती।"
 
 #: includes/ui/tabs/orphans.php:61
 msgid "Deletions are permanent: there is no trash for these files. Back up wp-content/uploads before cleaning a large list."
-msgstr ""
+msgstr "हटाना स्थायी है: इन फ़ाइलों के लिए कोई ट्रैश नहीं है। बड़ी सूची साफ़ करने से पहले wp-content/uploads का बैकअप लें।"
 
 #: includes/ui/tabs/orphans.php:68
 msgid "Every site of the network has its own uploads folder."
-msgstr ""
+msgstr "नेटवर्क की हर साइट का अपना अपलोड फ़ोल्डर होता है।"
 
 #: includes/ui/tabs/orphans.php:69
 msgid "This screen runs in Network Admin, which has no uploads folder of its own, so the scan only looks at the site selected below (the main site by default). To clean another site, select it, run the scan again and review the new list: the files of the other sites are never touched. Repeat that for every site whose media you want to clean."
-msgstr ""
+msgstr "यह स्क्रीन नेटवर्क एडमिन में चलती है, जिसका अपना अपलोड फ़ोल्डर नहीं होता, इसलिए स्कैन केवल नीचे चयनित साइट को देखता है (डिफ़ॉल्ट रूप से मुख्य साइट)। किसी अन्य साइट को साफ़ करने के लिए, उसे चुनें, स्कैन फिर से चलाएँ और नई सूची की समीक्षा करें: अन्य साइटों की फ़ाइलों को कभी नहीं छुआ जाता। जिन भी साइटों का मीडिया आप साफ़ करना चाहते हैं, उनके लिए इसे दोहराएँ।"
 
 #. translators: %s = Site name and URL.
 #: includes/ui/tabs/orphans.php:78
 #, php-format
 msgid "Currently scanning: %s"
-msgstr ""
+msgstr "अभी स्कैन हो रहा है: %s"
 
 #: includes/ui/tabs/orphans.php:89
 msgid "Scan the Uploads Folder"
-msgstr ""
+msgstr "अपलोड फ़ोल्डर स्कैन करें"
 
 #: includes/ui/tabs/orphans.php:99
 msgid "Site:"
-msgstr ""
+msgstr "साइट:"
 
 #: includes/ui/tabs/orphans.php:119
 msgid "Scan Again"
-msgstr ""
+msgstr "फिर से स्कैन करें"
 
 #: includes/ui/tabs/orphans.php:119
 msgid "Scan Uploads Folder"
-msgstr ""
+msgstr "अपलोड फ़ोल्डर स्कैन करें"
 
 #: includes/ui/tabs/orphans.php:131
 msgid "Run a scan to list the orphan images of this site."
-msgstr ""
+msgstr "इस साइट की अनाथ छवियों को सूचीबद्ध करने के लिए स्कैन चलाएँ।"
 
 #: includes/ui/tabs/orphans.php:136
 #: includes/ui/tabs/orphans.php:144
 msgid "Last Scan"
-msgstr ""
+msgstr "पिछला स्कैन"
 
 #: includes/ui/tabs/orphans.php:148
 msgid "Orphan Images:"
-msgstr ""
+msgstr "अनाथ छवियाँ:"
 
 #. translators: 1: Number of orphan images, 2: Total size of the orphan images.
 #: includes/ui/tabs/orphans.php:154
 #, php-format
 msgid "%1$s image (%2$s)"
 msgid_plural "%1$s images (%2$s)"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1$s छवि (%2$s)"
+msgstr[1] "%1$s छवियाँ (%2$s)"
 
 #: includes/ui/tabs/orphans.php:169
 msgid "Files Inspected:"
-msgstr ""
+msgstr "जाँची गई फ़ाइलें:"
 
 #: includes/ui/tabs/orphans.php:175
 msgid "Kept Because Referenced:"
-msgstr ""
+msgstr "संदर्भित होने के कारण रखी गईं:"
 
 #: includes/ui/tabs/orphans.php:196
 msgid "Scanned:"
-msgstr ""
+msgstr "स्कैन किया गया:"
 
 #: includes/ui/tabs/orphans.php:225
 msgid "The scan stopped early because it reached the time or file limit, so the list may be incomplete. Run it again to continue with the remaining files."
-msgstr ""
+msgstr "स्कैन समय या फ़ाइल सीमा तक पहुँचने के कारण जल्दी रुक गया, इसलिए सूची अधूरी हो सकती है। शेष फ़ाइलों के साथ जारी रखने के लिए इसे फिर से चलाएँ।"
 
 #: includes/ui/tabs/orphans.php:234
 msgid "No orphan images were found in the uploads folder of this site."
-msgstr ""
+msgstr "इस साइट के अपलोड फ़ोल्डर में कोई अनाथ छवि नहीं मिली।"
 
 #: includes/ui/tabs/orphans.php:242
 msgid "Too many orphan images for a single click."
-msgstr ""
+msgstr "एक क्लिक के लिए बहुत अधिक अनाथ छवियाँ।"
 
 #. translators: 1: Number of orphan images found, 2: Number of images listed.
 #: includes/ui/tabs/orphans.php:247
 #, php-format
 msgid "%1$s orphan images were found. Only the %2$s largest are listed and \"Delete All\" is disabled, so one click cannot empty the whole uploads folder. Delete the listed files in smaller batches: the list fills up with the next largest files after every deletion, and scanning again rebuilds the full list."
-msgstr ""
+msgstr "%1$s अनाथ छवियाँ मिलीं। केवल सबसे बड़ी %2$s छवियाँ सूचीबद्ध हैं और \"सभी हटाएँ\" अक्षम है, ताकि एक क्लिक से पूरा अपलोड फ़ोल्डर खाली न हो सके। सूचीबद्ध फ़ाइलों को छोटे बैचों में हटाएँ: हर बार हटाने के बाद सूची अगली सबसे बड़ी फ़ाइलों से भर जाती है, और फिर से स्कैन करने पर पूरी सूची फिर से बन जाती है।"
 
 #: includes/ui/tabs/orphans.php:258
 #: includes/ui/tabs/orphans.php:273
 msgid "Delete All Orphan Images"
-msgstr ""
+msgstr "सभी अनाथ छवियाँ हटाएँ"
 
 #: includes/ui/tabs/orphans.php:261
 msgid "Unavailable while the scan holds more images than the limit."
-msgstr ""
+msgstr "जब तक स्कैन में सीमा से अधिक छवियाँ हैं, यह उपलब्ध नहीं है।"
 
 #: includes/ui/tabs/orphans.php:284
 msgid "Name"
-msgstr ""
+msgstr "नाम"
 
 #: includes/ui/tabs/orphans.php:296
 msgid "Modified"
-msgstr ""
+msgstr "संशोधित"
 
 #: includes/ui/tabs/orphans.php:300
 msgid "Action"
-msgstr ""
+msgstr "क्रिया"
 
 #: includes/ui/tabs/orphans.php:350
 msgid "Delete"
-msgstr ""
+msgstr "हटाएँ"
 
 #: includes/ui/tabs/orphans.php:363
 msgid "Only the largest files of the scan are listed. Delete a few of them and scan again to continue with the rest."
-msgstr ""
+msgstr "स्कैन की केवल सबसे बड़ी फ़ाइलें सूचीबद्ध हैं। उनमें से कुछ हटाएँ और शेष के साथ जारी रखने के लिए फिर से स्कैन करें।"
 
 #: includes/ui/tabs/orphans.php:368
 msgid "Files that a theme or a plugin loads with a hardcoded URL cannot be recognized as used. Double check a file before deleting it when you are not sure where it comes from."
-msgstr ""
+msgstr "जिन फ़ाइलों को कोई थीम या प्लगइन हार्डकोडेड URL के साथ लोड करता है, उन्हें उपयोग किया गया नहीं पहचाना जा सकता। जब आप निश्चित न हों कि कोई फ़ाइल कहाँ से आती है, तो उसे हटाने से पहले दोबारा जाँचें।"

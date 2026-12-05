@@ -8,7 +8,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-12-02 20:23-0300\n"
-"PO-Revision-Date: 2026-11-19 00:00+0000\n"
+"PO-Revision-Date: 2026-12-05 00:00+0000\n"
 "Language: zh_CN\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: ICC.gg translation helper\n"
@@ -1434,7 +1434,7 @@ msgstr ""
 #: includes/ui/tabs/orphans.php:334
 #, php-format
 msgid "%s ago"
-msgstr ""
+msgstr "%s 前"
 
 #: includes/ui/tabs/cloudfront.php:71
 msgid "CloudFront applies an invalidation asynchronously: while the status is InProgress the old copies may still be served."
@@ -2462,69 +2462,69 @@ msgstr ""
 
 #: includes/class-orphan-images.php:196
 msgid "The selected site does not exist on this network."
-msgstr ""
+msgstr "所选站点在此网络中不存在。"
 
 #. translators: 1: Site name, 2: Site URL.
 #: includes/class-orphan-images.php:230
 #, php-format
 msgid "%1$s (%2$s)"
-msgstr ""
+msgstr "%1$s（%2$s）"
 
 #: includes/class-orphan-images.php:259
 #: includes/class-orphan-images.php:314
 msgid "Scan the uploads folder again before deleting files."
-msgstr ""
+msgstr "删除文件前请重新扫描上传文件夹。"
 
 #: includes/class-orphan-images.php:268
 msgid "That file is not part of the last scan. Scan the uploads folder again."
-msgstr ""
+msgstr "该文件不属于上次扫描。请重新扫描上传文件夹。"
 
 #. translators: %s = Number of orphan images the scan may delete at once.
 #: includes/class-orphan-images.php:325
 #, php-format
 msgid "More than %s orphan images were found, so the bulk delete is disabled. Delete them in smaller batches and scan again."
-msgstr ""
+msgstr "发现了超过 %s 张孤立图片，因此批量删除已禁用。请分小批删除并重新扫描。"
 
 #: includes/class-orphan-images.php:394
 #: includes/class-orphan-images.php:554
 msgid "The uploads folder could not be read. Check the folder permissions."
-msgstr ""
+msgstr "无法读取上传文件夹。请检查文件夹权限。"
 
 #: includes/class-orphan-images.php:507
 msgid "That file is registered in the media library and was kept."
-msgstr ""
+msgstr "该文件已在媒体库中注册，已保留。"
 
 #: includes/class-orphan-images.php:514
 msgid "That file is still referenced by your content and was kept."
-msgstr ""
+msgstr "该文件仍被您的内容引用，已保留。"
 
 #: includes/class-orphan-images.php:525
 msgid "The file could not be deleted. Check the file permissions."
-msgstr ""
+msgstr "无法删除该文件。请检查文件权限。"
 
 #: includes/class-orphan-images.php:545
 msgid "That path is outside the WordPress media folders."
-msgstr ""
+msgstr "该路径位于 WordPress 媒体文件夹之外。"
 
 #: includes/class-orphan-images.php:563
 msgid "That file no longer exists."
-msgstr ""
+msgstr "该文件已不存在。"
 
 #: includes/class-orphan-images.php:573
 msgid "That file is outside the uploads folder."
-msgstr ""
+msgstr "该文件位于上传文件夹之外。"
 
 #: includes/class-plugin.php:266
 #: includes/ui/tabs/orphans.php:230
 msgid "Orphan Images"
-msgstr ""
+msgstr "孤立图片"
 
 #. translators: 1: Number of orphan images, 2: Total size of the orphan images.
 #: includes/class-plugin.php:2931
 #, php-format
 msgid "Scan finished: %1$s orphan image (%2$s)."
 msgid_plural "Scan finished: %1$s orphan images (%2$s)."
-msgstr[0] ""
+msgstr[0] "扫描完成：%1$s 张孤立图片（%2$s）。"
 
 #. translators: %s = Number of files left alone.
 #: includes/class-plugin.php:2948
@@ -2532,44 +2532,44 @@ msgstr[0] ""
 #, php-format
 msgid "%s file is still referenced by your content and was left alone."
 msgid_plural "%s files are still referenced by your content and were left alone."
-msgstr[0] ""
+msgstr[0] "%s 个文件仍被您的内容引用，已保持原样。"
 
 #: includes/class-plugin.php:2963
 msgid "The scan stopped early because it reached the time or file limit, so the list may be incomplete."
-msgstr ""
+msgstr "扫描因达到时间或文件限制而提前停止，因此列表可能不完整。"
 
 #. translators: %s = Number of orphan images that may be listed at once.
 #: includes/class-plugin.php:2973
 #, php-format
 msgid "More than %s orphan images were found, so only the largest ones are listed and the bulk delete is disabled. Delete them in smaller batches."
-msgstr ""
+msgstr "发现了超过 %s 张孤立图片，因此仅列出最大的图片，且批量删除已禁用。请分小批删除。"
 
 #. translators: 1: File path relative to the uploads folder, 2: File size.
 #: includes/class-plugin.php:3003
 #, php-format
 msgid "Deleted %1$s (%2$s)."
-msgstr ""
+msgstr "已删除 %1$s（%2$s）。"
 
 #. translators: 1: Number of deleted orphan images, 2: Space freed.
 #: includes/class-plugin.php:3032
 #, php-format
 msgid "Deleted %1$s orphan image and freed %2$s."
 msgid_plural "Deleted %1$s orphan images and freed %2$s."
-msgstr[0] ""
+msgstr[0] "已删除 %1$s 张孤立图片，释放了 %2$s。"
 
 #. translators: %s = Number of files left alone.
 #: includes/class-plugin.php:3049
 #, php-format
 msgid "%s file was registered or referenced again and was left alone."
 msgid_plural "%s files were registered or referenced again and were left alone."
-msgstr[0] ""
+msgstr[0] "%s 个文件已重新注册或被引用，已保持原样。"
 
 #. translators: %s = Number of files that could not be deleted.
 #: includes/class-plugin.php:3066
 #, php-format
 msgid "%s file could not be deleted. Check the file permissions."
 msgid_plural "%s files could not be deleted. Check the file permissions."
-msgstr[0] ""
+msgstr[0] "%s 个文件无法删除。请检查文件权限。"
 
 #: includes/ui/tabs/nginx.php:81
 msgid "The nginx FastCGI cache zone is unusable:"
@@ -2657,132 +2657,132 @@ msgstr ""
 
 #: includes/ui/tabs/orphans.php:43
 msgid "Permanently delete this image? The file is removed from the server and this cannot be undone."
-msgstr ""
+msgstr "要永久删除此图片吗？该文件将从服务器中移除，且此操作无法撤销。"
 
 #. translators: %s = Number of orphan images.
 #: includes/ui/tabs/orphans.php:46
 #, php-format
 msgid "Permanently delete %s orphan image? The file is removed from the server and this cannot be undone."
 msgid_plural "Permanently delete all %s orphan images? The files are removed from the server and this cannot be undone."
-msgstr[0] ""
+msgstr[0] "要永久删除 %s 张孤立图片吗？文件将从服务器中移除，且此操作无法撤销。"
 
 #: includes/ui/tabs/orphans.php:57
 msgid "Finds image files inside the uploads folder that no attachment points at: leftovers of deleted attachments, failed uploads and files copied in by hand. Files that the media library still knows about, files referenced by your content and everything outside the WordPress month folders are never listed."
-msgstr ""
+msgstr "查找上传文件夹中没有任何附件指向的图片文件：已删除附件的残留、失败的上传以及手动复制的文件。媒体库仍能识别的文件、被您的内容引用的文件以及 WordPress 月份文件夹之外的所有内容都不会被列出。"
 
 #: includes/ui/tabs/orphans.php:61
 msgid "Deletions are permanent: there is no trash for these files. Back up wp-content/uploads before cleaning a large list."
-msgstr ""
+msgstr "删除是永久性的：这些文件没有回收站。清理大量列表前请备份 wp-content/uploads。"
 
 #: includes/ui/tabs/orphans.php:68
 msgid "Every site of the network has its own uploads folder."
-msgstr ""
+msgstr "网络中的每个站点都有自己的上传文件夹。"
 
 #: includes/ui/tabs/orphans.php:69
 msgid "This screen runs in Network Admin, which has no uploads folder of its own, so the scan only looks at the site selected below (the main site by default). To clean another site, select it, run the scan again and review the new list: the files of the other sites are never touched. Repeat that for every site whose media you want to clean."
-msgstr ""
+msgstr "此屏幕在“网络管理”中运行，而网络管理没有自己的上传文件夹，因此扫描仅检查下方选定的站点（默认为主站点）。要清理其他站点，请选择该站点、重新运行扫描并查看新列表：其他站点的文件绝不会被触及。请对每个要清理媒体的站点重复此操作。"
 
 #. translators: %s = Site name and URL.
 #: includes/ui/tabs/orphans.php:78
 #, php-format
 msgid "Currently scanning: %s"
-msgstr ""
+msgstr "当前正在扫描：%s"
 
 #: includes/ui/tabs/orphans.php:89
 msgid "Scan the Uploads Folder"
-msgstr ""
+msgstr "扫描上传文件夹"
 
 #: includes/ui/tabs/orphans.php:99
 msgid "Site:"
-msgstr ""
+msgstr "站点："
 
 #: includes/ui/tabs/orphans.php:119
 msgid "Scan Again"
-msgstr ""
+msgstr "重新扫描"
 
 #: includes/ui/tabs/orphans.php:119
 msgid "Scan Uploads Folder"
-msgstr ""
+msgstr "扫描上传文件夹"
 
 #: includes/ui/tabs/orphans.php:131
 msgid "Run a scan to list the orphan images of this site."
-msgstr ""
+msgstr "运行扫描以列出此站点的孤立图片。"
 
 #: includes/ui/tabs/orphans.php:136
 #: includes/ui/tabs/orphans.php:144
 msgid "Last Scan"
-msgstr ""
+msgstr "上次扫描"
 
 #: includes/ui/tabs/orphans.php:148
 msgid "Orphan Images:"
-msgstr ""
+msgstr "孤立图片："
 
 #. translators: 1: Number of orphan images, 2: Total size of the orphan images.
 #: includes/ui/tabs/orphans.php:154
 #, php-format
 msgid "%1$s image (%2$s)"
 msgid_plural "%1$s images (%2$s)"
-msgstr[0] ""
+msgstr[0] "%1$s 张图片（%2$s）"
 
 #: includes/ui/tabs/orphans.php:169
 msgid "Files Inspected:"
-msgstr ""
+msgstr "已检查文件："
 
 #: includes/ui/tabs/orphans.php:175
 msgid "Kept Because Referenced:"
-msgstr ""
+msgstr "因被引用而保留："
 
 #: includes/ui/tabs/orphans.php:196
 msgid "Scanned:"
-msgstr ""
+msgstr "扫描时间："
 
 #: includes/ui/tabs/orphans.php:225
 msgid "The scan stopped early because it reached the time or file limit, so the list may be incomplete. Run it again to continue with the remaining files."
-msgstr ""
+msgstr "扫描因达到时间或文件限制而提前停止，因此列表可能不完整。请再次运行以继续处理剩余文件。"
 
 #: includes/ui/tabs/orphans.php:234
 msgid "No orphan images were found in the uploads folder of this site."
-msgstr ""
+msgstr "在此站点的上传文件夹中未发现孤立图片。"
 
 #: includes/ui/tabs/orphans.php:242
 msgid "Too many orphan images for a single click."
-msgstr ""
+msgstr "孤立图片过多，无法一次点击删除。"
 
 #. translators: 1: Number of orphan images found, 2: Number of images listed.
 #: includes/ui/tabs/orphans.php:247
 #, php-format
 msgid "%1$s orphan images were found. Only the %2$s largest are listed and \"Delete All\" is disabled, so one click cannot empty the whole uploads folder. Delete the listed files in smaller batches: the list fills up with the next largest files after every deletion, and scanning again rebuilds the full list."
-msgstr ""
+msgstr "发现了 %1$s 张孤立图片。仅列出最大的 %2$s 张，并且“全部删除”已禁用，因此一次点击无法清空整个上传文件夹。请分小批删除已列出的文件：每次删除后列表会补入接下来的最大文件，重新扫描可重建完整列表。"
 
 #: includes/ui/tabs/orphans.php:258
 #: includes/ui/tabs/orphans.php:273
 msgid "Delete All Orphan Images"
-msgstr ""
+msgstr "删除所有孤立图片"
 
 #: includes/ui/tabs/orphans.php:261
 msgid "Unavailable while the scan holds more images than the limit."
-msgstr ""
+msgstr "当扫描结果中的图片超过限制时不可用。"
 
 #: includes/ui/tabs/orphans.php:284
 msgid "Name"
-msgstr ""
+msgstr "名称"
 
 #: includes/ui/tabs/orphans.php:296
 msgid "Modified"
-msgstr ""
+msgstr "修改时间"
 
 #: includes/ui/tabs/orphans.php:300
 msgid "Action"
-msgstr ""
+msgstr "操作"
 
 #: includes/ui/tabs/orphans.php:350
 msgid "Delete"
-msgstr ""
+msgstr "删除"
 
 #: includes/ui/tabs/orphans.php:363
 msgid "Only the largest files of the scan are listed. Delete a few of them and scan again to continue with the rest."
-msgstr ""
+msgstr "仅列出扫描结果中最大的文件。删除其中一些并重新扫描，以继续处理其余文件。"
 
 #: includes/ui/tabs/orphans.php:368
 msgid "Files that a theme or a plugin loads with a hardcoded URL cannot be recognized as used. Double check a file before deleting it when you are not sure where it comes from."
-msgstr ""
+msgstr "主题或插件通过硬编码 URL 加载的文件无法被识别为已使用。当您不确定文件来源时，请在删除前仔细检查。"

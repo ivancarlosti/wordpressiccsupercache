@@ -214,6 +214,13 @@ php -r 'define("ABSPATH", "/tmp/"); define("DB_NAME", "demo"); $GLOBALS["table_p
 for po in languages/*.po; do msgfmt --check -o "${po%.po}.mo" "$po" || exit 1; done
 ```
 
+The **Orphan Images** tab is fully translated in every bundled catalog, so it doubles as a smoke test:
+switch the site language to `fr_FR`, `es_MX`, `pt_BR`, `zh_CN`, `hi_IN` and `ar` and confirm the tab
+reads from the catalog — the explanation, the summary labels (`Files Inspected:`,
+`Kept Because Referenced:`, `Scanned:`), the table headers and the two deletion confirmations must all be
+translated, and the plural strings (`%1$s image (%2$s)`, `Deleted %1$s orphan image …`) must use the form
+count of the catalog (`ar` has six, `zh_CN` one, the rest two).
+
 On the **Redis Object Cache** tab:
 
 1. With no `WP_REDIS_SELECTIVE_FLUSH` in `wp-config.php`, the checkbox must be enabled and editable; unchecking it must show the red warning and, after saving, `wp_cache_flush()` must run `FLUSHDB`.

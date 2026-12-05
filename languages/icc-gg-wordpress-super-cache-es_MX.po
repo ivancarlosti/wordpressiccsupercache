@@ -8,7 +8,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-12-02 20:23-0300\n"
-"PO-Revision-Date: 2026-11-19 00:00+0000\n"
+"PO-Revision-Date: 2026-12-05 00:00+0000\n"
 "Language: es_MX\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: ICC.gg translation helper\n"
@@ -1440,7 +1440,7 @@ msgstr ""
 #: includes/ui/tabs/orphans.php:334
 #, php-format
 msgid "%s ago"
-msgstr ""
+msgstr "hace %s"
 
 #: includes/ui/tabs/cloudfront.php:71
 msgid "CloudFront applies an invalidation asynchronously: while the status is InProgress the old copies may still be served."
@@ -2471,70 +2471,70 @@ msgstr ""
 
 #: includes/class-orphan-images.php:196
 msgid "The selected site does not exist on this network."
-msgstr ""
+msgstr "El sitio seleccionado no existe en esta red."
 
 #. translators: 1: Site name, 2: Site URL.
 #: includes/class-orphan-images.php:230
 #, php-format
 msgid "%1$s (%2$s)"
-msgstr ""
+msgstr "%1$s (%2$s)"
 
 #: includes/class-orphan-images.php:259
 #: includes/class-orphan-images.php:314
 msgid "Scan the uploads folder again before deleting files."
-msgstr ""
+msgstr "Vuelva a analizar la carpeta de cargas antes de eliminar archivos."
 
 #: includes/class-orphan-images.php:268
 msgid "That file is not part of the last scan. Scan the uploads folder again."
-msgstr ""
+msgstr "Ese archivo no forma parte del último análisis. Vuelva a analizar la carpeta de cargas."
 
 #. translators: %s = Number of orphan images the scan may delete at once.
 #: includes/class-orphan-images.php:325
 #, php-format
 msgid "More than %s orphan images were found, so the bulk delete is disabled. Delete them in smaller batches and scan again."
-msgstr ""
+msgstr "Se encontraron más de %s imágenes huérfanas, por lo que la eliminación masiva está deshabilitada. Elimínelas en lotes más pequeños y vuelva a analizar."
 
 #: includes/class-orphan-images.php:394
 #: includes/class-orphan-images.php:554
 msgid "The uploads folder could not be read. Check the folder permissions."
-msgstr ""
+msgstr "No se pudo leer la carpeta de cargas. Compruebe los permisos de la carpeta."
 
 #: includes/class-orphan-images.php:507
 msgid "That file is registered in the media library and was kept."
-msgstr ""
+msgstr "Ese archivo está registrado en la biblioteca multimedia y se conservó."
 
 #: includes/class-orphan-images.php:514
 msgid "That file is still referenced by your content and was kept."
-msgstr ""
+msgstr "Ese archivo todavía está referenciado por su contenido y se conservó."
 
 #: includes/class-orphan-images.php:525
 msgid "The file could not be deleted. Check the file permissions."
-msgstr ""
+msgstr "No se pudo eliminar el archivo. Compruebe los permisos del archivo."
 
 #: includes/class-orphan-images.php:545
 msgid "That path is outside the WordPress media folders."
-msgstr ""
+msgstr "Esa ruta está fuera de las carpetas de medios de WordPress."
 
 #: includes/class-orphan-images.php:563
 msgid "That file no longer exists."
-msgstr ""
+msgstr "Ese archivo ya no existe."
 
 #: includes/class-orphan-images.php:573
 msgid "That file is outside the uploads folder."
-msgstr ""
+msgstr "Ese archivo está fuera de la carpeta de cargas."
 
 #: includes/class-plugin.php:266
 #: includes/ui/tabs/orphans.php:230
 msgid "Orphan Images"
-msgstr ""
+msgstr "Imágenes huérfanas"
 
 #. translators: 1: Number of orphan images, 2: Total size of the orphan images.
 #: includes/class-plugin.php:2931
 #, php-format
 msgid "Scan finished: %1$s orphan image (%2$s)."
 msgid_plural "Scan finished: %1$s orphan images (%2$s)."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Análisis finalizado: %1$s imagen huérfana (%2$s)."
+msgstr[1] "Análisis finalizado: %1$s imágenes huérfanas (%2$s)."
 
 #. translators: %s = Number of files left alone.
 #: includes/class-plugin.php:2948
@@ -2542,48 +2542,48 @@ msgstr[1] ""
 #, php-format
 msgid "%s file is still referenced by your content and was left alone."
 msgid_plural "%s files are still referenced by your content and were left alone."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%s archivo todavía está referenciado por su contenido y se dejó intacto."
+msgstr[1] "%s archivos todavía están referenciados por su contenido y se dejaron intactos."
 
 #: includes/class-plugin.php:2963
 msgid "The scan stopped early because it reached the time or file limit, so the list may be incomplete."
-msgstr ""
+msgstr "El análisis se detuvo antes de tiempo porque alcanzó el límite de tiempo o de archivos, por lo que la lista puede estar incompleta."
 
 #. translators: %s = Number of orphan images that may be listed at once.
 #: includes/class-plugin.php:2973
 #, php-format
 msgid "More than %s orphan images were found, so only the largest ones are listed and the bulk delete is disabled. Delete them in smaller batches."
-msgstr ""
+msgstr "Se encontraron más de %s imágenes huérfanas, por lo que solo se enumeran las más grandes y la eliminación masiva está deshabilitada. Elimínelas en lotes más pequeños."
 
 #. translators: 1: File path relative to the uploads folder, 2: File size.
 #: includes/class-plugin.php:3003
 #, php-format
 msgid "Deleted %1$s (%2$s)."
-msgstr ""
+msgstr "Se eliminó %1$s (%2$s)."
 
 #. translators: 1: Number of deleted orphan images, 2: Space freed.
 #: includes/class-plugin.php:3032
 #, php-format
 msgid "Deleted %1$s orphan image and freed %2$s."
 msgid_plural "Deleted %1$s orphan images and freed %2$s."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Se eliminó %1$s imagen huérfana y se liberaron %2$s."
+msgstr[1] "Se eliminaron %1$s imágenes huérfanas y se liberaron %2$s."
 
 #. translators: %s = Number of files left alone.
 #: includes/class-plugin.php:3049
 #, php-format
 msgid "%s file was registered or referenced again and was left alone."
 msgid_plural "%s files were registered or referenced again and were left alone."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%s archivo se registró o se volvió a referenciar y se dejó intacto."
+msgstr[1] "%s archivos se registraron o se volvieron a referenciar y se dejaron intactos."
 
 #. translators: %s = Number of files that could not be deleted.
 #: includes/class-plugin.php:3066
 #, php-format
 msgid "%s file could not be deleted. Check the file permissions."
 msgid_plural "%s files could not be deleted. Check the file permissions."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%s archivo no se pudo eliminar. Compruebe los permisos del archivo."
+msgstr[1] "%s archivos no se pudieron eliminar. Compruebe los permisos de los archivos."
 
 #: includes/ui/tabs/nginx.php:81
 msgid "The nginx FastCGI cache zone is unusable:"
@@ -2671,134 +2671,134 @@ msgstr ""
 
 #: includes/ui/tabs/orphans.php:43
 msgid "Permanently delete this image? The file is removed from the server and this cannot be undone."
-msgstr ""
+msgstr "¿Eliminar esta imagen de forma permanente? El archivo se eliminará del servidor y esta acción no se puede deshacer."
 
 #. translators: %s = Number of orphan images.
 #: includes/ui/tabs/orphans.php:46
 #, php-format
 msgid "Permanently delete %s orphan image? The file is removed from the server and this cannot be undone."
 msgid_plural "Permanently delete all %s orphan images? The files are removed from the server and this cannot be undone."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "¿Eliminar %s imagen huérfana de forma permanente? El archivo se eliminará del servidor y esta acción no se puede deshacer."
+msgstr[1] "¿Eliminar las %s imágenes huérfanas de forma permanente? Los archivos se eliminarán del servidor y esta acción no se puede deshacer."
 
 #: includes/ui/tabs/orphans.php:57
 msgid "Finds image files inside the uploads folder that no attachment points at: leftovers of deleted attachments, failed uploads and files copied in by hand. Files that the media library still knows about, files referenced by your content and everything outside the WordPress month folders are never listed."
-msgstr ""
+msgstr "Encuentra los archivos de imagen dentro de la carpeta de cargas a los que ningún archivo adjunto apunta: restos de archivos adjuntos eliminados, cargas fallidas y archivos copiados a mano. Los archivos que la biblioteca multimedia todavía conoce, los archivos referenciados por su contenido y todo lo que está fuera de las carpetas mensuales de WordPress nunca se enumeran."
 
 #: includes/ui/tabs/orphans.php:61
 msgid "Deletions are permanent: there is no trash for these files. Back up wp-content/uploads before cleaning a large list."
-msgstr ""
+msgstr "Las eliminaciones son permanentes: no hay papelera para estos archivos. Haga una copia de seguridad de wp-content/uploads antes de limpiar una lista grande."
 
 #: includes/ui/tabs/orphans.php:68
 msgid "Every site of the network has its own uploads folder."
-msgstr ""
+msgstr "Cada sitio de la red tiene su propia carpeta de cargas."
 
 #: includes/ui/tabs/orphans.php:69
 msgid "This screen runs in Network Admin, which has no uploads folder of its own, so the scan only looks at the site selected below (the main site by default). To clean another site, select it, run the scan again and review the new list: the files of the other sites are never touched. Repeat that for every site whose media you want to clean."
-msgstr ""
+msgstr "Esta pantalla se ejecuta en la administración de la red, que no tiene su propia carpeta de cargas, por lo que el análisis solo revisa el sitio seleccionado a continuación (el sitio principal de forma predeterminada). Para limpiar otro sitio, selecciónelo, vuelva a ejecutar el análisis y revise la nueva lista: los archivos de los otros sitios nunca se tocan. Repita esto para cada sitio cuyos medios quiera limpiar."
 
 #. translators: %s = Site name and URL.
 #: includes/ui/tabs/orphans.php:78
 #, php-format
 msgid "Currently scanning: %s"
-msgstr ""
+msgstr "Analizando actualmente: %s"
 
 #: includes/ui/tabs/orphans.php:89
 msgid "Scan the Uploads Folder"
-msgstr ""
+msgstr "Analizar la carpeta de cargas"
 
 #: includes/ui/tabs/orphans.php:99
 msgid "Site:"
-msgstr ""
+msgstr "Sitio:"
 
 #: includes/ui/tabs/orphans.php:119
 msgid "Scan Again"
-msgstr ""
+msgstr "Analizar de nuevo"
 
 #: includes/ui/tabs/orphans.php:119
 msgid "Scan Uploads Folder"
-msgstr ""
+msgstr "Analizar la carpeta de cargas"
 
 #: includes/ui/tabs/orphans.php:131
 msgid "Run a scan to list the orphan images of this site."
-msgstr ""
+msgstr "Ejecute un análisis para enumerar las imágenes huérfanas de este sitio."
 
 #: includes/ui/tabs/orphans.php:136
 #: includes/ui/tabs/orphans.php:144
 msgid "Last Scan"
-msgstr ""
+msgstr "Último análisis"
 
 #: includes/ui/tabs/orphans.php:148
 msgid "Orphan Images:"
-msgstr ""
+msgstr "Imágenes huérfanas:"
 
 #. translators: 1: Number of orphan images, 2: Total size of the orphan images.
 #: includes/ui/tabs/orphans.php:154
 #, php-format
 msgid "%1$s image (%2$s)"
 msgid_plural "%1$s images (%2$s)"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1$s imagen (%2$s)"
+msgstr[1] "%1$s imágenes (%2$s)"
 
 #: includes/ui/tabs/orphans.php:169
 msgid "Files Inspected:"
-msgstr ""
+msgstr "Archivos inspeccionados:"
 
 #: includes/ui/tabs/orphans.php:175
 msgid "Kept Because Referenced:"
-msgstr ""
+msgstr "Conservados por estar referenciados:"
 
 #: includes/ui/tabs/orphans.php:196
 msgid "Scanned:"
-msgstr ""
+msgstr "Analizado:"
 
 #: includes/ui/tabs/orphans.php:225
 msgid "The scan stopped early because it reached the time or file limit, so the list may be incomplete. Run it again to continue with the remaining files."
-msgstr ""
+msgstr "El análisis se detuvo antes de tiempo porque alcanzó el límite de tiempo o de archivos, por lo que la lista puede estar incompleta. Vuelva a ejecutarlo para continuar con los archivos restantes."
 
 #: includes/ui/tabs/orphans.php:234
 msgid "No orphan images were found in the uploads folder of this site."
-msgstr ""
+msgstr "No se encontraron imágenes huérfanas en la carpeta de cargas de este sitio."
 
 #: includes/ui/tabs/orphans.php:242
 msgid "Too many orphan images for a single click."
-msgstr ""
+msgstr "Demasiadas imágenes huérfanas para un solo clic."
 
 #. translators: 1: Number of orphan images found, 2: Number of images listed.
 #: includes/ui/tabs/orphans.php:247
 #, php-format
 msgid "%1$s orphan images were found. Only the %2$s largest are listed and \"Delete All\" is disabled, so one click cannot empty the whole uploads folder. Delete the listed files in smaller batches: the list fills up with the next largest files after every deletion, and scanning again rebuilds the full list."
-msgstr ""
+msgstr "Se encontraron %1$s imágenes huérfanas. Solo se enumeran las %2$s más grandes y «Eliminar todo» está deshabilitado, de modo que un solo clic no pueda vaciar toda la carpeta de cargas. Elimine los archivos enumerados en lotes más pequeños: la lista se completa con los siguientes archivos más grandes después de cada eliminación, y volver a analizar reconstruye la lista completa."
 
 #: includes/ui/tabs/orphans.php:258
 #: includes/ui/tabs/orphans.php:273
 msgid "Delete All Orphan Images"
-msgstr ""
+msgstr "Eliminar todas las imágenes huérfanas"
 
 #: includes/ui/tabs/orphans.php:261
 msgid "Unavailable while the scan holds more images than the limit."
-msgstr ""
+msgstr "No disponible mientras el análisis contenga más imágenes que el límite."
 
 #: includes/ui/tabs/orphans.php:284
 msgid "Name"
-msgstr ""
+msgstr "Nombre"
 
 #: includes/ui/tabs/orphans.php:296
 msgid "Modified"
-msgstr ""
+msgstr "Modificado"
 
 #: includes/ui/tabs/orphans.php:300
 msgid "Action"
-msgstr ""
+msgstr "Acción"
 
 #: includes/ui/tabs/orphans.php:350
 msgid "Delete"
-msgstr ""
+msgstr "Eliminar"
 
 #: includes/ui/tabs/orphans.php:363
 msgid "Only the largest files of the scan are listed. Delete a few of them and scan again to continue with the rest."
-msgstr ""
+msgstr "Solo se enumeran los archivos más grandes del análisis. Elimine algunos y vuelva a analizar para continuar con el resto."
 
 #: includes/ui/tabs/orphans.php:368
 msgid "Files that a theme or a plugin loads with a hardcoded URL cannot be recognized as used. Double check a file before deleting it when you are not sure where it comes from."
-msgstr ""
+msgstr "Los archivos que un tema o un complemento carga con una URL codificada no se pueden reconocer como usados. Verifique un archivo antes de eliminarlo cuando no esté seguro de su origen."
