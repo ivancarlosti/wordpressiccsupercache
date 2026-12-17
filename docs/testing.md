@@ -53,15 +53,20 @@ icc_gg_page_cache_bootstrap(); // prints the cached page and exits
 Covered this way: path sanitization (traversal, unsafe characters), wildcard and `regex:` exclusions,
 cookie/user-agent/method/path blocking, gzip storage and gzip serving.
 
-## End-to-end stack
+## End-to-end testing (optional)
 
-`docker/docker-compose.yml` starts MariaDB, WordPress (PHP-FPM), Nginx, Varnish and a WP-CLI container:
+The plugin runs as a normal WordPress plugin and does not ship a Docker test stack. For integration tests that
+need nginx FastCGI cache, Varnish, MariaDB, PHP-FPM and WP-CLI, recreate the disposable environment described in
+[Recreating the test environment](#recreating-the-test-environment) below. The commands in this document assume
+that stack was saved as `compose.e2e.yml` in the repository root (it is git-ignored).
 
 ```bash
-cp docker/.env.example docker/.env
-docker compose -f docker/docker-compose.yml up -d
-docker compose -f docker/docker-compose.yml run --rm cli \
-  wp plugin activate icc-gg-wordpress-super-cache
+docker compose -f compose.e2e.yml up -d
+until curl -fsS -o /dev/null http://localhost:8080/wp-admin/install.php; do sleep 2; done
+docker compose -f compose.e2e.yml run --rm cli wp core install \
+  --url=http://localhost:8080 --title="ICC Super Cache E2E" \
+  --admin_user=admin --admin_password=admin --admin_email=admin@example.com
+docker compose -f compose.e2e.yml run --rm cli wp plugin activate icc-gg-wordpress-super-cache
 ```
 
 Then, through `http://localhost:8080`:
@@ -69,7 +74,7 @@ Then, through `http://localhost:8080`:
 1. **Page Cache** — enable it, load the home page twice and check the `X-ICC-Page-Cache: HIT` header and
    `wp-content/cache/icc-gg-page-cache`. Use **Purge URLs** for a single post.
 2. **Varnish** — enable it, run **Test Connection** and confirm the probe finds `X-Varnish`. The VCL in
-   `tests/e2e/varnish.vcl` already accepts `PURGE` and `BAN` with the key from `docker/.env`.
+   `tests/e2e/varnish.vcl` already accepts `PURGE` and `BAN` with the default `dev-purge-key`.
 3. **nginx FastCGI** — enable it, set the cache zone to `/var/cache/nginx/wordpress` and purge.
 4. **CloudFront** — without AWS credentials, **Test Connection** must report that the distribution and the
    credentials are missing instead of calling AWS, and the status must read *Enabled (not configured)*.
@@ -105,14 +110,14 @@ Then, through `http://localhost:8080`:
 delete guards, the per-row and bulk deletions, the 100 file cap and the rendered tab:
 
 ```bash
-docker compose -f docker/docker-compose.yml run --rm cli \
+docker compose -f compose.e2e.yml run --rm cli \
   wp eval-file wp-content/plugins/icc-gg-wordpress-super-cache/tests/e2e/orphan-images-e2e.php
 
 # The same script checks the site selector after a conversion to multi site.
-docker compose -f docker/docker-compose.yml run --rm cli wp core multisite-convert
-docker compose -f docker/docker-compose.yml run --rm cli \
+docker compose -f compose.e2e.yml run --rm cli wp core multisite-convert
+docker compose -f compose.e2e.yml run --rm cli \
   wp site create --slug=second --title=Second --email=second@example.com
-docker compose -f docker/docker-compose.yml run --rm cli \
+docker compose -f compose.e2e.yml run --rm cli \
   wp eval-file wp-content/plugins/icc-gg-wordpress-super-cache/tests/e2e/orphan-images-e2e.php
 ```
 
@@ -132,7 +137,7 @@ HTML of a message survives, that the order is kept and that the `settings_errors
 reload does not repeat the message:
 
 ```bash
-docker compose -f docker/docker-compose.yml run --rm cli \
+docker compose -f compose.e2e.yml run --rm cli \
   wp eval-file wp-content/plugins/icc-gg-wordpress-super-cache/tests/e2e/admin-notices-e2e.php
 ```
 
@@ -190,12 +195,117 @@ wp icc-gg-wordpress-super-cache images-optimize --limit=2
 wp plugin update --dry-run icc-gg-wordpress-super-cache
 ```
 
+## Recreating the test environment
+
+No Docker files are kept in the repository. When integration testing is needed, save the compose file below as
+`compose.e2e.yml` in the repository root (already listed in `.gitignore`) and remove it when finished. It uses
+the fixtures under `tests/e2e/` (`nginx.conf`, `varnish.vcl`, `uploads.ini`) and current stable base images.
+
+```yaml
+name: icc-gg-super-cache-e2e
+
+services:
+  db:
+    image: mariadb:12.3.4
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root-secret}
+      MARIADB_DATABASE: ${MYSQL_DATABASE:-wordpress}
+      MARIADB_USER: ${MYSQL_USER:-wordpress}
+      MARIADB_PASSWORD: ${MYSQL_PASSWORD:-wordpress-secret}
+    volumes:
+      - db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  wordpress:
+    image: wordpress:php8.6-fpm-alpine
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: ${MYSQL_DATABASE:-wordpress}
+      WORDPRESS_DB_USER: ${MYSQL_USER:-wordpress}
+      WORDPRESS_DB_PASSWORD: ${MYSQL_PASSWORD:-wordpress-secret}
+      WORDPRESS_DEBUG: 1
+      WORDPRESS_CONFIG_EXTRA: |
+        define( 'WP_CACHE', true );
+        define( 'ICC_GG_SUPER_CACHE_ALLOW_WP_CONFIG_EDIT', false );
+        define( 'ICC_GG_SUPER_CACHE_VARNISH_HOST', 'varnish' );
+        define( 'ICC_GG_SUPER_CACHE_VARNISH_PORT', 80 );
+        define( 'ICC_GG_SUPER_CACHE_VARNISH_KEY', 'dev-purge-key' );
+        define( 'WP_DEBUG_LOG', '/var/www/html/wp-content/debug.log' );
+    volumes:
+      - wordpress:/var/www/html
+      - .:/var/www/html/wp-content/plugins/icc-gg-wordpress-super-cache
+      - ./tests/e2e/uploads.ini:/usr/local/etc/php/conf.d/uploads.ini:ro
+      - nginx_cache:/var/cache/nginx/wordpress
+
+  nginx:
+    image: nginx:1.30-alpine
+    restart: unless-stopped
+    depends_on:
+      - wordpress
+    ports:
+      - "${HTTP_PORT:-8080}:80"
+    volumes:
+      - wordpress:/var/www/html:ro
+      - ./tests/e2e/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - nginx_cache:/var/cache/nginx/wordpress
+
+  varnish:
+    image: varnish:7.7.3-alpine
+    restart: unless-stopped
+    depends_on:
+      - nginx
+    environment:
+      VARNISH_SIZE: 64M
+    ports:
+      - "${VARNISH_PORT:-6081}:80"
+    volumes:
+      - ./tests/e2e/varnish.vcl:/etc/varnish/default.vcl:ro
+
+  # Creates the nginx cache zone with permissive ownership so both nginx and
+  # PHP-FPM can use it. Development convenience only.
+  nginx-cache-init:
+    image: alpine:3.25
+    command: ["sh", "-c", "mkdir -p /var/cache/nginx/wordpress && chmod -R 0777 /var/cache/nginx/wordpress"]
+    volumes:
+      - nginx_cache:/var/cache/nginx/wordpress
+
+  cli:
+    image: wordpress:cli-php8.6
+    profiles: ["cli"]
+    depends_on:
+      db:
+        condition: service_healthy
+    user: "82:82"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: ${MYSQL_DATABASE:-wordpress}
+      WORDPRESS_DB_USER: ${MYSQL_USER:-wordpress}
+      WORDPRESS_DB_PASSWORD: ${MYSQL_PASSWORD:-wordpress-secret}
+    volumes:
+      - wordpress:/var/www/html
+      - .:/var/www/html/wp-content/plugins/icc-gg-wordpress-super-cache
+
+volumes:
+  db:
+  wordpress:
+  nginx_cache:
+```
+
 ## Screenshots
 
-The admin screens in [`docs/screenshots`](screenshots/README.md) are captured from this stack, so they can be
-regenerated after a UI change:
+The admin screens in [`docs/screenshots`](screenshots/README.md) were captured from a local end-to-end
+environment like the one above, so they can be regenerated after a UI change:
 
-1. Start the end-to-end stack and add a few posts plus a handful of media library images.
+1. Start the test environment and add a few posts plus a handful of media library images.
 2. Enable the backend you want to document. The single-backend rule is on by default, so capture the **Page
    Cache**, **Varnish Cache** and **nginx FastCGI** tabs in separate passes; force a conflict by defining
    `ICC_GG_SUPER_CACHE_NGINX_ENABLED` in `wp-config.php` if you need the warning screenshot, and tick

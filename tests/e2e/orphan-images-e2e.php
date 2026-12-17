@@ -5,9 +5,9 @@
  * Creates files inside the uploads folder of a WordPress installation, runs the
  * scanner against them and checks what is listed and what is protected.
  *
- * Usage, from the e2e Docker stack in docker/docker-compose.yml:
+ * Usage, from the e2e Docker stack in docs/testing.md#recreating-the-test-environment:
  *
- *   docker compose --profile cli run --rm cli wp eval-file \
+ *   docker compose -f compose.e2e.yml run --rm cli wp eval-file \
  *     wp-content/plugins/icc-gg-wordpress-super-cache/tests/e2e/orphan-images-e2e.php
  *
  * Run it once on a single site and once after `wp core multisite-convert`: the

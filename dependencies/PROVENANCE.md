@@ -7,8 +7,9 @@ no Composer toolchain.
 
 | Path | Version | Loaded by |
 | --- | --- | --- |
-| `predis/predis/src/`, `predis/predis/autoload.php` | Predis 2.4.0 (`Client::VERSION` in `src/Client.php`) | `includes/class-predis.php`, `includes/dropins/object-cache.php` |
-| `colinmollenhour/credis/` (`Client.php`, `Cluster.php`, `Sentinel.php`, `Module.php`) | upstream tree vendored with the plugin | `includes/dropins/object-cache.php` |
+| `predis/predis/src/`, `predis/predis/autoload.php` | Predis 3.8.1 (`Client::VERSION` in `src/Client.php`) | `includes/class-predis.php`, `includes/dropins/object-cache.php` |
+| `psr/http-message/src/StreamInterface.php` | PSR-7 HTTP Message 2.0 (Predis 3.8.1 dependency) | `includes/class-predis.php`, `includes/dropins/object-cache.php` |
+| `colinmollenhour/credis/` (`Client.php`, `Cluster.php`, `Sentinel.php`, `Module.php`) | Credis 1.17.1 | `includes/dropins/object-cache.php` |
 
 ## Local modifications
 
@@ -21,13 +22,15 @@ tarballs:
   makes the distribution advertise a PHP floor lower than the one this plugin
   enforces in its plugin header and its activation guard.
 
-Nothing else in these trees is edited — keep it that way, so an upstream refresh
-stays a straight copy plus a reapply of the change above.
+Predis 3.8.1 implements the PSR-7 `StreamInterface`, so the plugin loads the
+bundled `psr/http-message` interface before Predis's autoloader. Nothing else in
+these trees is edited — keep it that way, so an upstream refresh stays a straight
+copy plus a reapply of the change above.
 
 ## Packaging
 
-The release ZIP ships the library code, both `composer.json` files (licence and
-provenance metadata) and the upstream `LICENSE` files. Upstream dev tooling is
+The release ZIP ships the library code, the `composer.json` and `LICENSE` files
+(licence and provenance metadata) and the PSR interface. Upstream dev tooling is
 dropped by `.github/workflows/wordpress-deploy.yml`: `*/testenv/`, `*/bin/`,
 `*/phpunit_local.sh`, `*/.editorconfig` and `*/*.markdown`.
 
@@ -37,4 +40,5 @@ There is no automated update path: a stale copy stays stale silently, so an
 upstream security fix will not arrive on its own. Refresh by downloading the
 upstream release, replacing the tree, reapplying the `require.php` change, and
 replaying the deploy packaging step (`rsync` with the workflow's exclude list)
-to confirm the ZIP still contains everything it needs.
+to confirm the ZIP still contains everything it needs. Predis and PSR HTTP
+Message are refreshed together; Credis can be refreshed independently.

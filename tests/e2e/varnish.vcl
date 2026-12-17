@@ -1,8 +1,8 @@
 vcl 4.1;
 
-# End-to-end stack VCL (see docker/docker-compose.yml).
+# End-to-end stack VCL (see docs/testing.md#recreating-the-test-environment).
 # The purge key must match ICC_GG_SUPER_CACHE_VARNISH_KEY in the WordPress
-# container and ICC_GG_VARNISH_KEY in docker/.env.
+# container and ICC_GG_VARNISH_KEY in compose.e2e.yml.
 
 backend default {
     .host = "nginx";

@@ -33,8 +33,14 @@ class ICC_GG_WordPress_Super_Cache_Predis
 			return;
 		}
 
-		// Load bundled Predis library.
+		// Load bundled Predis library and its PSR-7 stream interface dependency.
 		if ( ! class_exists( '\Predis\Client' ) ) {
+			$psr_stream = ICC_GG_WORDPRESS_SUPER_CACHE_PLUGIN_PATH . '/dependencies/psr/http-message/src/StreamInterface.php';
+
+			if ( ! interface_exists( 'Psr\Http\Message\StreamInterface' ) && is_readable( $psr_stream ) ) {
+				require_once $psr_stream;
+			}
+
 			require_once ICC_GG_WORDPRESS_SUPER_CACHE_PLUGIN_PATH . '/dependencies/predis/predis/autoload.php';
 		}
 

@@ -7,3 +7,4 @@ vendor/
 .vscode/
 phpcs.xml
 .phpunit.result.cache
+compose.e2e.yml

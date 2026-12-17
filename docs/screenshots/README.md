@@ -19,9 +19,11 @@ successful invalidation, which the local stack cannot provide.
 
 ## Regenerating
 
-The screenshots are produced from the Docker end-to-end stack, so the state they show can be reproduced:
+The screenshots were produced from a local end-to-end WordPress + nginx + Varnish environment (see
+[testing.md](../testing.md#recreating-the-test-environment) for how to recreate one), so the state they show
+can be reproduced:
 
-1. Start the stack described in [testing.md](../testing.md) and open the site.
+1. Start the environment described in [testing.md](../testing.md) and open the site.
 2. Create a handful of posts, upload a few images and enable the page cache backend you want to document.
 3. Warm the cache by requesting a few pages, then open **Settings → Super Cache**.
 4. Capture the browser window, or automate it with Playwright:

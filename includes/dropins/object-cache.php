@@ -1059,25 +1059,35 @@ class WP_Object_Cache
 	{
 		$client = 'Predis';
 
-		// Load bundled Predis library.
+		// Load bundled Predis library and its PSR-7 stream interface dependency.
 		if ( ! class_exists( 'Predis\Client' ) ) {
 			$predis = '/dependencies/predis/predis/autoload.php';
+			$psr_stream = '/dependencies/psr/http-message/src/StreamInterface.php';
 
 			$pluginDir = defined( 'WP_PLUGIN_DIR' ) ? WP_PLUGIN_DIR . '/icc-gg-wordpress-super-cache' : null;
 			$contentDir = defined( 'WP_CONTENT_DIR' ) ? WP_CONTENT_DIR . '/plugins/icc-gg-wordpress-super-cache' : null;
 			$pluginPath = defined( 'ICC_GG_WORDPRESS_SUPER_CACHE_PLUGIN_PATH' ) ? ICC_GG_WORDPRESS_SUPER_CACHE_PLUGIN_PATH : null;
 
+			$base = null;
 			if ( $pluginDir && is_readable( $pluginDir . $predis ) ) {
-				require_once $pluginDir . $predis;
+				$base = $pluginDir;
 			} elseif ( $contentDir && is_readable( $contentDir . $predis ) ) {
-				require_once $contentDir . $predis;
+				$base = $contentDir;
 			} elseif ( $pluginPath && is_readable( $pluginPath . $predis ) ) {
-				require_once $pluginPath . $predis;
-			} else {
+				$base = $pluginPath;
+			}
+
+			if ( null === $base ) {
 				throw new Exception(
 					'Predis library not found. Re-install ICC.gg WordPress Super Cache plugin or delete the object-cache.php.'
 				);
 			}
+
+			if ( ! interface_exists( 'Psr\Http\Message\StreamInterface' ) && is_readable( $base . $psr_stream ) ) {
+				require_once $base . $psr_stream;
+			}
+
+			require_once $base . $predis;
 		}
 
 		$servers = false;
